@@ -1,0 +1,431 @@
+[
+  {
+    "id": "e045000000000001",
+    "type": "tab",
+    "label": "Stone direction | A and B",
+    "disabled": false,
+    "info": "Watch a completed clip job. Both readings use the same HTTP Request node."
+  },
+  {
+    "id": "e04500000000000b",
+    "type": "watch",
+    "z": "e045000000000001",
+    "name": "Watch complete clip JSON",
+    "x": 110,
+    "y": 90,
+    "files": "/tmp/stone-direction/inbox",
+    "recursive": "",
+    "inMigrate": false,
+    "wires": [
+      [
+        "e04500000000000c"
+      ]
+    ]
+  },
+  {
+    "id": "e04500000000000c",
+    "type": "function",
+    "z": "e045000000000001",
+    "name": "Accept clip filenames",
+    "x": 355,
+    "y": 90,
+    "func": "  const file = String(msg.filename || msg.payload || '');\n  if (!/(?:^|[\\\\/])clip0[1-5](?:[ _-].*)?\\.json$/i.test(file)) return null;\n  msg.filename=file;\n  return msg;\n",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "timeout": 0,
+    "libs": [],
+    "wires": [
+      [
+        "e04500000000000d"
+      ]
+    ]
+  },
+  {
+    "id": "e04500000000000d",
+    "type": "file in",
+    "z": "e045000000000001",
+    "name": "Read job",
+    "x": 575,
+    "y": 90,
+    "filename": "filename",
+    "filenameType": "msg",
+    "format": "utf8",
+    "chunk": false,
+    "sendError": false,
+    "encoding": "none",
+    "allProps": false,
+    "wires": [
+      [
+        "e04500000000000e"
+      ]
+    ]
+  },
+  {
+    "id": "e04500000000000e",
+    "type": "json",
+    "z": "e045000000000001",
+    "name": "Read JSON fields",
+    "x": 770,
+    "y": 90,
+    "property": "payload",
+    "action": "obj",
+    "pretty": false,
+    "wires": [
+      [
+        "e04500000000000f"
+      ]
+    ]
+  },
+  {
+    "id": "e04500000000000f",
+    "type": "function",
+    "z": "e045000000000001",
+    "name": "Skip an existing record",
+    "x": 190,
+    "y": 175,
+    "func": "  const j=msg.payload;\n  if(!j || !/^clip0[1-5]$/.test(j.sample_id) || !/^[a-z0-9-]{1,40}$/.test(j.protocol)\n    || !/^[a-f0-9]{64}$/.test(j.image_sha256) || !j.a?.messages || !j.b?.messages) {\n    node.error('Invalid clip job',msg); return;\n  }\n  msg.job=j;\n  msg.reader=env.get('READER_MODEL') || j.a.model;\n  const rev=env.get('READER_REV') || 'v1';\n  const readerKey=encodeURIComponent(msg.reader)+'_'+encodeURIComponent(rev);\n  msg.key=[j.sample_id,j.protocol,j.image_sha256,readerKey].join('--');\n  msg.folder=env.get('STONE_RESULTS') || '/tmp/stone-direction/node-red';\n  msg.recordFile=msg.folder+'/'+msg.key+'.json';\n  const active=flow.get('stone_active') || {};\n  if(active[msg.key]) return;\n  active[msg.key]=true;\n  flow.set('stone_active', active);\n  try {\n    await fs.promises.access(msg.recordFile);\n    const current=flow.get('stone_active') || {}; delete current[msg.key]; flow.set('stone_active',current);\n    return;\n  } catch(error) {\n    if(error.code!=='ENOENT') {\n      const current=flow.get('stone_active') || {}; delete current[msg.key]; flow.set('stone_active',current);\n      node.error(error,msg); return;\n    }\n  }\n  msg.phase='a'; msg.retries={a:0,b:0}; msg.answers={}; msg.raw={}; msg.models={}; msg.rev=rev;\n  return msg;\n",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "timeout": 0,
+    "libs": [
+      {
+        "var": "fs",
+        "module": "fs"
+      }
+    ],
+    "wires": [
+      [
+        "e045000000000010"
+      ]
+    ]
+  },
+  {
+    "id": "e045000000000010",
+    "type": "function",
+    "z": "e045000000000001",
+    "name": "Select prompt A or B",
+    "x": 450,
+    "y": 175,
+    "func": "  const request=msg.job[msg.phase];\n  msg.payload={...request,model:msg.reader};\n  msg.headers={'Content-Type':'application/json'};\n  msg.url=env.get('READER_URL') || 'http://127.0.0.1:8080/v1/chat/completions';\n  msg.requestTimeout=180000;\n  delete msg.statusCode;\n  delete msg.error;\n  return msg;\n",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "timeout": 0,
+    "libs": [],
+    "wires": [
+      [
+        "e045000000000011"
+      ]
+    ]
+  },
+  {
+    "id": "e045000000000011",
+    "type": "http request",
+    "z": "e045000000000001",
+    "name": "Read the same six frames",
+    "x": 725,
+    "y": 175,
+    "method": "POST",
+    "ret": "txt",
+    "paytoqs": "ignore",
+    "url": "",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "insecureHTTPParser": false,
+    "authType": "",
+    "senderr": false,
+    "headers": [],
+    "wires": [
+      [
+        "e045000000000013"
+      ]
+    ]
+  },
+  {
+    "id": "e045000000000012",
+    "type": "catch",
+    "z": "e045000000000001",
+    "name": "Transport failure",
+    "x": 730,
+    "y": 235,
+    "scope": [
+      "e045000000000011"
+    ],
+    "uncaught": false,
+    "wires": [
+      [
+        "e045000000000013"
+      ]
+    ]
+  },
+  {
+    "id": "e045000000000013",
+    "type": "function",
+    "z": "e045000000000001",
+    "name": "Read direction and evidence",
+    "x": 1030,
+    "y": 175,
+    "func": "  const st=Number(msg.statusCode);\n  const badHttp=!Number.isInteger(st) || st<200 || st>=300 || !!msg.error;\n  const transient=!!msg.error || !Number.isInteger(st) || st===408 || st===429 || st>=500;\n  if(badHttp){\n    if(transient && msg.retries[msg.phase]<1){\n      msg.retries[msg.phase]++; return [null,msg,null];\n    }\n    msg.failure=msg.phase.toUpperCase()+' HTTP '+(Number.isInteger(st)?st:'transport error');\n    return [null,null,msg];\n  }\n  try {\n    const response=typeof msg.payload==='string'?JSON.parse(msg.payload):msg.payload;\n    const raw=response.choices?.[0]?.message?.content;\n    if(typeof raw!=='string') throw Error('Missing response text');\n    msg.raw[msg.phase]=raw;\n    msg.models[msg.phase]=response.model || msg.reader;\n    if(msg.phase==='b' && msg.models.a!==msg.models.b) throw Error('Reader changed between A and B');\n    const answer=JSON.parse(raw);\n    const {direction,frames,evidence}=answer;\n    if(!['uphill','downhill','stationary','mixed','unclear'].includes(direction)) throw Error('Unknown direction');\n    if(typeof evidence!=='string' || !evidence.trim()) throw Error('Missing visual evidence');\n    const empty=Array.isArray(frames) && frames.length===0 && direction==='unclear';\n    const pair=Array.isArray(frames) && frames.length===2 && frames.every(f=>Number.isInteger(f)&&f>=1&&f<=6) && frames[0]<frames[1];\n    if(!(empty||pair)) throw Error('Invalid frame pair');\n    msg.answers[msg.phase]={direction,frames,evidence};\n    return [msg,null,null];\n  }catch(error){ msg.failure=msg.phase.toUpperCase()+': '+error.message; return [null,null,msg]; }\n",
+    "outputs": 3,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "timeout": 0,
+    "libs": [],
+    "wires": [
+      [
+        "e045000000000015"
+      ],
+      [
+        "e045000000000014"
+      ],
+      [
+        "e04500000000001b"
+      ]
+    ]
+  },
+  {
+    "id": "e045000000000014",
+    "type": "delay",
+    "z": "e045000000000001",
+    "name": "Wait before one retry",
+    "x": 760,
+    "y": 310,
+    "pauseType": "delay",
+    "timeout": "2",
+    "timeoutUnits": "seconds",
+    "rate": "1",
+    "nbRateUnits": "1",
+    "rateUnits": "second",
+    "randomFirst": "1",
+    "randomLast": "1",
+    "randomUnits": "seconds",
+    "drop": false,
+    "allowrate": false,
+    "wires": [
+      [
+        "e045000000000010"
+      ]
+    ]
+  },
+  {
+    "id": "e045000000000015",
+    "type": "switch",
+    "z": "e045000000000001",
+    "name": "Was this A?",
+    "x": 1040,
+    "y": 250,
+    "property": "phase",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "eq",
+        "v": "a",
+        "vt": "str"
+      },
+      {
+        "t": "else"
+      }
+    ],
+    "checkall": "false",
+    "repair": false,
+    "outputs": 2,
+    "wires": [
+      [
+        "e045000000000016"
+      ],
+      [
+        "e045000000000017"
+      ]
+    ]
+  },
+  {
+    "id": "e045000000000016",
+    "type": "change",
+    "z": "e045000000000001",
+    "name": "Use prompt B",
+    "x": 460,
+    "y": 250,
+    "rules": [
+      {
+        "t": "set",
+        "p": "phase",
+        "pt": "msg",
+        "to": "b",
+        "tot": "str"
+      }
+    ],
+    "wires": [
+      [
+        "e045000000000010"
+      ]
+    ]
+  },
+  {
+    "id": "e045000000000017",
+    "type": "function",
+    "z": "e045000000000001",
+    "name": "Compare A and B",
+    "x": 440,
+    "y": 400,
+    "func": "  const a=msg.answers.a.direction, b=msg.answers.b.direction;\n  msg.changed=a!==b;\n  msg.branch=(!msg.changed && ['downhill','uphill','stationary'].includes(a))?'agree':'review';\n  return msg;\n",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "timeout": 0,
+    "libs": [],
+    "wires": [
+      [
+        "e045000000000018"
+      ]
+    ]
+  },
+  {
+    "id": "e045000000000018",
+    "type": "switch",
+    "z": "e045000000000001",
+    "name": "Which record?",
+    "x": 710,
+    "y": 400,
+    "property": "branch",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "eq",
+        "v": "agree",
+        "vt": "str"
+      },
+      {
+        "t": "eq",
+        "v": "review",
+        "vt": "str"
+      }
+    ],
+    "checkall": "false",
+    "repair": false,
+    "outputs": 2,
+    "wires": [
+      [
+        "e045000000000019"
+      ],
+      [
+        "e04500000000001a"
+      ]
+    ]
+  },
+  {
+    "id": "e045000000000019",
+    "type": "change",
+    "z": "e045000000000001",
+    "name": "Agreement",
+    "x": 940,
+    "y": 365,
+    "rules": [
+      {
+        "t": "set",
+        "p": "branch",
+        "pt": "msg",
+        "to": "agree",
+        "tot": "str"
+      }
+    ],
+    "wires": [
+      [
+        "e04500000000001c"
+      ]
+    ]
+  },
+  {
+    "id": "e04500000000001a",
+    "type": "change",
+    "z": "e045000000000001",
+    "name": "Needs full clip",
+    "x": 940,
+    "y": 415,
+    "rules": [
+      {
+        "t": "set",
+        "p": "branch",
+        "pt": "msg",
+        "to": "review",
+        "tot": "str"
+      }
+    ],
+    "wires": [
+      [
+        "e04500000000001c"
+      ]
+    ]
+  },
+  {
+    "id": "e04500000000001b",
+    "type": "change",
+    "z": "e045000000000001",
+    "name": "Technical error",
+    "x": 940,
+    "y": 470,
+    "rules": [
+      {
+        "t": "set",
+        "p": "branch",
+        "pt": "msg",
+        "to": "error",
+        "tot": "str"
+      }
+    ],
+    "wires": [
+      [
+        "e04500000000001c"
+      ]
+    ]
+  },
+  {
+    "id": "e04500000000001c",
+    "type": "function",
+    "z": "e045000000000001",
+    "name": "Save one record per clip",
+    "x": 1210,
+    "y": 410,
+    "func": "  const j=msg.job;\n  const row={sample_id:j.sample_id,protocol:j.protocol,image_sha256:j.image_sha256,tool:'Node-RED',\n    requested_model:msg.reader,reader_model:msg.models.b||msg.models.a||msg.reader,reader_revision:msg.rev,\n    a:msg.answers.a||null,b:msg.answers.b||null,raw:msg.raw,changed:msg.changed??null,\n    branch:msg.branch,error:msg.failure||null,retries:msg.retries,recorded_at:new Date().toISOString()};\n  const temporary=msg.recordFile+'.'+msg._msgid+'.tmp';\n  try {\n    await fs.promises.mkdir(msg.folder,{recursive:true});\n    await fs.promises.writeFile(temporary,JSON.stringify(row,null,2),'utf8');\n    try { await fs.promises.link(temporary,msg.recordFile); }\n    catch(error){if(error.code==='EEXIST') return; throw error;}\n    if(row.branch==='error') node.warn('[Stone review] '+row.sample_id+' '+row.error);\n    return {payload:row,filename:msg.recordFile};\n  }catch(error){node.error(error,msg);}\n  finally{\n    const active=flow.get('stone_active')||{}; delete active[msg.key]; flow.set('stone_active',active);\n    await fs.promises.unlink(temporary).catch(()=>{});\n  }\n",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "timeout": 0,
+    "libs": [
+      {
+        "var": "fs",
+        "module": "fs"
+      }
+    ],
+    "wires": [
+      [
+        "e04500000000001d"
+      ]
+    ]
+  },
+  {
+    "id": "e04500000000001d",
+    "type": "debug",
+    "z": "e045000000000001",
+    "name": "Saved result or error alert",
+    "x": 1220,
+    "y": 480,
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "wires": []
+  }
+]

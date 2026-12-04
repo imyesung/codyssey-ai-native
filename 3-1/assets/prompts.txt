@@ -1,0 +1,54 @@
+stone-v2 / 실제 본실험 요청에서 발췌
+같은 Clip job의 A/B는 아래 텍스트의 마지막 줄만 다르다.
+
+[A]
+These are six pictures from the same clip, labeled 1 through 6, ordered from earlier to later. Relative to the fixed terrain, which way does the main stone move along the slope? Camera motion or vertical position on the screen alone is insufficient. Use one direction: downhill, uphill, stationary, mixed, or unclear. When the rock, slope, or shared landmark cannot be identified in at least two pictures, use unclear. Give the two picture numbers and one short observation about a fixed landmark. Return only JSON with keys direction, frames, and evidence. Give exactly two distinct frame numbers in chronological order. If the movement is unclear, choose the two frames you compared and explain what cannot be resolved.
+
+[B]
+These are six pictures from the same clip, labeled 1 through 6, ordered from earlier to later. Relative to the fixed terrain, which way does the main stone move along the slope? Camera motion or vertical position on the screen alone is insufficient. Use one direction: downhill, uphill, stationary, mixed, or unclear. When the rock, slope, or shared landmark cannot be identified in at least two pictures, use unclear. Give the two picture numbers and one short observation about a fixed landmark. Return only JSON with keys direction, frames, and evidence. Give exactly two distinct frame numbers in chronological order. If the movement is unclear, choose the two frames you compared and explain what cannot be resolved.
+Production brief (the rendered clip may differ): A large stone rolls down a hillside, leaving a visible path in the dirt.
+
+[응답 스키마 공통]
+{
+  "type": "json_schema",
+  "json_schema": {
+    "name": "stone_direction",
+    "strict": true,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "direction": {
+          "type": "string",
+          "enum": [
+            "uphill",
+            "downhill",
+            "stationary",
+            "mixed",
+            "unclear"
+          ]
+        },
+        "frames": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6
+          }
+        },
+        "evidence": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "direction",
+        "frames",
+        "evidence"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
+
+max_tokens: 256

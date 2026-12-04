@@ -1,0 +1,281 @@
+[
+  {
+    "id": "f310000000000001",
+    "type": "tab",
+    "label": "프레임 번호 검사 (별도 시험)",
+    "disabled": false,
+    "info": "각 Inject를 한 번씩 눌러 입력과 결과를 Debug에서 본다. 영상 방향을 판정하지 않으며 본실험과 연결되지 않는다."
+  },
+  {
+    "id": "f310000000000011",
+    "type": "inject",
+    "z": "f310000000000001",
+    "name": "선택한 번호 1과 2",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "existing-frame-pair",
+    "payload": "{\"evidence\": \"From frame 1 to frame 2.\", \"frames\": [1, 2]}",
+    "payloadType": "json",
+    "x": 180,
+    "y": 135,
+    "wires": [
+      [
+        "f310000000000021",
+        "f310000000000020"
+      ]
+    ]
+  },
+  {
+    "id": "f310000000000012",
+    "type": "inject",
+    "z": "f310000000000001",
+    "name": "선택하지 않은 frame 3",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "existing-extra-digit",
+    "payload": "{\"evidence\": \"At frame 3 the object clears the marker.\", \"frames\": [1, 2]}",
+    "payloadType": "json",
+    "x": 180,
+    "y": 205,
+    "wires": [
+      [
+        "f310000000000021",
+        "f310000000000020"
+      ]
+    ]
+  },
+  {
+    "id": "f310000000000013",
+    "type": "inject",
+    "z": "f310000000000001",
+    "name": "second and third picture",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "existing-coordinated-ordinal",
+    "payload": "{\"evidence\": \"Between the second and the third picture.\", \"frames\": [1, 2]}",
+    "payloadType": "json",
+    "x": 180,
+    "y": 275,
+    "wires": [
+      [
+        "f310000000000021",
+        "f310000000000020"
+      ]
+    ]
+  },
+  {
+    "id": "f310000000000014",
+    "type": "inject",
+    "z": "f310000000000001",
+    "name": "third stone, frame 2",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "third-stone-not-a-frame",
+    "payload": "{\"evidence\": \"The third stone is visible in frame 2.\", \"frames\": [1, 2]}",
+    "payloadType": "json",
+    "x": 180,
+    "y": 345,
+    "wires": [
+      [
+        "f310000000000021",
+        "f310000000000020"
+      ]
+    ]
+  },
+  {
+    "id": "f310000000000015",
+    "type": "inject",
+    "z": "f310000000000001",
+    "name": "근거가 문자열이 아닌 입력",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "invalid-input",
+    "payload": "{\"evidence\": null, \"frames\": [1, 2]}",
+    "payloadType": "json",
+    "x": 180,
+    "y": 415,
+    "wires": [
+      [
+        "f310000000000021",
+        "f310000000000020"
+      ]
+    ]
+  },
+  {
+    "id": "f310000000000016",
+    "type": "inject",
+    "z": "f310000000000001",
+    "name": "복수형 frames 1 and 3",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "regression-plural-frames",
+    "payload": "{\"evidence\": \"The distance changes between frames 1 and 3.\", \"frames\": [1, 2]}",
+    "payloadType": "json",
+    "x": 180,
+    "y": 485,
+    "wires": [
+      [
+        "f310000000000021",
+        "f310000000000020",
+        "f310000000000023"
+      ]
+    ]
+  },
+  {
+    "id": "f310000000000020",
+    "type": "function",
+    "z": "f310000000000001",
+    "name": "근거 문장의 프레임 번호 확인",
+    "func": "const p = msg.payload;\nconst frames = p && p.frames;\nconst evidence = p && p.evidence;\n\nif (!Array.isArray(frames) || frames.length !== 2 ||\n    frames.some(n => !Number.isSafeInteger(n) || n < 1) ||\n    new Set(frames).size !== 2 ||\n    typeof evidence !== \"string\" || !evidence.trim()) {\n    msg.payload = { status: \"invalid_input\", extra: [] };\n    return msg;\n}\n\nconst selected = new Set(frames);\nconst extra = new Set();\nconst ordinals = [\n    \"first\", \"second\", \"third\", \"fourth\", \"fifth\",\n    \"sixth\", \"seventh\", \"eighth\", \"ninth\", \"tenth\"\n];\nconst ord = \"(?:\" + ordinals.join(\"|\") + \"|[1-9][0-9]*(?:st|nd|rd|th))\";\nconst noun = \"(?:frame|picture)s?\";\n\nfunction add(n) {\n    if (Number.isSafeInteger(n) && n > 0 && !selected.has(n)) extra.add(n);\n}\n\nfunction addOrdinal(token) {\n    const i = ordinals.indexOf(token.toLowerCase());\n    add(i >= 0 ? i + 1 : Number(token.slice(0, -2)));\n}\n\n// frame 3, picture #3\nfor (const m of evidence.matchAll(\n    /\\b(?:frame|picture)\\s+#?\\s*([1-9][0-9]*)(?![\\w-]|\\.\\d)/gi\n)) add(Number(m[1]));\n\n// the third picture, 3rd frame. \"third stone\" does not match.\nconst single = new RegExp(\"(?:^|[^\\\\w-])(\" + ord + \")\\\\s+\" + noun + \"\\\\b\", \"gi\");\nfor (const m of evidence.matchAll(single)) addOrdinal(m[1]);\n\n// between the second and the third picture: both ordinals share \"picture\".\nconst pair = new RegExp(\n    \"\\\\bbetween\\\\s+(?:the\\\\s+)?(\" + ord + \")\\\\s+and\\\\s+(?:the\\\\s+)?(\" +\n    ord + \")\\\\s+\" + noun + \"\\\\b\", \"gi\"\n);\nfor (const m of evidence.matchAll(pair)) {\n    addOrdinal(m[1]);\n    addOrdinal(m[2]);\n}\n\nmsg.payload = {\n    status: extra.size ? \"review_frame_reference\" : \"no_explicit_mismatch\",\n    extra: [...extra].sort((a, b) => a - b)\n};\nreturn msg;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 470,
+    "y": 275,
+    "wires": [
+      [
+        "f310000000000022"
+      ]
+    ]
+  },
+  {
+    "id": "f310000000000023",
+    "type": "function",
+    "z": "f310000000000001",
+    "name": "기존 검사 (복수형 대조만)",
+    "func": "const answer = msg.payload;\nif (!answer || !Array.isArray(answer.frames) || typeof answer.evidence !== 'string') {\n  msg.payload = { outcome: 'invalid_input' };\n  return msg;\n}\n// Match explicit English references only; this is not a visual judgment.\nconst named = new Set();\nfor (const m of answer.evidence.matchAll(/\\bframes?\\s+(\\d+)(?:\\s*(?:,|and|to|through)\\s*(\\d+))?/gi)) {\n  named.add(Number(m[1]));\n  if (m[2]) named.add(Number(m[2]));\n}\nconst extra = [...named].filter(n => !answer.frames.includes(n)).sort((a,b) => a-b);\nmsg.payload = { outcome: extra.length ? 'review_frame_reference' : 'no_explicit_mismatch', extra };\nreturn msg;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 475,
+    "y": 495,
+    "wires": [
+      [
+        "f310000000000024"
+      ]
+    ]
+  },
+  {
+    "id": "f310000000000021",
+    "type": "debug",
+    "z": "f310000000000001",
+    "name": "받은 시험 입력",
+    "active": true,
+    "tosidebar": true,
+    "console": true,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 470,
+    "y": 105,
+    "wires": []
+  },
+  {
+    "id": "f310000000000022",
+    "type": "debug",
+    "z": "f310000000000001",
+    "name": "프레임 검사 결과",
+    "active": true,
+    "tosidebar": true,
+    "console": true,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 710,
+    "y": 275,
+    "wires": []
+  },
+  {
+    "id": "f310000000000024",
+    "type": "debug",
+    "z": "f310000000000001",
+    "name": "기존 검사의 비교 결과",
+    "active": true,
+    "tosidebar": true,
+    "console": true,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 710,
+    "y": 495,
+    "wires": []
+  }
+]

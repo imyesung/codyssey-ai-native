@@ -1,0 +1,980 @@
+[
+  {
+    "id": "e045000000000001",
+    "type": "tab",
+    "label": "돌의 이동 방향",
+    "disabled": false,
+    "info": "Watch a completed clip job. Both readings use the same HTTP Request node."
+  },
+  {
+    "id": "e04500000000000b",
+    "type": "watch",
+    "z": "e045000000000001",
+    "name": "새 입력 파일 감시",
+    "x": 145,
+    "y": 120,
+    "files": "/path/to/stone-run/capture-real-inbox",
+    "recursive": "",
+    "inMigrate": false,
+    "wires": [
+      [
+        "e04500000000000c"
+      ]
+    ]
+  },
+  {
+    "id": "e04500000000000c",
+    "type": "function",
+    "z": "e045000000000001",
+    "name": "클립 파일만 받기",
+    "x": 375,
+    "y": 120,
+    "func": "  const file = String(msg.filename || msg.payload || '');\n  if (!/(?:^|[\\\\/])clip0[1-5](?:[ _-].*)?\\.json$/i.test(file)) return null;\n  msg.filename=file;\n  return msg;\n",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "timeout": 0,
+    "libs": [],
+    "wires": [
+      [
+        "e04500000000000d"
+      ]
+    ]
+  },
+  {
+    "id": "e04500000000000d",
+    "type": "file in",
+    "z": "e045000000000001",
+    "name": "파일 읽기",
+    "x": 595,
+    "y": 120,
+    "filename": "filename",
+    "filenameType": "msg",
+    "format": "utf8",
+    "chunk": false,
+    "sendError": false,
+    "encoding": "none",
+    "allProps": false,
+    "wires": [
+      [
+        "e04500000000000e"
+      ]
+    ]
+  },
+  {
+    "id": "e04500000000000e",
+    "type": "json",
+    "z": "e045000000000001",
+    "name": "JSON 열기",
+    "x": 805,
+    "y": 120,
+    "property": "payload",
+    "action": "obj",
+    "pretty": false,
+    "wires": [
+      [
+        "e04500000000000f"
+      ]
+    ]
+  },
+  {
+    "id": "e04500000000000f",
+    "type": "function",
+    "z": "e045000000000001",
+    "name": "처리한 클립 건너뛰기",
+    "x": 1050,
+    "y": 120,
+    "func": "  const j=msg.payload;\n  if(!j || !/^clip0[1-5]$/.test(j.sample_id) || !/^[a-z0-9-]{1,40}$/.test(j.protocol)\n    || !/^[a-f0-9]{64}$/.test(j.image_sha256) || !j.a?.messages || !j.b?.messages) {\n    node.error('Invalid clip job',msg); return;\n  }\n  msg.job=j;\n  msg.reader=env.get('READER_MODEL') || 'qwen3-vl:2b-instruct';\n  const rev=env.get('READER_REV') || 'afc393e3572c';\n  const readerKey=encodeURIComponent(msg.reader)+'_'+encodeURIComponent(rev);\n  msg.key=[j.sample_id,j.protocol,j.image_sha256,readerKey].join('--');\n  msg.folder=env.get('STONE_RESULTS') || '/path/to/stone-run/capture-real-results';\n  msg.recordFile=msg.folder+'/'+msg.key+'.json';\n  const active=flow.get('stone_active') || {};\n  if(active[msg.key]) return;\n  active[msg.key]=true;\n  flow.set('stone_active', active);\n  try {\n    await fs.promises.access(msg.recordFile);\n    const current=flow.get('stone_active') || {}; delete current[msg.key]; flow.set('stone_active',current);\n    return;\n  } catch(error) {\n    if(error.code!=='ENOENT') {\n      const current=flow.get('stone_active') || {}; delete current[msg.key]; flow.set('stone_active',current);\n      node.error(error,msg); return;\n    }\n  }\n  msg.phase='a'; msg.retries={a:0,b:0}; msg.answers={}; msg.raw={}; msg.models={}; msg.rev=rev;\n  return msg;\n",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "timeout": 0,
+    "libs": [
+      {
+        "var": "fs",
+        "module": "fs"
+      }
+    ],
+    "wires": [
+      [
+        "e045000000000010"
+      ]
+    ]
+  },
+  {
+    "id": "e045000000000010",
+    "type": "function",
+    "z": "e045000000000001",
+    "name": "A 또는 B 질문 고르기",
+    "x": 155,
+    "y": 300,
+    "func": "  const request=msg.job[msg.phase];\n  msg.payload={...request,model:msg.reader};\n  msg.headers={'Content-Type':'application/json'};\n  msg.url=env.get('READER_URL') || 'http://127.0.0.1:11434/v1/chat/completions';\n  msg.requestTimeout=180000;\n  delete msg.statusCode;\n  delete msg.error;\n  return msg;\n",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "timeout": 0,
+    "libs": [],
+    "wires": [
+      [
+        "e045000000000011"
+      ]
+    ]
+  },
+  {
+    "id": "e045000000000011",
+    "type": "http request",
+    "z": "e045000000000001",
+    "name": "Qwen에 여섯 프레임 보내기",
+    "x": 455,
+    "y": 300,
+    "method": "POST",
+    "ret": "txt",
+    "paytoqs": "ignore",
+    "url": "",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "insecureHTTPParser": false,
+    "authType": "",
+    "senderr": false,
+    "headers": [],
+    "wires": [
+      [
+        "e045000000000013"
+      ]
+    ]
+  },
+  {
+    "id": "e045000000000012",
+    "type": "catch",
+    "z": "e045000000000001",
+    "name": "요청 실패 받기",
+    "x": 455,
+    "y": 390,
+    "scope": [
+      "e045000000000011"
+    ],
+    "uncaught": false,
+    "wires": [
+      [
+        "e045000000000013"
+      ]
+    ]
+  },
+  {
+    "id": "e045000000000013",
+    "type": "function",
+    "z": "e045000000000001",
+    "name": "방향과 근거 확인",
+    "x": 770,
+    "y": 300,
+    "func": "  const st=Number(msg.statusCode);\n  const badHttp=!Number.isInteger(st) || st<200 || st>=300 || !!msg.error;\n  const transient=!!msg.error || !Number.isInteger(st) || st===408 || st===429 || st>=500;\n  if(badHttp){\n    if(transient && msg.retries[msg.phase]<1){\n      msg.retries[msg.phase]++; return [null,msg,null];\n    }\n    msg.failure=msg.phase.toUpperCase()+' HTTP '+(Number.isInteger(st)?st:'transport error');\n    return [null,null,msg];\n  }\n  try {\n    const response=typeof msg.payload==='string'?JSON.parse(msg.payload):msg.payload;\n    const raw=response.choices?.[0]?.message?.content;\n    if(typeof raw!=='string') throw Error('Missing response text');\n    msg.raw[msg.phase]=raw;\n    msg.models[msg.phase]=response.model || msg.reader;\n    if(msg.phase==='b' && msg.models.a!==msg.models.b) throw Error('Reader changed between A and B');\n    const answer=JSON.parse(raw);\n    const {direction,frames,evidence}=answer;\n    if(!['uphill','downhill','stationary','mixed','unclear'].includes(direction)) throw Error('Unknown direction');\n    if(typeof evidence!=='string' || !evidence.trim()) throw Error('Missing visual evidence');\n    const empty=Array.isArray(frames) && frames.length===0 && direction==='unclear';\n    const pair=Array.isArray(frames) && frames.length===2 && frames.every(f=>Number.isInteger(f)&&f>=1&&f<=6) && frames[0]<frames[1];\n    if(!(empty||pair)) throw Error('Invalid frame pair');\n    msg.answers[msg.phase]={direction,frames,evidence};\n    return [msg,null,null];\n  }catch(error){ msg.failure=msg.phase.toUpperCase()+': '+error.message; return [null,null,msg]; }\n",
+    "outputs": 3,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "timeout": 0,
+    "libs": [],
+    "wires": [
+      [
+        "e045000000000015",
+        "e0450000000000f1"
+      ],
+      [
+        "e045000000000014"
+      ],
+      [
+        "e04500000000001b"
+      ]
+    ]
+  },
+  {
+    "id": "e045000000000014",
+    "type": "delay",
+    "z": "e045000000000001",
+    "name": "잠깐 기다렸다 한 번 더",
+    "x": 1260,
+    "y": 390,
+    "pauseType": "delay",
+    "timeout": "2",
+    "timeoutUnits": "seconds",
+    "rate": "1",
+    "nbRateUnits": "1",
+    "rateUnits": "second",
+    "randomFirst": "1",
+    "randomLast": "1",
+    "randomUnits": "seconds",
+    "drop": false,
+    "allowrate": false,
+    "wires": [
+      [
+        "e045000000000010"
+      ]
+    ]
+  },
+  {
+    "id": "e045000000000015",
+    "type": "switch",
+    "z": "e045000000000001",
+    "name": "A까지 읽었나?",
+    "x": 1050,
+    "y": 300,
+    "property": "phase",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "eq",
+        "v": "a",
+        "vt": "str"
+      },
+      {
+        "t": "else"
+      }
+    ],
+    "checkall": "false",
+    "repair": false,
+    "outputs": 2,
+    "wires": [
+      [
+        "e045000000000016"
+      ],
+      [
+        "e045000000000017"
+      ]
+    ]
+  },
+  {
+    "id": "e045000000000016",
+    "type": "change",
+    "z": "e045000000000001",
+    "name": "이어서 B 읽기",
+    "x": 1260,
+    "y": 195,
+    "rules": [
+      {
+        "t": "set",
+        "p": "phase",
+        "pt": "msg",
+        "to": "b",
+        "tot": "str"
+      }
+    ],
+    "wires": [
+      [
+        "e045000000000010"
+      ]
+    ]
+  },
+  {
+    "id": "e045000000000017",
+    "type": "function",
+    "z": "e045000000000001",
+    "name": "A와 B 판독 비교",
+    "x": 155,
+    "y": 560,
+    "func": "  const a=msg.answers.a.direction, b=msg.answers.b.direction;\n  msg.changed=a!==b;\n  msg.branch=(!msg.changed && ['downhill','uphill','stationary'].includes(a))?'agree':'review';\n  return msg;\n",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "timeout": 0,
+    "libs": [],
+    "wires": [
+      [
+        "e045000000000018"
+      ]
+    ]
+  },
+  {
+    "id": "e045000000000018",
+    "type": "switch",
+    "z": "e045000000000001",
+    "name": "어디에 기록할까?",
+    "x": 410,
+    "y": 560,
+    "property": "branch",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "eq",
+        "v": "agree",
+        "vt": "str"
+      },
+      {
+        "t": "eq",
+        "v": "review",
+        "vt": "str"
+      }
+    ],
+    "checkall": "false",
+    "repair": false,
+    "outputs": 2,
+    "wires": [
+      [
+        "e045000000000019"
+      ],
+      [
+        "e04500000000001a"
+      ]
+    ]
+  },
+  {
+    "id": "e045000000000019",
+    "type": "change",
+    "z": "e045000000000001",
+    "name": "방향 일치",
+    "x": 650,
+    "y": 510,
+    "rules": [
+      {
+        "t": "set",
+        "p": "branch",
+        "pt": "msg",
+        "to": "agree",
+        "tot": "str"
+      }
+    ],
+    "wires": [
+      [
+        "e04500000000001c"
+      ]
+    ]
+  },
+  {
+    "id": "e04500000000001a",
+    "type": "change",
+    "z": "e045000000000001",
+    "name": "원본 영상 다시 보기",
+    "x": 650,
+    "y": 560,
+    "rules": [
+      {
+        "t": "set",
+        "p": "branch",
+        "pt": "msg",
+        "to": "review",
+        "tot": "str"
+      }
+    ],
+    "wires": [
+      [
+        "e04500000000001c"
+      ]
+    ]
+  },
+  {
+    "id": "e04500000000001b",
+    "type": "change",
+    "z": "e045000000000001",
+    "name": "실행 오류",
+    "x": 650,
+    "y": 670,
+    "rules": [
+      {
+        "t": "set",
+        "p": "branch",
+        "pt": "msg",
+        "to": "error",
+        "tot": "str"
+      }
+    ],
+    "wires": [
+      [
+        "e04500000000001c"
+      ]
+    ]
+  },
+  {
+    "id": "e04500000000001c",
+    "type": "function",
+    "z": "e045000000000001",
+    "name": "클립당 JSON 하나 저장",
+    "x": 960,
+    "y": 560,
+    "func": "  const j=msg.job;\n  const row={sample_id:j.sample_id,protocol:j.protocol,image_sha256:j.image_sha256,tool:'Node-RED',\n    requested_model:msg.reader,reader_model:msg.models.b||msg.models.a||msg.reader,reader_revision:msg.rev,\n    a:msg.answers.a||null,b:msg.answers.b||null,raw:msg.raw,changed:msg.changed??null,\n    branch:msg.branch,error:msg.failure||null,retries:msg.retries,recorded_at:new Date().toISOString()};\n  const temporary=msg.recordFile+'.'+msg._msgid+'.tmp';\n  try {\n    await fs.promises.mkdir(msg.folder,{recursive:true});\n    await fs.promises.writeFile(temporary,JSON.stringify(row,null,2),'utf8');\n    try { await fs.promises.link(temporary,msg.recordFile); }\n    catch(error){if(error.code==='EEXIST') return; throw error;}\n    if(row.branch==='error') node.warn('[Stone review] '+row.sample_id+' '+row.error);\n    return {payload:row,filename:msg.recordFile};\n  }catch(error){node.error(error,msg);}\n  finally{\n    const active=flow.get('stone_active')||{}; delete active[msg.key]; flow.set('stone_active',active);\n    await fs.promises.unlink(temporary).catch(()=>{});\n  }\n",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "timeout": 0,
+    "libs": [
+      {
+        "var": "fs",
+        "module": "fs"
+      }
+    ],
+    "wires": [
+      [
+        "e04500000000001d"
+      ]
+    ]
+  },
+  {
+    "id": "e04500000000001d",
+    "type": "debug",
+    "z": "e045000000000001",
+    "name": "저장 결과와 오류 알림",
+    "x": 1260,
+    "y": 560,
+    "active": true,
+    "tosidebar": true,
+    "console": true,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "wires": []
+  },
+  {
+    "id": "e0450000000000f1",
+    "type": "function",
+    "z": "e045000000000001",
+    "name": "판독값 따로 보기",
+    "func": "const a=msg.answers[msg.phase]; return {payload:{sample_id:msg.job.sample_id,phase:msg.phase.toUpperCase(),direction:a.direction,frames:a.frames}};",
+    "outputs": 1,
+    "x": 930,
+    "y": 445,
+    "wires": [
+      [
+        "e0450000000000f2"
+      ]
+    ]
+  },
+  {
+    "id": "e0450000000000f2",
+    "type": "debug",
+    "z": "e045000000000001",
+    "name": "분기에 넘긴 AI 값",
+    "active": true,
+    "tosidebar": true,
+    "console": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 1200,
+    "y": 445,
+    "wires": []
+  },
+  {
+    "id": "e046000000000001",
+    "type": "tab",
+    "label": "합성 입력으로 분기 확인",
+    "disabled": false,
+    "info": "Watch a completed clip job. Both readings use the same HTTP Request node."
+  },
+  {
+    "id": "e04600000000000b",
+    "type": "watch",
+    "z": "e046000000000001",
+    "name": "새 입력 파일 감시",
+    "x": 145,
+    "y": 120,
+    "files": "/path/to/stone-run/capture-synthetic-inbox",
+    "recursive": "",
+    "inMigrate": false,
+    "wires": [
+      [
+        "e04600000000000c"
+      ]
+    ]
+  },
+  {
+    "id": "e04600000000000c",
+    "type": "function",
+    "z": "e046000000000001",
+    "name": "클립 파일만 받기",
+    "x": 375,
+    "y": 120,
+    "func": "  const file = String(msg.filename || msg.payload || '');\n  if (!/(?:^|[\\\\/])clip0[1-5](?:[ _-].*)?\\.json$/i.test(file)) return null;\n  msg.filename=file;\n  return msg;\n",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "timeout": 0,
+    "libs": [],
+    "wires": [
+      [
+        "e04600000000000d"
+      ]
+    ]
+  },
+  {
+    "id": "e04600000000000d",
+    "type": "file in",
+    "z": "e046000000000001",
+    "name": "파일 읽기",
+    "x": 595,
+    "y": 120,
+    "filename": "filename",
+    "filenameType": "msg",
+    "format": "utf8",
+    "chunk": false,
+    "sendError": false,
+    "encoding": "none",
+    "allProps": false,
+    "wires": [
+      [
+        "e04600000000000e"
+      ]
+    ]
+  },
+  {
+    "id": "e04600000000000e",
+    "type": "json",
+    "z": "e046000000000001",
+    "name": "JSON 열기",
+    "x": 805,
+    "y": 120,
+    "property": "payload",
+    "action": "obj",
+    "pretty": false,
+    "wires": [
+      [
+        "e04600000000000f"
+      ]
+    ]
+  },
+  {
+    "id": "e04600000000000f",
+    "type": "function",
+    "z": "e046000000000001",
+    "name": "처리한 클립 건너뛰기",
+    "x": 1050,
+    "y": 120,
+    "func": "  const j=msg.payload;\n  if(!j || !/^clip0[1-5]$/.test(j.sample_id) || !/^[a-z0-9-]{1,40}$/.test(j.protocol)\n    || !/^[a-f0-9]{64}$/.test(j.image_sha256) || !j.a?.messages || !j.b?.messages) {\n    node.error('Invalid clip job',msg); return;\n  }\n  msg.job=j;\n  msg.reader=env.get('READER_MODEL') || 'qwen3-vl:2b-instruct';\n  const rev=env.get('READER_REV') || 'afc393e3572c';\n  const readerKey=encodeURIComponent(msg.reader)+'_'+encodeURIComponent(rev);\n  msg.key=[j.sample_id,j.protocol,j.image_sha256,readerKey].join('--');\n  msg.folder=env.get('STONE_RESULTS') || '/path/to/stone-run/capture-synthetic-results';\n  msg.recordFile=msg.folder+'/'+msg.key+'.json';\n  const active=flow.get('stone_active') || {};\n  if(active[msg.key]) return;\n  active[msg.key]=true;\n  flow.set('stone_active', active);\n  try {\n    await fs.promises.access(msg.recordFile);\n    const current=flow.get('stone_active') || {}; delete current[msg.key]; flow.set('stone_active',current);\n    return;\n  } catch(error) {\n    if(error.code!=='ENOENT') {\n      const current=flow.get('stone_active') || {}; delete current[msg.key]; flow.set('stone_active',current);\n      node.error(error,msg); return;\n    }\n  }\n  msg.phase='a'; msg.retries={a:0,b:0}; msg.answers={}; msg.raw={}; msg.models={}; msg.rev=rev;\n  return msg;\n",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "timeout": 0,
+    "libs": [
+      {
+        "var": "fs",
+        "module": "fs"
+      }
+    ],
+    "wires": [
+      [
+        "e046000000000010"
+      ]
+    ]
+  },
+  {
+    "id": "e046000000000010",
+    "type": "function",
+    "z": "e046000000000001",
+    "name": "A 또는 B 질문 고르기",
+    "x": 155,
+    "y": 300,
+    "func": "  const request=msg.job[msg.phase];\n  msg.payload={...request,model:msg.reader};\n  msg.headers={'Content-Type':'application/json'};\n  msg.url=env.get('READER_URL') || 'http://127.0.0.1:8094/v1/chat/completions';\n  msg.requestTimeout=180000;\n  delete msg.statusCode;\n  delete msg.error;\n  return msg;\n",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "timeout": 0,
+    "libs": [],
+    "wires": [
+      [
+        "e046000000000011"
+      ]
+    ]
+  },
+  {
+    "id": "e046000000000011",
+    "type": "http request",
+    "z": "e046000000000001",
+    "name": "Qwen에 여섯 프레임 보내기",
+    "x": 455,
+    "y": 300,
+    "method": "POST",
+    "ret": "txt",
+    "paytoqs": "ignore",
+    "url": "",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "insecureHTTPParser": false,
+    "authType": "",
+    "senderr": false,
+    "headers": [],
+    "wires": [
+      [
+        "e046000000000013"
+      ]
+    ]
+  },
+  {
+    "id": "e046000000000012",
+    "type": "catch",
+    "z": "e046000000000001",
+    "name": "요청 실패 받기",
+    "x": 455,
+    "y": 390,
+    "scope": [
+      "e046000000000011"
+    ],
+    "uncaught": false,
+    "wires": [
+      [
+        "e046000000000013"
+      ]
+    ]
+  },
+  {
+    "id": "e046000000000013",
+    "type": "function",
+    "z": "e046000000000001",
+    "name": "방향과 근거 확인",
+    "x": 770,
+    "y": 300,
+    "func": "  const st=Number(msg.statusCode);\n  const badHttp=!Number.isInteger(st) || st<200 || st>=300 || !!msg.error;\n  const transient=!!msg.error || !Number.isInteger(st) || st===408 || st===429 || st>=500;\n  if(badHttp){\n    if(transient && msg.retries[msg.phase]<1){\n      msg.retries[msg.phase]++; return [null,msg,null];\n    }\n    msg.failure=msg.phase.toUpperCase()+' HTTP '+(Number.isInteger(st)?st:'transport error');\n    return [null,null,msg];\n  }\n  try {\n    const response=typeof msg.payload==='string'?JSON.parse(msg.payload):msg.payload;\n    const raw=response.choices?.[0]?.message?.content;\n    if(typeof raw!=='string') throw Error('Missing response text');\n    msg.raw[msg.phase]=raw;\n    msg.models[msg.phase]=response.model || msg.reader;\n    if(msg.phase==='b' && msg.models.a!==msg.models.b) throw Error('Reader changed between A and B');\n    const answer=JSON.parse(raw);\n    const {direction,frames,evidence}=answer;\n    if(!['uphill','downhill','stationary','mixed','unclear'].includes(direction)) throw Error('Unknown direction');\n    if(typeof evidence!=='string' || !evidence.trim()) throw Error('Missing visual evidence');\n    const empty=Array.isArray(frames) && frames.length===0 && direction==='unclear';\n    const pair=Array.isArray(frames) && frames.length===2 && frames.every(f=>Number.isInteger(f)&&f>=1&&f<=6) && frames[0]<frames[1];\n    if(!(empty||pair)) throw Error('Invalid frame pair');\n    msg.answers[msg.phase]={direction,frames,evidence};\n    return [msg,null,null];\n  }catch(error){ msg.failure=msg.phase.toUpperCase()+': '+error.message; return [null,null,msg]; }\n",
+    "outputs": 3,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "timeout": 0,
+    "libs": [],
+    "wires": [
+      [
+        "e046000000000015",
+        "e0460000000000f1"
+      ],
+      [
+        "e046000000000014"
+      ],
+      [
+        "e04600000000001b"
+      ]
+    ]
+  },
+  {
+    "id": "e046000000000014",
+    "type": "delay",
+    "z": "e046000000000001",
+    "name": "잠깐 기다렸다 한 번 더",
+    "x": 1260,
+    "y": 390,
+    "pauseType": "delay",
+    "timeout": "2",
+    "timeoutUnits": "seconds",
+    "rate": "1",
+    "nbRateUnits": "1",
+    "rateUnits": "second",
+    "randomFirst": "1",
+    "randomLast": "1",
+    "randomUnits": "seconds",
+    "drop": false,
+    "allowrate": false,
+    "wires": [
+      [
+        "e046000000000010"
+      ]
+    ]
+  },
+  {
+    "id": "e046000000000015",
+    "type": "switch",
+    "z": "e046000000000001",
+    "name": "A까지 읽었나?",
+    "x": 1050,
+    "y": 300,
+    "property": "phase",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "eq",
+        "v": "a",
+        "vt": "str"
+      },
+      {
+        "t": "else"
+      }
+    ],
+    "checkall": "false",
+    "repair": false,
+    "outputs": 2,
+    "wires": [
+      [
+        "e046000000000016"
+      ],
+      [
+        "e046000000000017"
+      ]
+    ]
+  },
+  {
+    "id": "e046000000000016",
+    "type": "change",
+    "z": "e046000000000001",
+    "name": "이어서 B 읽기",
+    "x": 1260,
+    "y": 195,
+    "rules": [
+      {
+        "t": "set",
+        "p": "phase",
+        "pt": "msg",
+        "to": "b",
+        "tot": "str"
+      }
+    ],
+    "wires": [
+      [
+        "e046000000000010"
+      ]
+    ]
+  },
+  {
+    "id": "e046000000000017",
+    "type": "function",
+    "z": "e046000000000001",
+    "name": "A와 B 판독 비교",
+    "x": 155,
+    "y": 560,
+    "func": "  const a=msg.answers.a.direction, b=msg.answers.b.direction;\n  msg.changed=a!==b;\n  msg.branch=(!msg.changed && ['downhill','uphill','stationary'].includes(a))?'agree':'review';\n  return msg;\n",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "timeout": 0,
+    "libs": [],
+    "wires": [
+      [
+        "e046000000000018"
+      ]
+    ]
+  },
+  {
+    "id": "e046000000000018",
+    "type": "switch",
+    "z": "e046000000000001",
+    "name": "어디에 기록할까?",
+    "x": 410,
+    "y": 560,
+    "property": "branch",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "eq",
+        "v": "agree",
+        "vt": "str"
+      },
+      {
+        "t": "eq",
+        "v": "review",
+        "vt": "str"
+      }
+    ],
+    "checkall": "false",
+    "repair": false,
+    "outputs": 2,
+    "wires": [
+      [
+        "e046000000000019"
+      ],
+      [
+        "e04600000000001a"
+      ]
+    ]
+  },
+  {
+    "id": "e046000000000019",
+    "type": "change",
+    "z": "e046000000000001",
+    "name": "방향 일치",
+    "x": 650,
+    "y": 510,
+    "rules": [
+      {
+        "t": "set",
+        "p": "branch",
+        "pt": "msg",
+        "to": "agree",
+        "tot": "str"
+      }
+    ],
+    "wires": [
+      [
+        "e04600000000001c"
+      ]
+    ]
+  },
+  {
+    "id": "e04600000000001a",
+    "type": "change",
+    "z": "e046000000000001",
+    "name": "원본 영상 다시 보기",
+    "x": 650,
+    "y": 560,
+    "rules": [
+      {
+        "t": "set",
+        "p": "branch",
+        "pt": "msg",
+        "to": "review",
+        "tot": "str"
+      }
+    ],
+    "wires": [
+      [
+        "e04600000000001c"
+      ]
+    ]
+  },
+  {
+    "id": "e04600000000001b",
+    "type": "change",
+    "z": "e046000000000001",
+    "name": "실행 오류",
+    "x": 650,
+    "y": 670,
+    "rules": [
+      {
+        "t": "set",
+        "p": "branch",
+        "pt": "msg",
+        "to": "error",
+        "tot": "str"
+      }
+    ],
+    "wires": [
+      [
+        "e04600000000001c"
+      ]
+    ]
+  },
+  {
+    "id": "e04600000000001c",
+    "type": "function",
+    "z": "e046000000000001",
+    "name": "클립당 JSON 하나 저장",
+    "x": 960,
+    "y": 560,
+    "func": "  const j=msg.job;\n  const row={sample_id:j.sample_id,protocol:j.protocol,image_sha256:j.image_sha256,tool:'Node-RED',\n    requested_model:msg.reader,reader_model:msg.models.b||msg.models.a||msg.reader,reader_revision:msg.rev,\n    a:msg.answers.a||null,b:msg.answers.b||null,raw:msg.raw,changed:msg.changed??null,\n    branch:msg.branch,error:msg.failure||null,retries:msg.retries,recorded_at:new Date().toISOString()};\n  const temporary=msg.recordFile+'.'+msg._msgid+'.tmp';\n  try {\n    await fs.promises.mkdir(msg.folder,{recursive:true});\n    await fs.promises.writeFile(temporary,JSON.stringify(row,null,2),'utf8');\n    try { await fs.promises.link(temporary,msg.recordFile); }\n    catch(error){if(error.code==='EEXIST') return; throw error;}\n    if(row.branch==='error') node.warn('[Stone review] '+row.sample_id+' '+row.error);\n    return {payload:row,filename:msg.recordFile};\n  }catch(error){node.error(error,msg);}\n  finally{\n    const active=flow.get('stone_active')||{}; delete active[msg.key]; flow.set('stone_active',active);\n    await fs.promises.unlink(temporary).catch(()=>{});\n  }\n",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "timeout": 0,
+    "libs": [
+      {
+        "var": "fs",
+        "module": "fs"
+      }
+    ],
+    "wires": [
+      [
+        "e04600000000001d"
+      ]
+    ]
+  },
+  {
+    "id": "e04600000000001d",
+    "type": "debug",
+    "z": "e046000000000001",
+    "name": "저장 결과와 오류 알림",
+    "x": 1260,
+    "y": 560,
+    "active": true,
+    "tosidebar": true,
+    "console": true,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "wires": []
+  },
+  {
+    "id": "e0460000000000f1",
+    "type": "function",
+    "z": "e046000000000001",
+    "name": "판독값 따로 보기",
+    "func": "const a=msg.answers[msg.phase]; return {payload:{sample_id:msg.job.sample_id,phase:msg.phase.toUpperCase(),direction:a.direction,frames:a.frames}};",
+    "outputs": 1,
+    "x": 930,
+    "y": 445,
+    "wires": [
+      [
+        "e0460000000000f2"
+      ]
+    ]
+  },
+  {
+    "id": "e0460000000000f2",
+    "type": "debug",
+    "z": "e046000000000001",
+    "name": "분기에 넘긴 AI 값",
+    "active": true,
+    "tosidebar": true,
+    "console": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 1200,
+    "y": 445,
+    "wires": []
+  },
+  {
+    "id": "cb93cc66896257aa",
+    "type": "comment",
+    "z": "e045000000000001",
+    "name": "01  입력 파일이 들어오면",
+    "info": "작성 중인 파일은 받지 않는다. 파일을 읽고 이미 처리한 클립은 건너뛴다.",
+    "x": 150,
+    "y": 60,
+    "wires": []
+  },
+  {
+    "id": "88035528fa725a2c",
+    "type": "comment",
+    "z": "e045000000000001",
+    "name": "02  같은 여섯 프레임을 두 번 읽기",
+    "info": "A는 프레임과 질문만, B는 생성 문구 한 줄을 더 넣는다.",
+    "x": 190,
+    "y": 245,
+    "wires": []
+  },
+  {
+    "id": "156e8ae8ccb45fe2",
+    "type": "comment",
+    "z": "e045000000000001",
+    "name": "03  두 답을 비교해 기록하기",
+    "info": "명확한 두 답이 같으면 일치. 답이 다르거나 모호하면 검토. 요청이나 응답이 깨지면 오류.",
+    "x": 176,
+    "y": 475,
+    "wires": []
+  },
+  {
+    "id": "ee697121faf7520a",
+    "type": "comment",
+    "z": "e046000000000001",
+    "name": "01  입력 파일이 들어오면",
+    "info": "작성 중인 파일은 받지 않는다. 파일을 읽고 이미 처리한 클립은 건너뛴다.",
+    "x": 150,
+    "y": 60,
+    "wires": []
+  },
+  {
+    "id": "7589af449352589f",
+    "type": "comment",
+    "z": "e046000000000001",
+    "name": "02  같은 여섯 프레임을 두 번 읽기",
+    "info": "A는 프레임과 질문만, B는 생성 문구 한 줄을 더 넣는다.",
+    "x": 190,
+    "y": 245,
+    "wires": []
+  },
+  {
+    "id": "196726a2cfd55fcc",
+    "type": "comment",
+    "z": "e046000000000001",
+    "name": "03  두 답을 비교해 기록하기",
+    "info": "명확한 두 답이 같으면 일치. 답이 다르거나 모호하면 검토. 요청이나 응답이 깨지면 오류.",
+    "x": 176,
+    "y": 475,
+    "wires": []
+  }
+]

@@ -1,0 +1,22 @@
+{
+ "sample_id":"clip05","protocol":"stone-v2","image_sha256":"5640526e300652673bab68e7f66bbab27d19387cb52b74366ddbba535a755269",
+ "tool":"NiFi","requested_model":"qwen3-vl:2b-instruct","reader_model":"qwen3-vl:2b-instruct",
+ "reader_revision":"afc393e3572c",
+ "a":{
+  "direction": "downhill",
+  "frames": [
+    1,
+    2
+  ],
+  "evidence": "In frames 1 and 2, the stone is positioned at the same elevation on the slope, but in frame 2, the stone has moved slightly further down the slope compared to frame 1. This indicates a consistent downhill movement along the slope."
+},"b":{
+  "direction": "downhill",
+  "frames": [
+    1,
+    2
+  ],
+  "evidence": "In frames 1 and 2, the stone is positioned at the top of the slope, and in frame 2, it has moved slightly further down the slope, indicating a downhill motion. The path of the stone is clearly visible in the dirt, and the stone's position is consistent with a rolling motion down the slope."
+},"changed":false,
+ "branch":"agree","error":null,
+ "recorded_at":"2026-12-01T04:40:22.623Z"
+}

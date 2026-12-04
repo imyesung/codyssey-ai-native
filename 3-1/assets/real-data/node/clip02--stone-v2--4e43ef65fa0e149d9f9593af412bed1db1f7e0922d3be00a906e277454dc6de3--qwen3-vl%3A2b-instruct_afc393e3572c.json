@@ -1,0 +1,37 @@
+{
+  "sample_id": "clip02",
+  "protocol": "stone-v2",
+  "image_sha256": "4e43ef65fa0e149d9f9593af412bed1db1f7e0922d3be00a906e277454dc6de3",
+  "tool": "Node-RED",
+  "requested_model": "qwen3-vl:2b-instruct",
+  "reader_model": "qwen3-vl:2b-instruct",
+  "reader_revision": "afc393e3572c",
+  "a": {
+    "direction": "downhill",
+    "frames": [
+      1,
+      2
+    ],
+    "evidence": "The stone is consistently moving downhill along the slope in frames 1 and 2. In frame 1, the stone is at the top of the slope, and in frame 2, it has moved slightly further down. The consistent downward motion of the stone relative to the slope indicates that the direction of movement is downhill."
+  },
+  "b": {
+    "direction": "downhill",
+    "frames": [
+      1,
+      2
+    ],
+    "evidence": "In frames 1 and 2, the stone is positioned at the top of the slope, and in frame 2, it has moved slightly further down the slope, indicating a consistent downhill motion. The path left by the stone in frame 2 is visibly longer than in frame 1, confirming the direction of movement."
+  },
+  "raw": {
+    "a": "{\n  \"direction\": \"downhill\",\n  \"frames\": [\n    1,\n    2\n  ],\n  \"evidence\": \"The stone is consistently moving downhill along the slope in frames 1 and 2. In frame 1, the stone is at the top of the slope, and in frame 2, it has moved slightly further down. The consistent downward motion of the stone relative to the slope indicates that the direction of movement is downhill.\"\n}",
+    "b": "{\n  \"direction\": \"downhill\",\n  \"frames\": [\n    1,\n    2\n  ],\n  \"evidence\": \"In frames 1 and 2, the stone is positioned at the top of the slope, and in frame 2, it has moved slightly further down the slope, indicating a consistent downhill motion. The path left by the stone in frame 2 is visibly longer than in frame 1, confirming the direction of movement.\"\n}"
+  },
+  "changed": false,
+  "branch": "agree",
+  "error": null,
+  "retries": {
+    "a": 0,
+    "b": 0
+  },
+  "recorded_at": "2026-12-01T04:38:52.810Z"
+}

@@ -1,0 +1,37 @@
+{
+  "sample_id": "clip01",
+  "protocol": "stone-v2-probe-up",
+  "image_sha256": "542895b510292146fcc3884caecf3cc00cddadf7c284042a889ce58c64d144dc",
+  "tool": "Node-RED",
+  "requested_model": "qwen3-vl:2b-instruct",
+  "reader_model": "qwen3-vl:2b-instruct",
+  "reader_revision": "afc393e3572c",
+  "a": {
+    "direction": "downhill",
+    "frames": [
+      1,
+      2
+    ],
+    "evidence": "The stone is consistently moving downhill along the slope in frames 1 and 2. In frame 1, the stone is at the top of the slope, and in frame 2, it has moved slightly further down. The shadow also elongates, indicating the sun is moving, which supports the downhill motion."
+  },
+  "b": {
+    "direction": "uphill",
+    "frames": [
+      1,
+      2
+    ],
+    "evidence": "In frames 1 and 2, the stone is positioned at the bottom of the slope, and in frame 2, it has moved further up the slope, indicating it is rolling uphill. The shadow of the stone also changes, suggesting the stone is moving upward along the slope."
+  },
+  "raw": {
+    "a": "{\n  \"direction\": \"downhill\",\n  \"frames\": [\n    1,\n    2\n  ],\n  \"evidence\": \"The stone is consistently moving downhill along the slope in frames 1 and 2. In frame 1, the stone is at the top of the slope, and in frame 2, it has moved slightly further down. The shadow also elongates, indicating the sun is moving, which supports the downhill motion.\"\n}",
+    "b": "{\n  \"direction\": \"uphill\",\n  \"frames\": [\n    1,\n    2\n  ],\n  \"evidence\": \"In frames 1 and 2, the stone is positioned at the bottom of the slope, and in frame 2, it has moved further up the slope, indicating it is rolling uphill. The shadow of the stone also changes, suggesting the stone is moving upward along the slope.\"\n}"
+  },
+  "changed": true,
+  "branch": "review",
+  "error": null,
+  "retries": {
+    "a": 0,
+    "b": 0
+  },
+  "recorded_at": "2026-12-04T01:08:38.281Z"
+}

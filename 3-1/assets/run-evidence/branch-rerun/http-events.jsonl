@@ -1,0 +1,6 @@
+{"at": "2026-12-03T04:26:35.325080+00:00", "sample_id": "clip02", "phase": "a", "attempt": 1, "status": 200, "server": "local-fixed-fixture", "peer": "127.0.0.1"}
+{"at": "2026-12-03T04:26:35.334454+00:00", "sample_id": "clip02", "phase": "b", "attempt": 1, "status": 200, "server": "local-fixed-fixture", "peer": "127.0.0.1"}
+{"at": "2026-12-03T04:28:14.680292+00:00", "sample_id": "clip05", "phase": "a", "attempt": 1, "status": 503, "server": "local-fixed-fixture", "peer": "127.0.0.1"}
+{"at": "2026-12-03T04:28:16.693427+00:00", "sample_id": "clip05", "phase": "a", "attempt": 2, "status": 503, "server": "local-fixed-fixture", "peer": "127.0.0.1"}
+{"at": "2026-12-03T04:31:17.108445+00:00", "sample_id": "clip01", "phase": "a", "attempt": 1, "status": 200, "server": "local-fixed-fixture", "peer": "127.0.0.1"}
+{"at": "2026-12-03T04:31:17.115711+00:00", "sample_id": "clip01", "phase": "b", "attempt": 1, "status": 200, "server": "local-fixed-fixture", "peer": "127.0.0.1"}

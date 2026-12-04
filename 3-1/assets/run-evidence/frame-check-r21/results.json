@@ -1,0 +1,164 @@
+{
+  "test": "근거 문장의 프레임 번호 검사",
+  "scope": "영상 방향 판정이나 본실험 분기가 아니라 별도 탭의 Function만 시험했다.",
+  "node_red_version": "5.0.10",
+  "node_js_version": "v24.22.3",
+  "browser": "Google Chrome 158.0.8127.89",
+  "function_sha256": "16eedf388d12fff75707c82d93d8d7eade111400f1755cccf1abe2e4515853cd",
+  "method": "실제 Node-RED 편집기에서 여섯 Inject 버튼을 각각 한 번 눌렀다. 같은 입력과 실행 결과를 Debug 목록과 편집기가 받은 Debug 메시지에서 대조했다. 받은 Function 원문은 수정하지 않았다.",
+  "expected_comparison": "expected에 명시된 필드를 비교한다. observed는 Debug에서 직접 받은 전체 msg.payload다.",
+  "model_calls_in_these_tests": 0,
+  "case_count": 6,
+  "cases_matching_expected": 5,
+  "cases": [
+    {
+      "case_id": "existing-frame-pair",
+      "input": {
+        "evidence": "From frame 1 to frame 2.",
+        "frames": [
+          1,
+          2
+        ]
+      },
+      "expected": {
+        "status": "no_explicit_mismatch",
+        "extra": []
+      },
+      "observed": {
+        "status": "no_explicit_mismatch",
+        "extra": []
+      },
+      "expected_fields_match": true,
+      "observed_at": "2026-12-03T04:46:28.260Z",
+      "editor_debug_verified": true
+    },
+    {
+      "case_id": "existing-extra-digit",
+      "input": {
+        "evidence": "At frame 3 the object clears the marker.",
+        "frames": [
+          1,
+          2
+        ]
+      },
+      "expected": {
+        "status": "review_frame_reference",
+        "extra": [
+          3
+        ]
+      },
+      "observed": {
+        "status": "review_frame_reference",
+        "extra": [
+          3
+        ]
+      },
+      "expected_fields_match": true,
+      "observed_at": "2026-12-03T04:46:29.068Z",
+      "editor_debug_verified": true
+    },
+    {
+      "case_id": "existing-coordinated-ordinal",
+      "input": {
+        "evidence": "Between the second and the third picture.",
+        "frames": [
+          1,
+          2
+        ]
+      },
+      "expected": {
+        "status": "review_frame_reference",
+        "extra": [
+          3
+        ]
+      },
+      "observed": {
+        "status": "review_frame_reference",
+        "extra": [
+          3
+        ]
+      },
+      "expected_fields_match": true,
+      "observed_at": "2026-12-03T04:46:29.360Z",
+      "editor_debug_verified": true
+    },
+    {
+      "case_id": "third-stone-not-a-frame",
+      "input": {
+        "evidence": "The third stone is visible in frame 2.",
+        "frames": [
+          1,
+          2
+        ]
+      },
+      "expected": {
+        "status": "no_explicit_mismatch",
+        "extra": []
+      },
+      "observed": {
+        "status": "no_explicit_mismatch",
+        "extra": []
+      },
+      "expected_fields_match": true,
+      "observed_at": "2026-12-03T04:46:29.704Z",
+      "editor_debug_verified": true
+    },
+    {
+      "case_id": "invalid-input",
+      "input": {
+        "evidence": null,
+        "frames": [
+          1,
+          2
+        ]
+      },
+      "expected": {
+        "status": "invalid_input",
+        "extra": []
+      },
+      "observed": {
+        "status": "invalid_input",
+        "extra": []
+      },
+      "expected_fields_match": true,
+      "observed_at": "2026-12-03T04:46:30.065Z",
+      "editor_debug_verified": true
+    },
+    {
+      "case_id": "regression-plural-frames",
+      "input": {
+        "evidence": "The distance changes between frames 1 and 3.",
+        "frames": [
+          1,
+          2
+        ]
+      },
+      "expected": {
+        "status": "review_frame_reference",
+        "extra": [
+          3
+        ]
+      },
+      "observed": {
+        "status": "no_explicit_mismatch",
+        "extra": []
+      },
+      "expected_fields_match": false,
+      "observed_at": "2026-12-03T04:46:30.386Z",
+      "editor_debug_verified": true,
+      "previous_version_comparison": {
+        "source": "run-evidence/evidence-frame-function.js",
+        "function_sha256": "4ab9a94cb1678c3f5325d66c83df5ad96ce21d9c01a18d54524b864639524f4f",
+        "same_inject": true,
+        "observed": {
+          "outcome": "review_frame_reference",
+          "extra": [
+            3
+          ]
+        },
+        "observed_at": "2026-12-03T04:46:30.386Z",
+        "editor_debug_verified": true
+      }
+    }
+  ]
+}

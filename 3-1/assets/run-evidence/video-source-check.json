@@ -1,0 +1,52 @@
+[
+  {
+    "clip": "clip01",
+    "generator": "Cosmos-Diff-7B",
+    "video_sha256": "69054548e3f15bf032cd6103b462ed155941ed319c5a76eb5560bbef0957627c",
+    "bytes": 1278262,
+    "width": 1280,
+    "height": 704,
+    "r_frame_rate": "24/1",
+    "nb_frames": "121"
+  },
+  {
+    "clip": "clip02",
+    "generator": "Wan2.1-14B",
+    "video_sha256": "54725218eb063a592fee87a524988167a01997403341baa8dc02dc169f6443c5",
+    "bytes": 7751377,
+    "width": 832,
+    "height": 480,
+    "r_frame_rate": "16/1",
+    "nb_frames": "61"
+  },
+  {
+    "clip": "clip03",
+    "generator": "VideoCrafter-2",
+    "video_sha256": "f96da8854ae0e60664cdb7b525a53a718da1c24576759845f1261dc30472d204",
+    "bytes": 2183920,
+    "width": 512,
+    "height": 320,
+    "r_frame_rate": "10/1",
+    "nb_frames": "32"
+  },
+  {
+    "clip": "clip04",
+    "generator": "Hunyuan-13B",
+    "video_sha256": "cb0805ed6164efec3bf46c0fe24e4428caf36bdfef38bd4594d3cdcc113d14e4",
+    "bytes": 443313,
+    "width": 512,
+    "height": 320,
+    "r_frame_rate": "15/1",
+    "nb_frames": "61"
+  },
+  {
+    "clip": "clip05",
+    "generator": "CogVideoX-5B",
+    "video_sha256": "1833e86c18d3079855aa30c7b55dd42e2033589a63dfdce7797fbad05637c209",
+    "bytes": 1062092,
+    "width": 720,
+    "height": 480,
+    "r_frame_rate": "8/1",
+    "nb_frames": "49"
+  }
+]

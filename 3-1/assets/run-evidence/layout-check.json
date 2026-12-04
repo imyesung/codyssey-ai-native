@@ -1,0 +1,30 @@
+{
+  "node-red.json": {
+    "nodes_preserved": 19,
+    "labels_added": 3,
+    "wires_and_behavior_identical": true
+  },
+  "node-red-capture.json": {
+    "nodes_preserved": 42,
+    "labels_added": 6,
+    "wires_and_behavior_identical": true,
+    "native_editor": {
+      "opened": true,
+      "tabs": 2,
+      "screenshot": "07-node-red-korean-layout.jpg",
+      "new_inference_calls": 0
+    }
+  },
+  "nifi.json": {
+    "processors_preserved": 23,
+    "connections_preserved": 35,
+    "labels_added": 6,
+    "wires_and_behavior_identical": true,
+    "native_import": {
+      "processors": 23,
+      "invalid": 0,
+      "screenshot": "08-nifi-korean-layout.jpg",
+      "new_inference_calls": 0
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+ "sample_id":"clip01","protocol":"stone-v2","image_sha256":"542895b510292146fcc3884caecf3cc00cddadf7c284042a889ce58c64d144dc",
+ "tool":"NiFi","requested_model":"qwen3-vl:2b-instruct","reader_model":"qwen3-vl:2b-instruct",
+ "reader_revision":"afc393e3572c",
+ "a":{
+  "direction": "downhill",
+  "frames": [
+    1,
+    2
+  ],
+  "evidence": "The stone is moving from a higher position on the slope to a lower position in the sequence. In frame 1, the stone is at the top of the slope, and in frame 2, it has moved down the slope, indicating a downhill motion. The fixed terrain and the shadow patterns support this observation."
+},"b":{
+  "direction": "downhill",
+  "frames": [
+    1,
+    2
+  ],
+  "evidence": "The stone is consistently moving down the slope in frames 1 and 2, with the shadow and the path indicating a downward motion. In frame 1, the stone is at the top of the slope, and in frame 2, it has moved slightly further down. The path in the dirt is also visible, showing the direction of movement."
+},"changed":false,
+ "branch":"agree","error":null,
+ "recorded_at":"2026-12-01T05:54:29.674Z"
+}

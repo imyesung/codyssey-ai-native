@@ -1,0 +1,43 @@
+[
+  {
+    "input": {
+      "evidence": "From frame 1 to frame 2.",
+      "frames": [
+        1,
+        2
+      ]
+    },
+    "result": {
+      "outcome": "no_explicit_mismatch",
+      "extra": []
+    }
+  },
+  {
+    "input": {
+      "evidence": "At frame 3 the object clears the marker.",
+      "frames": [
+        1,
+        2
+      ]
+    },
+    "result": {
+      "outcome": "review_frame_reference",
+      "extra": [
+        3
+      ]
+    }
+  },
+  {
+    "input": {
+      "evidence": "Between the second and the third picture.",
+      "frames": [
+        1,
+        2
+      ]
+    },
+    "result": {
+      "outcome": "no_explicit_mismatch",
+      "extra": []
+    }
+  }
+]

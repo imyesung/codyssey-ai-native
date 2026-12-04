@@ -1,0 +1,22 @@
+{
+ "sample_id":"clip04","protocol":"stone-v2","image_sha256":"bb9d8002dbccc42fdf36b4e25e94c40d0b9744067cab8eb729cbf575fa73e318",
+ "tool":"NiFi","requested_model":"qwen3-vl:2b-instruct","reader_model":"qwen3-vl:2b-instruct",
+ "reader_revision":"afc393e3572c",
+ "a":{
+  "direction": "downhill",
+  "frames": [
+    1,
+    2
+  ],
+  "evidence": "The stone is positioned at the same elevation in frames 1 and 2, but in frame 3 it has moved downhill. The slope is consistent, and the stone's position relative to the slope indicates a downhill movement. The fixed landmark is the hillside, which is consistent in all frames, and the stone's position relative to it changes from frame 1 to 3, indicating a downhill movement."
+},"b":{
+  "direction": "downhill",
+  "frames": [
+    1,
+    2
+  ],
+  "evidence": "The stone is positioned at the top of the hill in frame 1 and is clearly moving down the slope in frame 2, with the path of motion visible in the dirt. The stone's position is consistent with a downhill movement, and the fixed terrain shows no significant changes between frames 1 and 2."
+},"changed":false,
+ "branch":"agree","error":null,
+ "recorded_at":"2026-12-01T04:40:17.428Z"
+}

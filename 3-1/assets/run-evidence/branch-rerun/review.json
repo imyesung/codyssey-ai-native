@@ -1,0 +1,37 @@
+{
+  "sample_id": "clip02",
+  "protocol": "synthetic-v2",
+  "image_sha256": "7a2eb958b1dd7bc6ec4ff547551c0835ef652150192ddff92beb987bcfc826e4",
+  "tool": "Node-RED",
+  "requested_model": "qwen3-vl:2b-instruct",
+  "reader_model": "qwen3-vl:2b-instruct",
+  "reader_revision": "afc393e3572c",
+  "a": {
+    "direction": "downhill",
+    "frames": [
+      1,
+      2
+    ],
+    "evidence": "Synthetic response. No visual observation."
+  },
+  "b": {
+    "direction": "uphill",
+    "frames": [
+      1,
+      2
+    ],
+    "evidence": "Synthetic response. No visual observation."
+  },
+  "raw": {
+    "a": "{\"direction\": \"downhill\", \"frames\": [1, 2], \"evidence\": \"Synthetic response. No visual observation.\"}",
+    "b": "{\"direction\": \"uphill\", \"frames\": [1, 2], \"evidence\": \"Synthetic response. No visual observation.\"}"
+  },
+  "changed": true,
+  "branch": "review",
+  "error": null,
+  "retries": {
+    "a": 0,
+    "b": 0
+  },
+  "recorded_at": "2026-12-03T04:26:35.336Z"
+}

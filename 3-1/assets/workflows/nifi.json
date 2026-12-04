@@ -1,0 +1,3889 @@
+{
+  "flowContents": {
+    "position": {
+      "x": 40.0,
+      "y": 60.0
+    },
+    "processGroups": [],
+    "remoteProcessGroups": [],
+    "inputPorts": [],
+    "outputPorts": [],
+    "labels": [
+      {
+        "identifier": "baa218c5-f64d-57a5-bdde-10b4ddac6092",
+        "instanceIdentifier": "baa218c5-f64d-57a5-bdde-10b4ddac6092",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "componentType": "LABEL",
+        "position": {
+          "x": 40,
+          "y": 30
+        },
+        "label": "01  입력 파일이 들어오면",
+        "style": {
+          "font-size": "19px",
+          "background-color": "#ffffff"
+        },
+        "width": 350,
+        "height": 48
+      },
+      {
+        "identifier": "6e47c3ff-a71a-51d2-a52f-821e991cdb29",
+        "instanceIdentifier": "6e47c3ff-a71a-51d2-a52f-821e991cdb29",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "componentType": "LABEL",
+        "position": {
+          "x": 40,
+          "y": 235
+        },
+        "label": "02  같은 여섯 프레임을 두 번 읽기",
+        "style": {
+          "font-size": "19px",
+          "background-color": "#ffffff"
+        },
+        "width": 455,
+        "height": 48
+      },
+      {
+        "identifier": "36a3ef02-b2a1-597c-bb76-3116dac97577",
+        "instanceIdentifier": "36a3ef02-b2a1-597c-bb76-3116dac97577",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "componentType": "LABEL",
+        "position": {
+          "x": 40,
+          "y": 460
+        },
+        "label": "03  응답 형식 확인",
+        "style": {
+          "font-size": "19px",
+          "background-color": "#ffffff"
+        },
+        "width": 390,
+        "height": 48
+      },
+      {
+        "identifier": "074f3ca4-19ba-5f5c-839e-3a605cc40109",
+        "instanceIdentifier": "074f3ca4-19ba-5f5c-839e-3a605cc40109",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "componentType": "LABEL",
+        "position": {
+          "x": 40,
+          "y": 900
+        },
+        "label": "04  두 답을 비교해 저장",
+        "style": {
+          "font-size": "19px",
+          "background-color": "#ffffff"
+        },
+        "width": 638,
+        "height": 48
+      },
+      {
+        "identifier": "b0f2b5a9-05a7-5f57-bbc4-593578926142",
+        "instanceIdentifier": "b0f2b5a9-05a7-5f57-bbc4-593578926142",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "componentType": "LABEL",
+        "position": {
+          "x": 1300,
+          "y": 1360
+        },
+        "label": "오른쪽 우회선: 입력 또는 저장 오류",
+        "style": {
+          "font-size": "19px",
+          "background-color": "#ffffff"
+        },
+        "width": 400,
+        "height": 48
+      },
+      {
+        "identifier": "0f0b5114-b88c-57e2-a882-4314b0f1a592",
+        "instanceIdentifier": "0f0b5114-b88c-57e2-a882-4314b0f1a592",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "componentType": "LABEL",
+        "position": {
+          "x": 20,
+          "y": 1148
+        },
+        "label": "왼쪽 우회선: 요청 또는 응답 오류",
+        "style": {
+          "font-size": "16px",
+          "background-color": "#ffffff"
+        },
+        "width": 375,
+        "height": 42
+      }
+    ],
+    "funnels": [],
+    "controllerServices": [],
+    "defaultFlowFileExpiration": "0 sec",
+    "defaultBackPressureObjectThreshold": 100,
+    "defaultBackPressureDataSizeThreshold": "16 MB",
+    "scheduledState": "ENABLED",
+    "executionEngine": "INHERITED",
+    "maxConcurrentTasks": 1,
+    "statelessFlowTimeout": "1 min",
+    "flowFileConcurrency": "UNBOUNDED",
+    "flowFileOutboundPolicy": "STREAM_WHEN_AVAILABLE",
+    "componentType": "PROCESS_GROUP",
+    "identifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+    "instanceIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+    "name": "돌의 이동 방향",
+    "comments": "Prepared sample inbox and a single local visual reader.",
+    "parameterContextName": null,
+    "processors": [
+      {
+        "type": "org.apache.nifi.processors.standard.ListFile",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.12.0"
+        },
+        "style": {},
+        "schedulingPeriod": "1 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "2 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "scheduledState": "ENABLED",
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 sec",
+        "componentType": "PROCESSOR",
+        "identifier": "b8fe7079-56b9-4c03-bb1c-3e1e009302e9",
+        "instanceIdentifier": "b8fe7079-56b9-4c03-bb1c-3e1e009302e9",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "name": "새 입력 파일 감시",
+        "comments": "",
+        "position": {
+          "x": 40,
+          "y": 120
+        },
+        "properties": {
+          "Minimum File Age": "2 secs",
+          "Entity Tracking Initial Listing Target": "all",
+          "Maximum File Age": null,
+          "Track Performance": "false",
+          "Entity Tracking State Cache": null,
+          "Maximum File Size": null,
+          "Max Disk Operation Time": "10 secs",
+          "Max Directory Listing Time": "3 mins",
+          "Recurse Subdirectories": "false",
+          "File Filter": "^clip0[1-5]([ _-].*)?\\.json$",
+          "Path Filter": null,
+          "Include File Attributes": "true",
+          "Input Directory Location": "Local",
+          "Target System Timestamp Precision": "auto-detect",
+          "Input Directory": "/path/to/stone-run/nifi-inbox",
+          "Entity Tracking Node Identifier": "${hostname()}",
+          "Record Writer": null,
+          "Minimum File Size": "1 B",
+          "Ignore Hidden Files": "true",
+          "Listing Strategy": "timestamps",
+          "Entity Tracking Time Window": "3 hours",
+          "Maximum Number of Files to Track": "100000"
+        },
+        "propertyDescriptors": {
+          "Minimum File Age": {
+            "name": "Minimum File Age",
+            "displayName": "Minimum File Age",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Entity Tracking Initial Listing Target": {
+            "name": "Entity Tracking Initial Listing Target",
+            "displayName": "Entity Tracking Initial Listing Target",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Maximum File Age": {
+            "name": "Maximum File Age",
+            "displayName": "Maximum File Age",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Track Performance": {
+            "name": "Track Performance",
+            "displayName": "Track Performance",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Entity Tracking State Cache": {
+            "name": "Entity Tracking State Cache",
+            "displayName": "Entity Tracking State Cache",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Maximum File Size": {
+            "name": "Maximum File Size",
+            "displayName": "Maximum File Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Max Disk Operation Time": {
+            "name": "Max Disk Operation Time",
+            "displayName": "Max Disk Operation Time",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Max Directory Listing Time": {
+            "name": "Max Directory Listing Time",
+            "displayName": "Max Directory Listing Time",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Recurse Subdirectories": {
+            "name": "Recurse Subdirectories",
+            "displayName": "Recurse Subdirectories",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "File Filter": {
+            "name": "File Filter",
+            "displayName": "File Filter",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Path Filter": {
+            "name": "Path Filter",
+            "displayName": "Path Filter",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Include File Attributes": {
+            "name": "Include File Attributes",
+            "displayName": "Include File Attributes",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Input Directory Location": {
+            "name": "Input Directory Location",
+            "displayName": "Input Directory Location",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Target System Timestamp Precision": {
+            "name": "Target System Timestamp Precision",
+            "displayName": "Target System Timestamp Precision",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Input Directory": {
+            "name": "Input Directory",
+            "displayName": "Input Directory",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Entity Tracking Node Identifier": {
+            "name": "Entity Tracking Node Identifier",
+            "displayName": "Entity Tracking Node Identifier",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Record Writer": {
+            "name": "Record Writer",
+            "displayName": "Record Writer",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Minimum File Size": {
+            "name": "Minimum File Size",
+            "displayName": "Minimum File Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Ignore Hidden Files": {
+            "name": "Ignore Hidden Files",
+            "displayName": "Ignore Hidden Files",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Listing Strategy": {
+            "name": "Listing Strategy",
+            "displayName": "Listing Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Entity Tracking Time Window": {
+            "name": "Entity Tracking Time Window",
+            "displayName": "Entity Tracking Time Window",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Maximum Number of Files to Track": {
+            "name": "Maximum Number of Files to Track",
+            "displayName": "Maximum Number of Files to Track",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "autoTerminatedRelationships": [],
+        "retriedRelationships": [],
+        "retryCount": 0
+      },
+      {
+        "type": "org.apache.nifi.processors.standard.FetchFile",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.12.0"
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "2 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "scheduledState": "ENABLED",
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 sec",
+        "componentType": "PROCESSOR",
+        "identifier": "73eb0331-2c2f-432b-a403-92e28ad8d013",
+        "instanceIdentifier": "73eb0331-2c2f-432b-a403-92e28ad8d013",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "name": "파일 읽기",
+        "comments": "",
+        "position": {
+          "x": 460,
+          "y": 120
+        },
+        "properties": {
+          "Move Conflict Strategy": "Rename",
+          "Move Destination Directory": null,
+          "File not Found Log Level": "ERROR",
+          "Permission Denied Log Level": "ERROR",
+          "File to Fetch": "${absolute.path}${filename}",
+          "Completion Strategy": "None"
+        },
+        "propertyDescriptors": {
+          "Move Conflict Strategy": {
+            "name": "Move Conflict Strategy",
+            "displayName": "Move Conflict Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Move Destination Directory": {
+            "name": "Move Destination Directory",
+            "displayName": "Move Destination Directory",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "File not Found Log Level": {
+            "name": "File not Found Log Level",
+            "displayName": "File not Found Log Level",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Permission Denied Log Level": {
+            "name": "Permission Denied Log Level",
+            "displayName": "Permission Denied Log Level",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "File to Fetch": {
+            "name": "File to Fetch",
+            "displayName": "File to Fetch",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Completion Strategy": {
+            "name": "Completion Strategy",
+            "displayName": "Completion Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "autoTerminatedRelationships": [],
+        "retriedRelationships": [],
+        "retryCount": 0
+      },
+      {
+        "type": "org.apache.nifi.processors.standard.EvaluateJsonPath",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.12.0"
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "2 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "scheduledState": "ENABLED",
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 sec",
+        "componentType": "PROCESSOR",
+        "identifier": "24d35d7d-c742-4f77-be90-f4f17384bf98",
+        "instanceIdentifier": "24d35d7d-c742-4f77-be90-f4f17384bf98",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "name": "클립 번호와 해시 읽기",
+        "comments": "",
+        "position": {
+          "x": 880,
+          "y": 120
+        },
+        "properties": {
+          "Destination": "flowfile-attribute",
+          "Max String Length": "20 MB",
+          "Return Type": "scalar",
+          "Null Value Representation": "empty string",
+          "Path Not Found Behavior": "ignore",
+          "sample.id": "$.sample_id",
+          "image.hash": "$.image_sha256",
+          "experiment": "$.protocol",
+          "requested.model": "$.a.model"
+        },
+        "propertyDescriptors": {
+          "Destination": {
+            "name": "Destination",
+            "displayName": "Destination",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Max String Length": {
+            "name": "Max String Length",
+            "displayName": "Max String Length",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Return Type": {
+            "name": "Return Type",
+            "displayName": "Return Type",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Null Value Representation": {
+            "name": "Null Value Representation",
+            "displayName": "Null Value Representation",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Path Not Found Behavior": {
+            "name": "Path Not Found Behavior",
+            "displayName": "Path Not Found Behavior",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "sample.id": {
+            "name": "sample.id",
+            "displayName": "sample.id",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "image.hash": {
+            "name": "image.hash",
+            "displayName": "image.hash",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "experiment": {
+            "name": "experiment",
+            "displayName": "experiment",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "requested.model": {
+            "name": "requested.model",
+            "displayName": "requested.model",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          }
+        },
+        "autoTerminatedRelationships": [],
+        "retriedRelationships": [],
+        "retryCount": 0
+      },
+      {
+        "type": "org.apache.nifi.processors.standard.RouteOnAttribute",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.12.0"
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "2 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "scheduledState": "ENABLED",
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 sec",
+        "componentType": "PROCESSOR",
+        "identifier": "689c9475-23d4-4dcd-8b93-a2bc985d2aef",
+        "instanceIdentifier": "689c9475-23d4-4dcd-8b93-a2bc985d2aef",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "name": "입력 정보가 맞나?",
+        "comments": "",
+        "position": {
+          "x": 1300,
+          "y": 120
+        },
+        "properties": {
+          "Routing Strategy": "Route to Property name",
+          "valid": "${sample.id:matches(\"^clip0[1-5]$\"):and(${image.hash:matches(\"^[0-9a-f]{64}$\")}):and(${experiment:matches(\"^[a-z0-9-]{1,40}$\")})}"
+        },
+        "propertyDescriptors": {
+          "Routing Strategy": {
+            "name": "Routing Strategy",
+            "displayName": "Routing Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "valid": {
+            "name": "valid",
+            "displayName": "valid",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          }
+        },
+        "autoTerminatedRelationships": [],
+        "retriedRelationships": [],
+        "retryCount": 0
+      },
+      {
+        "type": "org.apache.nifi.processors.standard.EvaluateJsonPath",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.12.0"
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "2 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "scheduledState": "ENABLED",
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 sec",
+        "componentType": "PROCESSOR",
+        "identifier": "f468ea7d-4264-4ce9-8fd7-e6053eb3772c",
+        "instanceIdentifier": "f468ea7d-4264-4ce9-8fd7-e6053eb3772c",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "name": "A와 B 질문 꺼내기",
+        "comments": "",
+        "position": {
+          "x": 1300,
+          "y": 335
+        },
+        "properties": {
+          "Destination": "flowfile-attribute",
+          "Max String Length": "20 MB",
+          "Return Type": "json",
+          "Null Value Representation": "empty string",
+          "Path Not Found Behavior": "ignore",
+          "request.a": "$.a",
+          "request.b": "$.b"
+        },
+        "propertyDescriptors": {
+          "Destination": {
+            "name": "Destination",
+            "displayName": "Destination",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Max String Length": {
+            "name": "Max String Length",
+            "displayName": "Max String Length",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Return Type": {
+            "name": "Return Type",
+            "displayName": "Return Type",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Null Value Representation": {
+            "name": "Null Value Representation",
+            "displayName": "Null Value Representation",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Path Not Found Behavior": {
+            "name": "Path Not Found Behavior",
+            "displayName": "Path Not Found Behavior",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "request.a": {
+            "name": "request.a",
+            "displayName": "request.a",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "request.b": {
+            "name": "request.b",
+            "displayName": "request.b",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          }
+        },
+        "autoTerminatedRelationships": [],
+        "retriedRelationships": [],
+        "retryCount": 0
+      },
+      {
+        "type": "org.apache.nifi.processors.attributes.UpdateAttribute",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-update-attribute-nar",
+          "version": "2.12.0"
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "2 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "scheduledState": "ENABLED",
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 sec",
+        "componentType": "PROCESSOR",
+        "identifier": "228b3776-4a5c-40c2-abed-aaa5ec31d81d",
+        "instanceIdentifier": "228b3776-4a5c-40c2-abed-aaa5ec31d81d",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "name": "A부터 읽기",
+        "comments": "",
+        "position": {
+          "x": 880,
+          "y": 335
+        },
+        "properties": {
+          "Delete Attributes Expression": null,
+          "Store State": "Do not store state",
+          "Cache Value Lookup Cache Size": "100",
+          "Stateful Variables Initial Value": null,
+          "phase": "a",
+          "reader.revision": "afc393e3572c"
+        },
+        "propertyDescriptors": {
+          "Delete Attributes Expression": {
+            "name": "Delete Attributes Expression",
+            "displayName": "Delete Attributes Expression",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Store State": {
+            "name": "Store State",
+            "displayName": "Store State",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Cache Value Lookup Cache Size": {
+            "name": "Cache Value Lookup Cache Size",
+            "displayName": "Cache Value Lookup Cache Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Stateful Variables Initial Value": {
+            "name": "Stateful Variables Initial Value",
+            "displayName": "Stateful Variables Initial Value",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "phase": {
+            "name": "phase",
+            "displayName": "phase",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "reader.revision": {
+            "name": "reader.revision",
+            "displayName": "reader.revision",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          }
+        },
+        "autoTerminatedRelationships": [],
+        "retriedRelationships": [],
+        "retryCount": 0
+      },
+      {
+        "type": "org.apache.nifi.processors.standard.ReplaceText",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.12.0"
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "2 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "scheduledState": "ENABLED",
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 sec",
+        "componentType": "PROCESSOR",
+        "identifier": "73107b00-a65d-4b70-b2ed-1ac0cc1842c7",
+        "instanceIdentifier": "73107b00-a65d-4b70-b2ed-1ac0cc1842c7",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "name": "A 또는 B 질문 고르기",
+        "comments": "",
+        "position": {
+          "x": 460,
+          "y": 335
+        },
+        "properties": {
+          "Replacement Value": "${phase:equals('a'):ifElse(${request.a},${request.b})}",
+          "Search Value": "(?s)(^.*$)",
+          "Evaluation Mode": "Entire text",
+          "Text to Prepend": null,
+          "Line-by-Line Evaluation Mode": "All",
+          "Character Set": "UTF-8",
+          "Maximum Buffer Size": "4 MB",
+          "Replacement Strategy": "Always Replace",
+          "Text to Append": null
+        },
+        "propertyDescriptors": {
+          "Replacement Value": {
+            "name": "Replacement Value",
+            "displayName": "Replacement Value",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Search Value": {
+            "name": "Search Value",
+            "displayName": "Search Value",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Evaluation Mode": {
+            "name": "Evaluation Mode",
+            "displayName": "Evaluation Mode",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Text to Prepend": {
+            "name": "Text to Prepend",
+            "displayName": "Text to Prepend",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Line-by-Line Evaluation Mode": {
+            "name": "Line-by-Line Evaluation Mode",
+            "displayName": "Line-by-Line Evaluation Mode",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Character Set": {
+            "name": "Character Set",
+            "displayName": "Character Set",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Maximum Buffer Size": {
+            "name": "Maximum Buffer Size",
+            "displayName": "Maximum Buffer Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Replacement Strategy": {
+            "name": "Replacement Strategy",
+            "displayName": "Replacement Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Text to Append": {
+            "name": "Text to Append",
+            "displayName": "Text to Append",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "autoTerminatedRelationships": [],
+        "retriedRelationships": [],
+        "retryCount": 0
+      },
+      {
+        "type": "org.apache.nifi.processors.standard.InvokeHTTP",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.12.0"
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "2 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "scheduledState": "ENABLED",
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 sec",
+        "componentType": "PROCESSOR",
+        "identifier": "d4e75ca9-55e5-4c70-8603-a4f1a261eb75",
+        "instanceIdentifier": "d4e75ca9-55e5-4c70-8603-a4f1a261eb75",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "name": "Qwen에 여섯 프레임 보내기",
+        "comments": "",
+        "position": {
+          "x": 40,
+          "y": 335
+        },
+        "properties": {
+          "Request Content-Encoding": "DISABLED",
+          "Request Multipart Form-Data Filename Enabled": "true",
+          "Request Chunked Transfer-Encoding Enabled": "false",
+          "Response Header Request Attributes Prefix": null,
+          "Proxy Configuration Service": null,
+          "HTTP/2 Disabled": "False",
+          "Connection Timeout": "7 secs",
+          "Response Cookie Strategy": "DISABLED",
+          "Socket Read Timeout": "180 secs",
+          "Socket Idle Connections": "5",
+          "Request Body Enabled": "true",
+          "OAuth2 Access Token Refresh Strategy": "ON_TOKEN_EXPIRATION",
+          "HTTP URL": "http://127.0.0.1:11434/v1/chat/completions",
+          "Request OAuth2 Access Token Provider": null,
+          "Socket Idle Timeout": "5 mins",
+          "Response Redirects Enabled": "False",
+          "Socket Write Timeout": "180 secs",
+          "Request Header Attributes Pattern": null,
+          "Response FlowFile Naming Strategy": "RANDOM",
+          "Response Cache Enabled": "false",
+          "Request Date Header Enabled": "True",
+          "Request Failure Penalization Enabled": "false",
+          "Response Body Attribute Size": "32768",
+          "SSL Context Service": null,
+          "Response Generation Required": "false",
+          "Request User-Agent": null,
+          "Response Header Request Attributes Enabled": "false",
+          "HTTP Method": "POST",
+          "Request Username": null,
+          "Request Content-Type": "application/json",
+          "Response Body Attribute Name": "http.response",
+          "Request Digest Authentication Enabled": "false",
+          "Request Multipart Form-Data Name": null,
+          "Response Cache Size": "10MB",
+          "Response Body Ignored": "false"
+        },
+        "propertyDescriptors": {
+          "Request Content-Encoding": {
+            "name": "Request Content-Encoding",
+            "displayName": "Request Content-Encoding",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Multipart Form-Data Filename Enabled": {
+            "name": "Request Multipart Form-Data Filename Enabled",
+            "displayName": "Request Multipart Form-Data Filename Enabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Chunked Transfer-Encoding Enabled": {
+            "name": "Request Chunked Transfer-Encoding Enabled",
+            "displayName": "Request Chunked Transfer-Encoding Enabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Header Request Attributes Prefix": {
+            "name": "Response Header Request Attributes Prefix",
+            "displayName": "Response Header Request Attributes Prefix",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Proxy Configuration Service": {
+            "name": "Proxy Configuration Service",
+            "displayName": "Proxy Configuration Service",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "HTTP/2 Disabled": {
+            "name": "HTTP/2 Disabled",
+            "displayName": "HTTP/2 Disabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Connection Timeout": {
+            "name": "Connection Timeout",
+            "displayName": "Connection Timeout",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Cookie Strategy": {
+            "name": "Response Cookie Strategy",
+            "displayName": "Response Cookie Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Password": {
+            "name": "Request Password",
+            "displayName": "Request Password",
+            "identifiesControllerService": false,
+            "sensitive": true,
+            "dynamic": false
+          },
+          "Socket Read Timeout": {
+            "name": "Socket Read Timeout",
+            "displayName": "Socket Read Timeout",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Socket Idle Connections": {
+            "name": "Socket Idle Connections",
+            "displayName": "Socket Idle Connections",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Body Enabled": {
+            "name": "Request Body Enabled",
+            "displayName": "Request Body Enabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "OAuth2 Access Token Refresh Strategy": {
+            "name": "OAuth2 Access Token Refresh Strategy",
+            "displayName": "OAuth2 Access Token Refresh Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "HTTP URL": {
+            "name": "HTTP URL",
+            "displayName": "HTTP URL",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request OAuth2 Access Token Provider": {
+            "name": "Request OAuth2 Access Token Provider",
+            "displayName": "Request OAuth2 Access Token Provider",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Socket Idle Timeout": {
+            "name": "Socket Idle Timeout",
+            "displayName": "Socket Idle Timeout",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Redirects Enabled": {
+            "name": "Response Redirects Enabled",
+            "displayName": "Response Redirects Enabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Socket Write Timeout": {
+            "name": "Socket Write Timeout",
+            "displayName": "Socket Write Timeout",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Header Attributes Pattern": {
+            "name": "Request Header Attributes Pattern",
+            "displayName": "Request Header Attributes Pattern",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response FlowFile Naming Strategy": {
+            "name": "Response FlowFile Naming Strategy",
+            "displayName": "Response FlowFile Naming Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Cache Enabled": {
+            "name": "Response Cache Enabled",
+            "displayName": "Response Cache Enabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Date Header Enabled": {
+            "name": "Request Date Header Enabled",
+            "displayName": "Request Date Header Enabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Failure Penalization Enabled": {
+            "name": "Request Failure Penalization Enabled",
+            "displayName": "Request Failure Penalization Enabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Body Attribute Size": {
+            "name": "Response Body Attribute Size",
+            "displayName": "Response Body Attribute Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "SSL Context Service": {
+            "name": "SSL Context Service",
+            "displayName": "SSL Context Service",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Generation Required": {
+            "name": "Response Generation Required",
+            "displayName": "Response Generation Required",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request User-Agent": {
+            "name": "Request User-Agent",
+            "displayName": "Request User-Agent",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Header Request Attributes Enabled": {
+            "name": "Response Header Request Attributes Enabled",
+            "displayName": "Response Header Request Attributes Enabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "HTTP Method": {
+            "name": "HTTP Method",
+            "displayName": "HTTP Method",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Username": {
+            "name": "Request Username",
+            "displayName": "Request Username",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Content-Type": {
+            "name": "Request Content-Type",
+            "displayName": "Request Content-Type",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Body Attribute Name": {
+            "name": "Response Body Attribute Name",
+            "displayName": "Response Body Attribute Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Digest Authentication Enabled": {
+            "name": "Request Digest Authentication Enabled",
+            "displayName": "Request Digest Authentication Enabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Request Multipart Form-Data Name": {
+            "name": "Request Multipart Form-Data Name",
+            "displayName": "Request Multipart Form-Data Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Cache Size": {
+            "name": "Response Cache Size",
+            "displayName": "Response Cache Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Response Body Ignored": {
+            "name": "Response Body Ignored",
+            "displayName": "Response Body Ignored",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "autoTerminatedRelationships": [
+          "Response"
+        ],
+        "retriedRelationships": [
+          "Retry",
+          "Failure"
+        ],
+        "retryCount": 1
+      },
+      {
+        "type": "org.apache.nifi.processors.standard.ReplaceText",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.12.0"
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "2 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "scheduledState": "ENABLED",
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 sec",
+        "componentType": "PROCESSOR",
+        "identifier": "6c2ce359-e406-4f45-88f2-8705249f1274",
+        "instanceIdentifier": "6c2ce359-e406-4f45-88f2-8705249f1274",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "name": "Qwen 답변 꺼내기",
+        "comments": "",
+        "position": {
+          "x": 40,
+          "y": 555
+        },
+        "properties": {
+          "Replacement Value": "${http.response:jsonPath('$.choices[0].message.content')}",
+          "Search Value": "(?s)(^.*$)",
+          "Evaluation Mode": "Entire text",
+          "Text to Prepend": null,
+          "Line-by-Line Evaluation Mode": "All",
+          "Character Set": "UTF-8",
+          "Maximum Buffer Size": "4 MB",
+          "Replacement Strategy": "Always Replace",
+          "Text to Append": null
+        },
+        "propertyDescriptors": {
+          "Replacement Value": {
+            "name": "Replacement Value",
+            "displayName": "Replacement Value",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Search Value": {
+            "name": "Search Value",
+            "displayName": "Search Value",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Evaluation Mode": {
+            "name": "Evaluation Mode",
+            "displayName": "Evaluation Mode",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Text to Prepend": {
+            "name": "Text to Prepend",
+            "displayName": "Text to Prepend",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Line-by-Line Evaluation Mode": {
+            "name": "Line-by-Line Evaluation Mode",
+            "displayName": "Line-by-Line Evaluation Mode",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Character Set": {
+            "name": "Character Set",
+            "displayName": "Character Set",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Maximum Buffer Size": {
+            "name": "Maximum Buffer Size",
+            "displayName": "Maximum Buffer Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Replacement Strategy": {
+            "name": "Replacement Strategy",
+            "displayName": "Replacement Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Text to Append": {
+            "name": "Text to Append",
+            "displayName": "Text to Append",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "autoTerminatedRelationships": [],
+        "retriedRelationships": [],
+        "retryCount": 0
+      },
+      {
+        "type": "org.apache.nifi.processors.standard.ValidateJson",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.12.0"
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "2 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "scheduledState": "ENABLED",
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 sec",
+        "componentType": "PROCESSOR",
+        "identifier": "aa2cd387-9665-49e5-8d0b-399b184f4f89",
+        "instanceIdentifier": "aa2cd387-9665-49e5-8d0b-399b184f4f89",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "name": "방향과 프레임 번호 확인",
+        "comments": "",
+        "position": {
+          "x": 460,
+          "y": 555
+        },
+        "properties": {
+          "Input Format": "FLOW_FILE",
+          "Max String Length": "20 MB",
+          "JSON Schema Version": "DRAFT_2020_12",
+          "JSON Schema": "{\"type\":\"object\",\"required\":[\"direction\",\"frames\",\"evidence\"],\"properties\":{\"direction\":{\"enum\":[\"uphill\",\"downhill\",\"stationary\",\"mixed\",\"unclear\"]},\"frames\":{\"type\":\"array\",\"enum\":[[1,2],[1,3],[1,4],[1,5],[1,6],[2,3],[2,4],[2,5],[2,6],[3,4],[3,5],[3,6],[4,5],[4,6],[5,6],[]]},\"evidence\":{\"type\":\"string\",\"pattern\":\"\\\\S\"}},\"allOf\":[{\"if\":{\"properties\":{\"direction\":{\"enum\":[\"uphill\",\"downhill\",\"stationary\",\"mixed\"]}}},\"then\":{\"properties\":{\"frames\":{\"minItems\":2}}}}]}",
+          "JSON Schema Registry": null,
+          "Schema Access Strategy": "SCHEMA_CONTENT_PROPERTY",
+          "Schema Name": "${schema.name}"
+        },
+        "propertyDescriptors": {
+          "Input Format": {
+            "name": "Input Format",
+            "displayName": "Input Format",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Max String Length": {
+            "name": "Max String Length",
+            "displayName": "Max String Length",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "JSON Schema Version": {
+            "name": "JSON Schema Version",
+            "displayName": "JSON Schema Version",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "JSON Schema": {
+            "name": "JSON Schema",
+            "displayName": "JSON Schema",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false,
+            "resourceDefinition": {
+              "cardinality": "SINGLE",
+              "resourceTypes": [
+                "URL",
+                "FILE",
+                "TEXT"
+              ]
+            }
+          },
+          "JSON Schema Registry": {
+            "name": "JSON Schema Registry",
+            "displayName": "JSON Schema Registry",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Schema Access Strategy": {
+            "name": "Schema Access Strategy",
+            "displayName": "Schema Access Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Schema Name": {
+            "name": "Schema Name",
+            "displayName": "Schema Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "autoTerminatedRelationships": [],
+        "retriedRelationships": [],
+        "retryCount": 0
+      },
+      {
+        "type": "org.apache.nifi.processors.standard.EvaluateJsonPath",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.12.0"
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "2 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "scheduledState": "ENABLED",
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 sec",
+        "componentType": "PROCESSOR",
+        "identifier": "83fc0e56-ebb4-4cf9-9a6d-72f698be1144",
+        "instanceIdentifier": "83fc0e56-ebb4-4cf9-9a6d-72f698be1144",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "name": "이동 방향 읽기",
+        "comments": "",
+        "position": {
+          "x": 880,
+          "y": 555
+        },
+        "properties": {
+          "Destination": "flowfile-attribute",
+          "Max String Length": "20 MB",
+          "Return Type": "scalar",
+          "Null Value Representation": "empty string",
+          "Path Not Found Behavior": "ignore",
+          "direction": "$.direction"
+        },
+        "propertyDescriptors": {
+          "Destination": {
+            "name": "Destination",
+            "displayName": "Destination",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Max String Length": {
+            "name": "Max String Length",
+            "displayName": "Max String Length",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Return Type": {
+            "name": "Return Type",
+            "displayName": "Return Type",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Null Value Representation": {
+            "name": "Null Value Representation",
+            "displayName": "Null Value Representation",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Path Not Found Behavior": {
+            "name": "Path Not Found Behavior",
+            "displayName": "Path Not Found Behavior",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "direction": {
+            "name": "direction",
+            "displayName": "direction",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          }
+        },
+        "autoTerminatedRelationships": [],
+        "retriedRelationships": [],
+        "retryCount": 0
+      },
+      {
+        "type": "org.apache.nifi.processors.standard.RouteOnAttribute",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.12.0"
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "2 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "scheduledState": "ENABLED",
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 sec",
+        "componentType": "PROCESSOR",
+        "identifier": "b4e56ef6-19ed-4f76-a01a-bef342404551",
+        "instanceIdentifier": "b4e56ef6-19ed-4f76-a01a-bef342404551",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "name": "A까지 읽었나?",
+        "comments": "",
+        "position": {
+          "x": 1300,
+          "y": 555
+        },
+        "properties": {
+          "Routing Strategy": "Route to Property name",
+          "a": "${phase:equals('a')}"
+        },
+        "propertyDescriptors": {
+          "Routing Strategy": {
+            "name": "Routing Strategy",
+            "displayName": "Routing Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "a": {
+            "name": "a",
+            "displayName": "a",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          }
+        },
+        "autoTerminatedRelationships": [],
+        "retriedRelationships": [],
+        "retryCount": 0
+      },
+      {
+        "type": "org.apache.nifi.processors.attributes.UpdateAttribute",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-update-attribute-nar",
+          "version": "2.12.0"
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "2 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "scheduledState": "ENABLED",
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 sec",
+        "componentType": "PROCESSOR",
+        "identifier": "d9b8fdac-336a-4e34-8d33-d11e10ee2023",
+        "instanceIdentifier": "d9b8fdac-336a-4e34-8d33-d11e10ee2023",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "name": "A를 남기고 B 읽기",
+        "comments": "",
+        "position": {
+          "x": 1300,
+          "y": 765
+        },
+        "properties": {
+          "Delete Attributes Expression": null,
+          "Store State": "Do not store state",
+          "Cache Value Lookup Cache Size": "100",
+          "Stateful Variables Initial Value": null,
+          "answer.a": "${http.response:jsonPath('$.choices[0].message.content')}",
+          "direction.a": "${direction}",
+          "phase": "b",
+          "model.a": "${http.response:jsonPath('$.model'):replaceEmpty(${requested.model})}"
+        },
+        "propertyDescriptors": {
+          "Delete Attributes Expression": {
+            "name": "Delete Attributes Expression",
+            "displayName": "Delete Attributes Expression",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Store State": {
+            "name": "Store State",
+            "displayName": "Store State",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Cache Value Lookup Cache Size": {
+            "name": "Cache Value Lookup Cache Size",
+            "displayName": "Cache Value Lookup Cache Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Stateful Variables Initial Value": {
+            "name": "Stateful Variables Initial Value",
+            "displayName": "Stateful Variables Initial Value",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "answer.a": {
+            "name": "answer.a",
+            "displayName": "answer.a",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "direction.a": {
+            "name": "direction.a",
+            "displayName": "direction.a",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "phase": {
+            "name": "phase",
+            "displayName": "phase",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "model.a": {
+            "name": "model.a",
+            "displayName": "model.a",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          }
+        },
+        "autoTerminatedRelationships": [],
+        "retriedRelationships": [],
+        "retryCount": 0
+      },
+      {
+        "type": "org.apache.nifi.processors.attributes.UpdateAttribute",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-update-attribute-nar",
+          "version": "2.12.0"
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "2 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "scheduledState": "ENABLED",
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 sec",
+        "componentType": "PROCESSOR",
+        "identifier": "6732e982-c990-49ff-b6ea-b4264f72316e",
+        "instanceIdentifier": "6732e982-c990-49ff-b6ea-b4264f72316e",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "name": "B 답변 남기기",
+        "comments": "",
+        "position": {
+          "x": 880,
+          "y": 765
+        },
+        "properties": {
+          "Delete Attributes Expression": null,
+          "Store State": "Do not store state",
+          "Cache Value Lookup Cache Size": "100",
+          "Stateful Variables Initial Value": null,
+          "answer.b": "${http.response:jsonPath('$.choices[0].message.content')}",
+          "direction.b": "${direction}",
+          "model.b": "${http.response:jsonPath('$.model'):replaceEmpty(${requested.model})}"
+        },
+        "propertyDescriptors": {
+          "Delete Attributes Expression": {
+            "name": "Delete Attributes Expression",
+            "displayName": "Delete Attributes Expression",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Store State": {
+            "name": "Store State",
+            "displayName": "Store State",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Cache Value Lookup Cache Size": {
+            "name": "Cache Value Lookup Cache Size",
+            "displayName": "Cache Value Lookup Cache Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Stateful Variables Initial Value": {
+            "name": "Stateful Variables Initial Value",
+            "displayName": "Stateful Variables Initial Value",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "answer.b": {
+            "name": "answer.b",
+            "displayName": "answer.b",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "direction.b": {
+            "name": "direction.b",
+            "displayName": "direction.b",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "model.b": {
+            "name": "model.b",
+            "displayName": "model.b",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          }
+        },
+        "autoTerminatedRelationships": [],
+        "retriedRelationships": [],
+        "retryCount": 0
+      },
+      {
+        "type": "org.apache.nifi.processors.standard.RouteOnAttribute",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.12.0"
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "2 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "scheduledState": "ENABLED",
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 sec",
+        "componentType": "PROCESSOR",
+        "identifier": "14b6ee26-a392-45c5-866c-881c71cf1afd",
+        "instanceIdentifier": "14b6ee26-a392-45c5-866c-881c71cf1afd",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "name": "같은 모델로 읽었나?",
+        "comments": "",
+        "position": {
+          "x": 460,
+          "y": 765
+        },
+        "properties": {
+          "Routing Strategy": "Route to Property name",
+          "same": "${model.a:equals(${model.b})}"
+        },
+        "propertyDescriptors": {
+          "Routing Strategy": {
+            "name": "Routing Strategy",
+            "displayName": "Routing Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "same": {
+            "name": "same",
+            "displayName": "same",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          }
+        },
+        "autoTerminatedRelationships": [],
+        "retriedRelationships": [],
+        "retryCount": 0
+      },
+      {
+        "type": "org.apache.nifi.processors.standard.RouteOnAttribute",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.12.0"
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "2 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "scheduledState": "ENABLED",
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 sec",
+        "componentType": "PROCESSOR",
+        "identifier": "2ff0cc73-94ad-41b4-ad95-6ab6d661465e",
+        "instanceIdentifier": "2ff0cc73-94ad-41b4-ad95-6ab6d661465e",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "name": "명확한 방향이 같은가?",
+        "comments": "",
+        "position": {
+          "x": 40,
+          "y": 765
+        },
+        "properties": {
+          "Routing Strategy": "Route to Property name",
+          "agree": "${direction.a:equals(${direction.b}):and(${direction.a:matches('^(downhill|uphill|stationary)$')})}"
+        },
+        "propertyDescriptors": {
+          "Routing Strategy": {
+            "name": "Routing Strategy",
+            "displayName": "Routing Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "agree": {
+            "name": "agree",
+            "displayName": "agree",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          }
+        },
+        "autoTerminatedRelationships": [],
+        "retriedRelationships": [],
+        "retryCount": 0
+      },
+      {
+        "type": "org.apache.nifi.processors.attributes.UpdateAttribute",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-update-attribute-nar",
+          "version": "2.12.0"
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "2 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "scheduledState": "ENABLED",
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 sec",
+        "componentType": "PROCESSOR",
+        "identifier": "0b7c60ed-8e49-43d1-88fc-7bb7d6296d24",
+        "instanceIdentifier": "0b7c60ed-8e49-43d1-88fc-7bb7d6296d24",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "name": "방향 일치",
+        "comments": "",
+        "position": {
+          "x": 40,
+          "y": 990
+        },
+        "properties": {
+          "Delete Attributes Expression": null,
+          "Store State": "Do not store state",
+          "Cache Value Lookup Cache Size": "100",
+          "Stateful Variables Initial Value": null,
+          "branch": "agree",
+          "changed": "false"
+        },
+        "propertyDescriptors": {
+          "Delete Attributes Expression": {
+            "name": "Delete Attributes Expression",
+            "displayName": "Delete Attributes Expression",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Store State": {
+            "name": "Store State",
+            "displayName": "Store State",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Cache Value Lookup Cache Size": {
+            "name": "Cache Value Lookup Cache Size",
+            "displayName": "Cache Value Lookup Cache Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Stateful Variables Initial Value": {
+            "name": "Stateful Variables Initial Value",
+            "displayName": "Stateful Variables Initial Value",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "branch": {
+            "name": "branch",
+            "displayName": "branch",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "changed": {
+            "name": "changed",
+            "displayName": "changed",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          }
+        },
+        "autoTerminatedRelationships": [],
+        "retriedRelationships": [],
+        "retryCount": 0
+      },
+      {
+        "type": "org.apache.nifi.processors.attributes.UpdateAttribute",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-update-attribute-nar",
+          "version": "2.12.0"
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "2 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "scheduledState": "ENABLED",
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 sec",
+        "componentType": "PROCESSOR",
+        "identifier": "9f1771d2-0ab8-4c13-ad7c-6c566a1cbfb1",
+        "instanceIdentifier": "9f1771d2-0ab8-4c13-ad7c-6c566a1cbfb1",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "name": "원본 영상 다시 보기",
+        "comments": "",
+        "position": {
+          "x": 460,
+          "y": 990
+        },
+        "properties": {
+          "Delete Attributes Expression": null,
+          "Store State": "Do not store state",
+          "Cache Value Lookup Cache Size": "100",
+          "Stateful Variables Initial Value": null,
+          "branch": "review",
+          "changed": "${direction.a:equals(${direction.b}):not()}"
+        },
+        "propertyDescriptors": {
+          "Delete Attributes Expression": {
+            "name": "Delete Attributes Expression",
+            "displayName": "Delete Attributes Expression",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Store State": {
+            "name": "Store State",
+            "displayName": "Store State",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Cache Value Lookup Cache Size": {
+            "name": "Cache Value Lookup Cache Size",
+            "displayName": "Cache Value Lookup Cache Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Stateful Variables Initial Value": {
+            "name": "Stateful Variables Initial Value",
+            "displayName": "Stateful Variables Initial Value",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "branch": {
+            "name": "branch",
+            "displayName": "branch",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "changed": {
+            "name": "changed",
+            "displayName": "changed",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          }
+        },
+        "autoTerminatedRelationships": [],
+        "retriedRelationships": [],
+        "retryCount": 0
+      },
+      {
+        "type": "org.apache.nifi.processors.attributes.UpdateAttribute",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-update-attribute-nar",
+          "version": "2.12.0"
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "2 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "scheduledState": "ENABLED",
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 sec",
+        "componentType": "PROCESSOR",
+        "identifier": "ab6666eb-62ae-48ef-a092-9f00c7fcf30e",
+        "instanceIdentifier": "ab6666eb-62ae-48ef-a092-9f00c7fcf30e",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "name": "실행 오류",
+        "comments": "",
+        "position": {
+          "x": 880,
+          "y": 990
+        },
+        "properties": {
+          "Delete Attributes Expression": null,
+          "Store State": "Do not store state",
+          "Cache Value Lookup Cache Size": "100",
+          "Stateful Variables Initial Value": null,
+          "branch": "error",
+          "changed": "null",
+          "failure.reason": "${phase:replaceEmpty('input')}: HTTP ${invokehttp.status.code:replaceEmpty('unavailable')} / inspect processor provenance"
+        },
+        "propertyDescriptors": {
+          "Delete Attributes Expression": {
+            "name": "Delete Attributes Expression",
+            "displayName": "Delete Attributes Expression",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Store State": {
+            "name": "Store State",
+            "displayName": "Store State",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Cache Value Lookup Cache Size": {
+            "name": "Cache Value Lookup Cache Size",
+            "displayName": "Cache Value Lookup Cache Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Stateful Variables Initial Value": {
+            "name": "Stateful Variables Initial Value",
+            "displayName": "Stateful Variables Initial Value",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "branch": {
+            "name": "branch",
+            "displayName": "branch",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "changed": {
+            "name": "changed",
+            "displayName": "changed",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "failure.reason": {
+            "name": "failure.reason",
+            "displayName": "failure.reason",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          }
+        },
+        "autoTerminatedRelationships": [],
+        "retriedRelationships": [],
+        "retryCount": 0
+      },
+      {
+        "type": "org.apache.nifi.processors.attributes.UpdateAttribute",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-update-attribute-nar",
+          "version": "2.12.0"
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "2 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "scheduledState": "ENABLED",
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 sec",
+        "componentType": "PROCESSOR",
+        "identifier": "07131592-39b7-4f78-be47-155bc52e2bee",
+        "instanceIdentifier": "07131592-39b7-4f78-be47-155bc52e2bee",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "name": "결과 파일 이름 정하기",
+        "comments": "",
+        "position": {
+          "x": 460,
+          "y": 1210
+        },
+        "properties": {
+          "Delete Attributes Expression": null,
+          "Store State": "Do not store state",
+          "Cache Value Lookup Cache Size": "100",
+          "Stateful Variables Initial Value": null,
+          "filename": "${sample.id}--${experiment}--${image.hash}--${requested.model:urlEncode()}_${reader.revision}.json"
+        },
+        "propertyDescriptors": {
+          "Delete Attributes Expression": {
+            "name": "Delete Attributes Expression",
+            "displayName": "Delete Attributes Expression",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Store State": {
+            "name": "Store State",
+            "displayName": "Store State",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Cache Value Lookup Cache Size": {
+            "name": "Cache Value Lookup Cache Size",
+            "displayName": "Cache Value Lookup Cache Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Stateful Variables Initial Value": {
+            "name": "Stateful Variables Initial Value",
+            "displayName": "Stateful Variables Initial Value",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "filename": {
+            "name": "filename",
+            "displayName": "filename",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          }
+        },
+        "autoTerminatedRelationships": [],
+        "retriedRelationships": [],
+        "retryCount": 0
+      },
+      {
+        "type": "org.apache.nifi.processors.standard.ReplaceText",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.12.0"
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "2 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "scheduledState": "ENABLED",
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 sec",
+        "componentType": "PROCESSOR",
+        "identifier": "d7b1ae34-ffe1-4090-bdd0-d3988032ed00",
+        "instanceIdentifier": "d7b1ae34-ffe1-4090-bdd0-d3988032ed00",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "name": "A와 B를 JSON에 담기",
+        "comments": "",
+        "position": {
+          "x": 880,
+          "y": 1210
+        },
+        "properties": {
+          "Replacement Value": "{\n \"sample_id\":\"${sample.id:escapeJson()}\",\"protocol\":\"${experiment:escapeJson()}\",\"image_sha256\":\"${image.hash}\",\n \"tool\":\"NiFi\",\"requested_model\":\"${requested.model:escapeJson()}\",\"reader_model\":\"${model.b:replaceEmpty(${model.a}):replaceEmpty(${requested.model}):escapeJson()}\",\n \"reader_revision\":\"${reader.revision:escapeJson()}\",\n \"a\":${answer.a:replaceEmpty('null')},\"b\":${answer.b:replaceEmpty('null')},\"changed\":${changed},\n \"branch\":\"${branch}\",\"error\":${failure.reason:isEmpty():ifElse('null',${failure.reason:escapeJson():prepend('\"'):append('\"')})},\n \"recorded_at\":\"${now():format(\"yyyy-MM-dd'T'HH:mm:ss.SSSXXX\",\"UTC\")}\"\n}",
+          "Search Value": "(?s)(^.*$)",
+          "Evaluation Mode": "Entire text",
+          "Text to Prepend": null,
+          "Line-by-Line Evaluation Mode": "All",
+          "Character Set": "UTF-8",
+          "Maximum Buffer Size": "4 MB",
+          "Replacement Strategy": "Always Replace",
+          "Text to Append": null
+        },
+        "propertyDescriptors": {
+          "Replacement Value": {
+            "name": "Replacement Value",
+            "displayName": "Replacement Value",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Search Value": {
+            "name": "Search Value",
+            "displayName": "Search Value",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Evaluation Mode": {
+            "name": "Evaluation Mode",
+            "displayName": "Evaluation Mode",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Text to Prepend": {
+            "name": "Text to Prepend",
+            "displayName": "Text to Prepend",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Line-by-Line Evaluation Mode": {
+            "name": "Line-by-Line Evaluation Mode",
+            "displayName": "Line-by-Line Evaluation Mode",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Character Set": {
+            "name": "Character Set",
+            "displayName": "Character Set",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Maximum Buffer Size": {
+            "name": "Maximum Buffer Size",
+            "displayName": "Maximum Buffer Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Replacement Strategy": {
+            "name": "Replacement Strategy",
+            "displayName": "Replacement Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Text to Append": {
+            "name": "Text to Append",
+            "displayName": "Text to Append",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "autoTerminatedRelationships": [],
+        "retriedRelationships": [],
+        "retryCount": 0
+      },
+      {
+        "type": "org.apache.nifi.processors.standard.PutFile",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.12.0"
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "2 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "scheduledState": "ENABLED",
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 sec",
+        "componentType": "PROCESSOR",
+        "identifier": "1ab1372f-bf56-4126-a738-b7cbccdb35ba",
+        "instanceIdentifier": "1ab1372f-bf56-4126-a738-b7cbccdb35ba",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "name": "클립당 JSON 하나 저장",
+        "comments": "",
+        "position": {
+          "x": 1300,
+          "y": 1210
+        },
+        "properties": {
+          "Group": null,
+          "Owner": null,
+          "Create Missing Directories": "true",
+          "Permissions": null,
+          "Resource Transfer Source": "FLOWFILE_CONTENT",
+          "Maximum File Count": null,
+          "Last Modified Time": null,
+          "File Resource Service": null,
+          "Directory": "/path/to/stone-run/nifi-results",
+          "Conflict Resolution Strategy": "ignore"
+        },
+        "propertyDescriptors": {
+          "Group": {
+            "name": "Group",
+            "displayName": "Group",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Owner": {
+            "name": "Owner",
+            "displayName": "Owner",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Create Missing Directories": {
+            "name": "Create Missing Directories",
+            "displayName": "Create Missing Directories",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Permissions": {
+            "name": "Permissions",
+            "displayName": "Permissions",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Resource Transfer Source": {
+            "name": "Resource Transfer Source",
+            "displayName": "Resource Transfer Source",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Maximum File Count": {
+            "name": "Maximum File Count",
+            "displayName": "Maximum File Count",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Last Modified Time": {
+            "name": "Last Modified Time",
+            "displayName": "Last Modified Time",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "File Resource Service": {
+            "name": "File Resource Service",
+            "displayName": "File Resource Service",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Directory": {
+            "name": "Directory",
+            "displayName": "Directory",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Conflict Resolution Strategy": {
+            "name": "Conflict Resolution Strategy",
+            "displayName": "Conflict Resolution Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "autoTerminatedRelationships": [
+          "success"
+        ],
+        "retriedRelationships": [],
+        "retryCount": 0
+      },
+      {
+        "type": "org.apache.nifi.processors.standard.LogMessage",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.12.0"
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "2 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "scheduledState": "ENABLED",
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 sec",
+        "componentType": "PROCESSOR",
+        "identifier": "5344b14d-4807-4397-98be-ddc704e107fe",
+        "instanceIdentifier": "5344b14d-4807-4397-98be-ddc704e107fe",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "name": "입력과 저장에서 난 오류",
+        "comments": "",
+        "position": {
+          "x": 1300,
+          "y": 1430
+        },
+        "properties": {
+          "Log Message": "Input or storage failure ${filename}",
+          "Log Level": "error",
+          "Log Prefix": "Stone review"
+        },
+        "propertyDescriptors": {
+          "Log Message": {
+            "name": "Log Message",
+            "displayName": "Log Message",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Log Level": {
+            "name": "Log Level",
+            "displayName": "Log Level",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Log Prefix": {
+            "name": "Log Prefix",
+            "displayName": "Log Prefix",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "autoTerminatedRelationships": [
+          "success"
+        ],
+        "retriedRelationships": [],
+        "retryCount": 0
+      }
+    ],
+    "connections": [
+      {
+        "labelIndex": 1,
+        "zIndex": 54,
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "16 MB",
+        "flowFileExpiration": "0 sec",
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "identifier": "08d42db2-e651-4586-a2f5-67fdb3fd87f1",
+        "instanceIdentifier": "08d42db2-e651-4586-a2f5-67fdb3fd87f1",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "source": {
+          "id": "b8fe7079-56b9-4c03-bb1c-3e1e009302e9",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "새 입력 파일 감시",
+          "comments": "",
+          "instanceIdentifier": "b8fe7079-56b9-4c03-bb1c-3e1e009302e9"
+        },
+        "destination": {
+          "id": "73eb0331-2c2f-432b-a403-92e28ad8d013",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "파일 읽기",
+          "comments": "",
+          "instanceIdentifier": "73eb0331-2c2f-432b-a403-92e28ad8d013"
+        },
+        "selectedRelationships": [
+          "success"
+        ],
+        "name": "",
+        "bends": [],
+        "prioritizers": []
+      },
+      {
+        "labelIndex": 1,
+        "zIndex": 54,
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "16 MB",
+        "flowFileExpiration": "0 sec",
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "identifier": "175a86d4-947f-4a0d-b2d6-f3af964d68a3",
+        "instanceIdentifier": "175a86d4-947f-4a0d-b2d6-f3af964d68a3",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "source": {
+          "id": "73eb0331-2c2f-432b-a403-92e28ad8d013",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "파일 읽기",
+          "comments": "",
+          "instanceIdentifier": "73eb0331-2c2f-432b-a403-92e28ad8d013"
+        },
+        "destination": {
+          "id": "24d35d7d-c742-4f77-be90-f4f17384bf98",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "클립 번호와 해시 읽기",
+          "comments": "",
+          "instanceIdentifier": "24d35d7d-c742-4f77-be90-f4f17384bf98"
+        },
+        "selectedRelationships": [
+          "success"
+        ],
+        "name": "",
+        "bends": [],
+        "prioritizers": []
+      },
+      {
+        "labelIndex": 1,
+        "zIndex": 54,
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "16 MB",
+        "flowFileExpiration": "0 sec",
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "identifier": "7179a30e-e9fc-4ddd-8170-06c13ea92153",
+        "instanceIdentifier": "7179a30e-e9fc-4ddd-8170-06c13ea92153",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "source": {
+          "id": "73eb0331-2c2f-432b-a403-92e28ad8d013",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "파일 읽기",
+          "comments": "",
+          "instanceIdentifier": "73eb0331-2c2f-432b-a403-92e28ad8d013"
+        },
+        "destination": {
+          "id": "5344b14d-4807-4397-98be-ddc704e107fe",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "입력과 저장에서 난 오류",
+          "comments": "",
+          "instanceIdentifier": "5344b14d-4807-4397-98be-ddc704e107fe"
+        },
+        "selectedRelationships": [
+          "failure",
+          "permission.denied",
+          "not.found"
+        ],
+        "name": "",
+        "bends": [
+          {
+            "x": 1740,
+            "y": 162
+          },
+          {
+            "x": 1740,
+            "y": 1472
+          }
+        ],
+        "prioritizers": []
+      },
+      {
+        "labelIndex": 1,
+        "zIndex": 54,
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "16 MB",
+        "flowFileExpiration": "0 sec",
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "identifier": "a6162810-b7bb-4d7f-a404-f33b12af9652",
+        "instanceIdentifier": "a6162810-b7bb-4d7f-a404-f33b12af9652",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "source": {
+          "id": "24d35d7d-c742-4f77-be90-f4f17384bf98",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "클립 번호와 해시 읽기",
+          "comments": "",
+          "instanceIdentifier": "24d35d7d-c742-4f77-be90-f4f17384bf98"
+        },
+        "destination": {
+          "id": "689c9475-23d4-4dcd-8b93-a2bc985d2aef",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "입력 정보가 맞나?",
+          "comments": "",
+          "instanceIdentifier": "689c9475-23d4-4dcd-8b93-a2bc985d2aef"
+        },
+        "selectedRelationships": [
+          "matched"
+        ],
+        "name": "",
+        "bends": [],
+        "prioritizers": []
+      },
+      {
+        "labelIndex": 1,
+        "zIndex": 54,
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "16 MB",
+        "flowFileExpiration": "0 sec",
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "identifier": "9121151b-9518-40fc-bd20-b82c1aa01f2d",
+        "instanceIdentifier": "9121151b-9518-40fc-bd20-b82c1aa01f2d",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "source": {
+          "id": "24d35d7d-c742-4f77-be90-f4f17384bf98",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "클립 번호와 해시 읽기",
+          "comments": "",
+          "instanceIdentifier": "24d35d7d-c742-4f77-be90-f4f17384bf98"
+        },
+        "destination": {
+          "id": "5344b14d-4807-4397-98be-ddc704e107fe",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "입력과 저장에서 난 오류",
+          "comments": "",
+          "instanceIdentifier": "5344b14d-4807-4397-98be-ddc704e107fe"
+        },
+        "selectedRelationships": [
+          "failure",
+          "unmatched"
+        ],
+        "name": "",
+        "bends": [
+          {
+            "x": 1768,
+            "y": 162
+          },
+          {
+            "x": 1768,
+            "y": 1472
+          }
+        ],
+        "prioritizers": []
+      },
+      {
+        "labelIndex": 1,
+        "zIndex": 54,
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "16 MB",
+        "flowFileExpiration": "0 sec",
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "identifier": "141a86cc-d614-4f62-b1f6-e96a4cacf866",
+        "instanceIdentifier": "141a86cc-d614-4f62-b1f6-e96a4cacf866",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "source": {
+          "id": "689c9475-23d4-4dcd-8b93-a2bc985d2aef",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "입력 정보가 맞나?",
+          "comments": "",
+          "instanceIdentifier": "689c9475-23d4-4dcd-8b93-a2bc985d2aef"
+        },
+        "destination": {
+          "id": "f468ea7d-4264-4ce9-8fd7-e6053eb3772c",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "A와 B 질문 꺼내기",
+          "comments": "",
+          "instanceIdentifier": "f468ea7d-4264-4ce9-8fd7-e6053eb3772c"
+        },
+        "selectedRelationships": [
+          "valid"
+        ],
+        "name": "",
+        "bends": [],
+        "prioritizers": []
+      },
+      {
+        "labelIndex": 1,
+        "zIndex": 54,
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "16 MB",
+        "flowFileExpiration": "0 sec",
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "identifier": "294754b9-7dd6-45ed-ba2b-311e98aacfbe",
+        "instanceIdentifier": "294754b9-7dd6-45ed-ba2b-311e98aacfbe",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "source": {
+          "id": "689c9475-23d4-4dcd-8b93-a2bc985d2aef",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "입력 정보가 맞나?",
+          "comments": "",
+          "instanceIdentifier": "689c9475-23d4-4dcd-8b93-a2bc985d2aef"
+        },
+        "destination": {
+          "id": "5344b14d-4807-4397-98be-ddc704e107fe",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "입력과 저장에서 난 오류",
+          "comments": "",
+          "instanceIdentifier": "5344b14d-4807-4397-98be-ddc704e107fe"
+        },
+        "selectedRelationships": [
+          "unmatched"
+        ],
+        "name": "",
+        "bends": [
+          {
+            "x": 1796,
+            "y": 162
+          },
+          {
+            "x": 1796,
+            "y": 1472
+          }
+        ],
+        "prioritizers": []
+      },
+      {
+        "labelIndex": 1,
+        "zIndex": 54,
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "16 MB",
+        "flowFileExpiration": "0 sec",
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "identifier": "87641bf7-5e0a-4033-96c2-7cd6a139db38",
+        "instanceIdentifier": "87641bf7-5e0a-4033-96c2-7cd6a139db38",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "source": {
+          "id": "f468ea7d-4264-4ce9-8fd7-e6053eb3772c",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "A와 B 질문 꺼내기",
+          "comments": "",
+          "instanceIdentifier": "f468ea7d-4264-4ce9-8fd7-e6053eb3772c"
+        },
+        "destination": {
+          "id": "228b3776-4a5c-40c2-abed-aaa5ec31d81d",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "A부터 읽기",
+          "comments": "",
+          "instanceIdentifier": "228b3776-4a5c-40c2-abed-aaa5ec31d81d"
+        },
+        "selectedRelationships": [
+          "matched"
+        ],
+        "name": "",
+        "bends": [],
+        "prioritizers": []
+      },
+      {
+        "labelIndex": 0,
+        "zIndex": 54,
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "16 MB",
+        "flowFileExpiration": "0 sec",
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "identifier": "a861a083-af5a-452e-b991-1e57b841157e",
+        "instanceIdentifier": "a861a083-af5a-452e-b991-1e57b841157e",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "source": {
+          "id": "f468ea7d-4264-4ce9-8fd7-e6053eb3772c",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "A와 B 질문 꺼내기",
+          "comments": "",
+          "instanceIdentifier": "f468ea7d-4264-4ce9-8fd7-e6053eb3772c"
+        },
+        "destination": {
+          "id": "ab6666eb-62ae-48ef-a092-9f00c7fcf30e",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "실행 오류",
+          "comments": "",
+          "instanceIdentifier": "ab6666eb-62ae-48ef-a092-9f00c7fcf30e"
+        },
+        "selectedRelationships": [
+          "failure",
+          "unmatched"
+        ],
+        "name": "",
+        "bends": [
+          {
+            "x": 1475,
+            "y": 482
+          },
+          {
+            "x": -55,
+            "y": 482
+          },
+          {
+            "x": -55,
+            "y": 1100
+          },
+          {
+            "x": 1080,
+            "y": 1100
+          }
+        ],
+        "prioritizers": []
+      },
+      {
+        "labelIndex": 1,
+        "zIndex": 54,
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "16 MB",
+        "flowFileExpiration": "0 sec",
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "identifier": "fb2637ad-c6cd-4321-9b09-a6ddd8f92e96",
+        "instanceIdentifier": "fb2637ad-c6cd-4321-9b09-a6ddd8f92e96",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "source": {
+          "id": "228b3776-4a5c-40c2-abed-aaa5ec31d81d",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "A부터 읽기",
+          "comments": "",
+          "instanceIdentifier": "228b3776-4a5c-40c2-abed-aaa5ec31d81d"
+        },
+        "destination": {
+          "id": "73107b00-a65d-4b70-b2ed-1ac0cc1842c7",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "A 또는 B 질문 고르기",
+          "comments": "",
+          "instanceIdentifier": "73107b00-a65d-4b70-b2ed-1ac0cc1842c7"
+        },
+        "selectedRelationships": [
+          "success"
+        ],
+        "name": "",
+        "bends": [],
+        "prioritizers": []
+      },
+      {
+        "labelIndex": 1,
+        "zIndex": 54,
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "16 MB",
+        "flowFileExpiration": "0 sec",
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "identifier": "5c1a2f60-1e3a-4f65-833a-2bbebd6babe5",
+        "instanceIdentifier": "5c1a2f60-1e3a-4f65-833a-2bbebd6babe5",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "source": {
+          "id": "73107b00-a65d-4b70-b2ed-1ac0cc1842c7",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "A 또는 B 질문 고르기",
+          "comments": "",
+          "instanceIdentifier": "73107b00-a65d-4b70-b2ed-1ac0cc1842c7"
+        },
+        "destination": {
+          "id": "d4e75ca9-55e5-4c70-8603-a4f1a261eb75",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "Qwen에 여섯 프레임 보내기",
+          "comments": "",
+          "instanceIdentifier": "d4e75ca9-55e5-4c70-8603-a4f1a261eb75"
+        },
+        "selectedRelationships": [
+          "success"
+        ],
+        "name": "",
+        "bends": [],
+        "prioritizers": []
+      },
+      {
+        "labelIndex": 0,
+        "zIndex": 54,
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "16 MB",
+        "flowFileExpiration": "0 sec",
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "identifier": "021bc788-cdf9-4f0b-98a9-65eb22667fa4",
+        "instanceIdentifier": "021bc788-cdf9-4f0b-98a9-65eb22667fa4",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "source": {
+          "id": "73107b00-a65d-4b70-b2ed-1ac0cc1842c7",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "A 또는 B 질문 고르기",
+          "comments": "",
+          "instanceIdentifier": "73107b00-a65d-4b70-b2ed-1ac0cc1842c7"
+        },
+        "destination": {
+          "id": "ab6666eb-62ae-48ef-a092-9f00c7fcf30e",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "실행 오류",
+          "comments": "",
+          "instanceIdentifier": "ab6666eb-62ae-48ef-a092-9f00c7fcf30e"
+        },
+        "selectedRelationships": [
+          "failure"
+        ],
+        "name": "",
+        "bends": [
+          {
+            "x": 635,
+            "y": 491
+          },
+          {
+            "x": -84,
+            "y": 491
+          },
+          {
+            "x": -84,
+            "y": 1110
+          },
+          {
+            "x": 1080,
+            "y": 1110
+          }
+        ],
+        "prioritizers": []
+      },
+      {
+        "labelIndex": 1,
+        "zIndex": 54,
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "16 MB",
+        "flowFileExpiration": "0 sec",
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "identifier": "44350eaa-927f-4b63-b359-3e5df0c383d4",
+        "instanceIdentifier": "44350eaa-927f-4b63-b359-3e5df0c383d4",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "source": {
+          "id": "d4e75ca9-55e5-4c70-8603-a4f1a261eb75",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "Qwen에 여섯 프레임 보내기",
+          "comments": "",
+          "instanceIdentifier": "d4e75ca9-55e5-4c70-8603-a4f1a261eb75"
+        },
+        "destination": {
+          "id": "6c2ce359-e406-4f45-88f2-8705249f1274",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "Qwen 답변 꺼내기",
+          "comments": "",
+          "instanceIdentifier": "6c2ce359-e406-4f45-88f2-8705249f1274"
+        },
+        "selectedRelationships": [
+          "Original"
+        ],
+        "name": "",
+        "bends": [],
+        "prioritizers": []
+      },
+      {
+        "labelIndex": 0,
+        "zIndex": 54,
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "16 MB",
+        "flowFileExpiration": "0 sec",
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "identifier": "173dcd99-0355-4c51-a1aa-bcc9c072147d",
+        "instanceIdentifier": "173dcd99-0355-4c51-a1aa-bcc9c072147d",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "source": {
+          "id": "d4e75ca9-55e5-4c70-8603-a4f1a261eb75",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "Qwen에 여섯 프레임 보내기",
+          "comments": "",
+          "instanceIdentifier": "d4e75ca9-55e5-4c70-8603-a4f1a261eb75"
+        },
+        "destination": {
+          "id": "ab6666eb-62ae-48ef-a092-9f00c7fcf30e",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "실행 오류",
+          "comments": "",
+          "instanceIdentifier": "ab6666eb-62ae-48ef-a092-9f00c7fcf30e"
+        },
+        "selectedRelationships": [
+          "Retry",
+          "No Retry",
+          "Failure"
+        ],
+        "name": "",
+        "bends": [
+          {
+            "x": 215,
+            "y": 500
+          },
+          {
+            "x": -113,
+            "y": 500
+          },
+          {
+            "x": -113,
+            "y": 1120
+          },
+          {
+            "x": 1080,
+            "y": 1120
+          }
+        ],
+        "prioritizers": []
+      },
+      {
+        "labelIndex": 1,
+        "zIndex": 54,
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "16 MB",
+        "flowFileExpiration": "0 sec",
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "identifier": "a319f871-823d-47db-9401-1a8d55eba987",
+        "instanceIdentifier": "a319f871-823d-47db-9401-1a8d55eba987",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "source": {
+          "id": "6c2ce359-e406-4f45-88f2-8705249f1274",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "Qwen 답변 꺼내기",
+          "comments": "",
+          "instanceIdentifier": "6c2ce359-e406-4f45-88f2-8705249f1274"
+        },
+        "destination": {
+          "id": "aa2cd387-9665-49e5-8d0b-399b184f4f89",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "방향과 프레임 번호 확인",
+          "comments": "",
+          "instanceIdentifier": "aa2cd387-9665-49e5-8d0b-399b184f4f89"
+        },
+        "selectedRelationships": [
+          "success"
+        ],
+        "name": "",
+        "bends": [],
+        "prioritizers": []
+      },
+      {
+        "labelIndex": 0,
+        "zIndex": 54,
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "16 MB",
+        "flowFileExpiration": "0 sec",
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "identifier": "aaf9bf97-d728-4627-98a2-06267382a5c4",
+        "instanceIdentifier": "aaf9bf97-d728-4627-98a2-06267382a5c4",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "source": {
+          "id": "6c2ce359-e406-4f45-88f2-8705249f1274",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "Qwen 답변 꺼내기",
+          "comments": "",
+          "instanceIdentifier": "6c2ce359-e406-4f45-88f2-8705249f1274"
+        },
+        "destination": {
+          "id": "ab6666eb-62ae-48ef-a092-9f00c7fcf30e",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "실행 오류",
+          "comments": "",
+          "instanceIdentifier": "ab6666eb-62ae-48ef-a092-9f00c7fcf30e"
+        },
+        "selectedRelationships": [
+          "failure"
+        ],
+        "name": "",
+        "bends": [
+          {
+            "x": 215,
+            "y": 702
+          },
+          {
+            "x": -142,
+            "y": 702
+          },
+          {
+            "x": -142,
+            "y": 1130
+          },
+          {
+            "x": 1080,
+            "y": 1130
+          }
+        ],
+        "prioritizers": []
+      },
+      {
+        "labelIndex": 1,
+        "zIndex": 54,
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "16 MB",
+        "flowFileExpiration": "0 sec",
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "identifier": "117fd68b-9e82-424b-a000-b9b54c2d5c5a",
+        "instanceIdentifier": "117fd68b-9e82-424b-a000-b9b54c2d5c5a",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "source": {
+          "id": "aa2cd387-9665-49e5-8d0b-399b184f4f89",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "방향과 프레임 번호 확인",
+          "comments": "",
+          "instanceIdentifier": "aa2cd387-9665-49e5-8d0b-399b184f4f89"
+        },
+        "destination": {
+          "id": "83fc0e56-ebb4-4cf9-9a6d-72f698be1144",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "이동 방향 읽기",
+          "comments": "",
+          "instanceIdentifier": "83fc0e56-ebb4-4cf9-9a6d-72f698be1144"
+        },
+        "selectedRelationships": [
+          "valid"
+        ],
+        "name": "",
+        "bends": [],
+        "prioritizers": []
+      },
+      {
+        "labelIndex": 0,
+        "zIndex": 54,
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "16 MB",
+        "flowFileExpiration": "0 sec",
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "identifier": "58fafca9-0c79-4d8e-b004-3f541d475ff9",
+        "instanceIdentifier": "58fafca9-0c79-4d8e-b004-3f541d475ff9",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "source": {
+          "id": "aa2cd387-9665-49e5-8d0b-399b184f4f89",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "방향과 프레임 번호 확인",
+          "comments": "",
+          "instanceIdentifier": "aa2cd387-9665-49e5-8d0b-399b184f4f89"
+        },
+        "destination": {
+          "id": "ab6666eb-62ae-48ef-a092-9f00c7fcf30e",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "실행 오류",
+          "comments": "",
+          "instanceIdentifier": "ab6666eb-62ae-48ef-a092-9f00c7fcf30e"
+        },
+        "selectedRelationships": [
+          "failure",
+          "invalid"
+        ],
+        "name": "",
+        "bends": [
+          {
+            "x": 635,
+            "y": 711
+          },
+          {
+            "x": -171,
+            "y": 711
+          },
+          {
+            "x": -171,
+            "y": 1140
+          },
+          {
+            "x": 1080,
+            "y": 1140
+          }
+        ],
+        "prioritizers": []
+      },
+      {
+        "labelIndex": 1,
+        "zIndex": 54,
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "16 MB",
+        "flowFileExpiration": "0 sec",
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "identifier": "e5f19416-358d-43b5-9096-87b299ca00ac",
+        "instanceIdentifier": "e5f19416-358d-43b5-9096-87b299ca00ac",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "source": {
+          "id": "83fc0e56-ebb4-4cf9-9a6d-72f698be1144",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "이동 방향 읽기",
+          "comments": "",
+          "instanceIdentifier": "83fc0e56-ebb4-4cf9-9a6d-72f698be1144"
+        },
+        "destination": {
+          "id": "b4e56ef6-19ed-4f76-a01a-bef342404551",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "A까지 읽었나?",
+          "comments": "",
+          "instanceIdentifier": "b4e56ef6-19ed-4f76-a01a-bef342404551"
+        },
+        "selectedRelationships": [
+          "matched"
+        ],
+        "name": "",
+        "bends": [],
+        "prioritizers": []
+      },
+      {
+        "labelIndex": 0,
+        "zIndex": 54,
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "16 MB",
+        "flowFileExpiration": "0 sec",
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "identifier": "616d5d2c-8275-474b-9849-26fbcc3fd2d8",
+        "instanceIdentifier": "616d5d2c-8275-474b-9849-26fbcc3fd2d8",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "source": {
+          "id": "83fc0e56-ebb4-4cf9-9a6d-72f698be1144",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "이동 방향 읽기",
+          "comments": "",
+          "instanceIdentifier": "83fc0e56-ebb4-4cf9-9a6d-72f698be1144"
+        },
+        "destination": {
+          "id": "ab6666eb-62ae-48ef-a092-9f00c7fcf30e",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "실행 오류",
+          "comments": "",
+          "instanceIdentifier": "ab6666eb-62ae-48ef-a092-9f00c7fcf30e"
+        },
+        "selectedRelationships": [
+          "failure",
+          "unmatched"
+        ],
+        "name": "",
+        "bends": [
+          {
+            "x": 1055,
+            "y": 720
+          },
+          {
+            "x": -200,
+            "y": 720
+          },
+          {
+            "x": -200,
+            "y": 1150
+          },
+          {
+            "x": 1080,
+            "y": 1150
+          }
+        ],
+        "prioritizers": []
+      },
+      {
+        "labelIndex": 1,
+        "zIndex": 54,
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "16 MB",
+        "flowFileExpiration": "0 sec",
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "identifier": "266065f7-3596-4b2e-a230-e385e47367fb",
+        "instanceIdentifier": "266065f7-3596-4b2e-a230-e385e47367fb",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "source": {
+          "id": "b4e56ef6-19ed-4f76-a01a-bef342404551",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "A까지 읽었나?",
+          "comments": "",
+          "instanceIdentifier": "b4e56ef6-19ed-4f76-a01a-bef342404551"
+        },
+        "destination": {
+          "id": "d9b8fdac-336a-4e34-8d33-d11e10ee2023",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "A를 남기고 B 읽기",
+          "comments": "",
+          "instanceIdentifier": "d9b8fdac-336a-4e34-8d33-d11e10ee2023"
+        },
+        "selectedRelationships": [
+          "a"
+        ],
+        "name": "",
+        "bends": [],
+        "prioritizers": []
+      },
+      {
+        "labelIndex": 1,
+        "zIndex": 54,
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "16 MB",
+        "flowFileExpiration": "0 sec",
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "identifier": "3c443a11-7be7-4faa-976c-19832f9e1635",
+        "instanceIdentifier": "3c443a11-7be7-4faa-976c-19832f9e1635",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "source": {
+          "id": "b4e56ef6-19ed-4f76-a01a-bef342404551",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "A까지 읽었나?",
+          "comments": "",
+          "instanceIdentifier": "b4e56ef6-19ed-4f76-a01a-bef342404551"
+        },
+        "destination": {
+          "id": "6732e982-c990-49ff-b6ea-b4264f72316e",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "B 답변 남기기",
+          "comments": "",
+          "instanceIdentifier": "6732e982-c990-49ff-b6ea-b4264f72316e"
+        },
+        "selectedRelationships": [
+          "unmatched"
+        ],
+        "name": "",
+        "bends": [],
+        "prioritizers": []
+      },
+      {
+        "labelIndex": 1,
+        "zIndex": 54,
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "16 MB",
+        "flowFileExpiration": "0 sec",
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "identifier": "de17f6df-083b-466b-b6c9-8f65b143b725",
+        "instanceIdentifier": "de17f6df-083b-466b-b6c9-8f65b143b725",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "source": {
+          "id": "d9b8fdac-336a-4e34-8d33-d11e10ee2023",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "A를 남기고 B 읽기",
+          "comments": "",
+          "instanceIdentifier": "d9b8fdac-336a-4e34-8d33-d11e10ee2023"
+        },
+        "destination": {
+          "id": "73107b00-a65d-4b70-b2ed-1ac0cc1842c7",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "A 또는 B 질문 고르기",
+          "comments": "",
+          "instanceIdentifier": "73107b00-a65d-4b70-b2ed-1ac0cc1842c7"
+        },
+        "selectedRelationships": [
+          "success"
+        ],
+        "name": "",
+        "bends": [
+          {
+            "x": 1680,
+            "y": 825
+          },
+          {
+            "x": 1680,
+            "y": 283
+          },
+          {
+            "x": 630,
+            "y": 283
+          }
+        ],
+        "prioritizers": []
+      },
+      {
+        "labelIndex": 1,
+        "zIndex": 54,
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "16 MB",
+        "flowFileExpiration": "0 sec",
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "identifier": "f6a317c1-79e0-4353-b6cd-9186bb6caf68",
+        "instanceIdentifier": "f6a317c1-79e0-4353-b6cd-9186bb6caf68",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "source": {
+          "id": "6732e982-c990-49ff-b6ea-b4264f72316e",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "B 답변 남기기",
+          "comments": "",
+          "instanceIdentifier": "6732e982-c990-49ff-b6ea-b4264f72316e"
+        },
+        "destination": {
+          "id": "14b6ee26-a392-45c5-866c-881c71cf1afd",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "같은 모델로 읽었나?",
+          "comments": "",
+          "instanceIdentifier": "14b6ee26-a392-45c5-866c-881c71cf1afd"
+        },
+        "selectedRelationships": [
+          "success"
+        ],
+        "name": "",
+        "bends": [],
+        "prioritizers": []
+      },
+      {
+        "labelIndex": 1,
+        "zIndex": 54,
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "16 MB",
+        "flowFileExpiration": "0 sec",
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "identifier": "8028b1b5-dd57-4a4d-aa32-65c689dd64fb",
+        "instanceIdentifier": "8028b1b5-dd57-4a4d-aa32-65c689dd64fb",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "source": {
+          "id": "14b6ee26-a392-45c5-866c-881c71cf1afd",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "같은 모델로 읽었나?",
+          "comments": "",
+          "instanceIdentifier": "14b6ee26-a392-45c5-866c-881c71cf1afd"
+        },
+        "destination": {
+          "id": "2ff0cc73-94ad-41b4-ad95-6ab6d661465e",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "명확한 방향이 같은가?",
+          "comments": "",
+          "instanceIdentifier": "2ff0cc73-94ad-41b4-ad95-6ab6d661465e"
+        },
+        "selectedRelationships": [
+          "same"
+        ],
+        "name": "",
+        "bends": [],
+        "prioritizers": []
+      },
+      {
+        "labelIndex": 0,
+        "zIndex": 54,
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "16 MB",
+        "flowFileExpiration": "0 sec",
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "identifier": "ef5533dc-ada8-4550-8ec0-e620c88dd8e1",
+        "instanceIdentifier": "ef5533dc-ada8-4550-8ec0-e620c88dd8e1",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "source": {
+          "id": "14b6ee26-a392-45c5-866c-881c71cf1afd",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "같은 모델로 읽었나?",
+          "comments": "",
+          "instanceIdentifier": "14b6ee26-a392-45c5-866c-881c71cf1afd"
+        },
+        "destination": {
+          "id": "ab6666eb-62ae-48ef-a092-9f00c7fcf30e",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "실행 오류",
+          "comments": "",
+          "instanceIdentifier": "ab6666eb-62ae-48ef-a092-9f00c7fcf30e"
+        },
+        "selectedRelationships": [
+          "unmatched"
+        ],
+        "name": "",
+        "bends": [
+          {
+            "x": 635,
+            "y": 912
+          },
+          {
+            "x": -229,
+            "y": 912
+          },
+          {
+            "x": -229,
+            "y": 1160
+          },
+          {
+            "x": 1080,
+            "y": 1160
+          }
+        ],
+        "prioritizers": []
+      },
+      {
+        "labelIndex": 1,
+        "zIndex": 54,
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "16 MB",
+        "flowFileExpiration": "0 sec",
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "identifier": "ff77f9ef-24b5-4627-b724-549f76f1f2bc",
+        "instanceIdentifier": "ff77f9ef-24b5-4627-b724-549f76f1f2bc",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "source": {
+          "id": "2ff0cc73-94ad-41b4-ad95-6ab6d661465e",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "명확한 방향이 같은가?",
+          "comments": "",
+          "instanceIdentifier": "2ff0cc73-94ad-41b4-ad95-6ab6d661465e"
+        },
+        "destination": {
+          "id": "0b7c60ed-8e49-43d1-88fc-7bb7d6296d24",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "방향 일치",
+          "comments": "",
+          "instanceIdentifier": "0b7c60ed-8e49-43d1-88fc-7bb7d6296d24"
+        },
+        "selectedRelationships": [
+          "agree"
+        ],
+        "name": "",
+        "bends": [],
+        "prioritizers": []
+      },
+      {
+        "labelIndex": 1,
+        "zIndex": 54,
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "16 MB",
+        "flowFileExpiration": "0 sec",
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "identifier": "7c21acba-0573-4a22-a4d7-f43dcbd41a55",
+        "instanceIdentifier": "7c21acba-0573-4a22-a4d7-f43dcbd41a55",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "source": {
+          "id": "2ff0cc73-94ad-41b4-ad95-6ab6d661465e",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "명확한 방향이 같은가?",
+          "comments": "",
+          "instanceIdentifier": "2ff0cc73-94ad-41b4-ad95-6ab6d661465e"
+        },
+        "destination": {
+          "id": "9f1771d2-0ab8-4c13-ad7c-6c566a1cbfb1",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "원본 영상 다시 보기",
+          "comments": "",
+          "instanceIdentifier": "9f1771d2-0ab8-4c13-ad7c-6c566a1cbfb1"
+        },
+        "selectedRelationships": [
+          "unmatched"
+        ],
+        "name": "",
+        "bends": [],
+        "prioritizers": []
+      },
+      {
+        "labelIndex": 1,
+        "zIndex": 54,
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "16 MB",
+        "flowFileExpiration": "0 sec",
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "identifier": "35ff968c-0a02-4962-bf35-f0453956bba2",
+        "instanceIdentifier": "35ff968c-0a02-4962-bf35-f0453956bba2",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "source": {
+          "id": "9f1771d2-0ab8-4c13-ad7c-6c566a1cbfb1",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "원본 영상 다시 보기",
+          "comments": "",
+          "instanceIdentifier": "9f1771d2-0ab8-4c13-ad7c-6c566a1cbfb1"
+        },
+        "destination": {
+          "id": "07131592-39b7-4f78-be47-155bc52e2bee",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "결과 파일 이름 정하기",
+          "comments": "",
+          "instanceIdentifier": "07131592-39b7-4f78-be47-155bc52e2bee"
+        },
+        "selectedRelationships": [
+          "success"
+        ],
+        "name": "",
+        "bends": [],
+        "prioritizers": []
+      },
+      {
+        "labelIndex": 1,
+        "zIndex": 54,
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "16 MB",
+        "flowFileExpiration": "0 sec",
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "identifier": "174d7654-106d-42a0-bea2-658e25a11bd8",
+        "instanceIdentifier": "174d7654-106d-42a0-bea2-658e25a11bd8",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "source": {
+          "id": "0b7c60ed-8e49-43d1-88fc-7bb7d6296d24",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "방향 일치",
+          "comments": "",
+          "instanceIdentifier": "0b7c60ed-8e49-43d1-88fc-7bb7d6296d24"
+        },
+        "destination": {
+          "id": "07131592-39b7-4f78-be47-155bc52e2bee",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "결과 파일 이름 정하기",
+          "comments": "",
+          "instanceIdentifier": "07131592-39b7-4f78-be47-155bc52e2bee"
+        },
+        "selectedRelationships": [
+          "success"
+        ],
+        "name": "",
+        "bends": [],
+        "prioritizers": []
+      },
+      {
+        "labelIndex": 1,
+        "zIndex": 54,
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "16 MB",
+        "flowFileExpiration": "0 sec",
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "identifier": "d5a54c4d-2c05-4bba-8d3e-eb2283a261ba",
+        "instanceIdentifier": "d5a54c4d-2c05-4bba-8d3e-eb2283a261ba",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "source": {
+          "id": "ab6666eb-62ae-48ef-a092-9f00c7fcf30e",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "실행 오류",
+          "comments": "",
+          "instanceIdentifier": "ab6666eb-62ae-48ef-a092-9f00c7fcf30e"
+        },
+        "destination": {
+          "id": "07131592-39b7-4f78-be47-155bc52e2bee",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "결과 파일 이름 정하기",
+          "comments": "",
+          "instanceIdentifier": "07131592-39b7-4f78-be47-155bc52e2bee"
+        },
+        "selectedRelationships": [
+          "success"
+        ],
+        "name": "",
+        "bends": [],
+        "prioritizers": []
+      },
+      {
+        "labelIndex": 1,
+        "zIndex": 54,
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "16 MB",
+        "flowFileExpiration": "0 sec",
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "identifier": "4256dfdc-0e7a-4958-b8da-866380531996",
+        "instanceIdentifier": "4256dfdc-0e7a-4958-b8da-866380531996",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "source": {
+          "id": "07131592-39b7-4f78-be47-155bc52e2bee",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "결과 파일 이름 정하기",
+          "comments": "",
+          "instanceIdentifier": "07131592-39b7-4f78-be47-155bc52e2bee"
+        },
+        "destination": {
+          "id": "d7b1ae34-ffe1-4090-bdd0-d3988032ed00",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "A와 B를 JSON에 담기",
+          "comments": "",
+          "instanceIdentifier": "d7b1ae34-ffe1-4090-bdd0-d3988032ed00"
+        },
+        "selectedRelationships": [
+          "success"
+        ],
+        "name": "",
+        "bends": [],
+        "prioritizers": []
+      },
+      {
+        "labelIndex": 1,
+        "zIndex": 54,
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "16 MB",
+        "flowFileExpiration": "0 sec",
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "identifier": "3d945b8d-cf4d-4538-94c7-be0e4065ecfa",
+        "instanceIdentifier": "3d945b8d-cf4d-4538-94c7-be0e4065ecfa",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "source": {
+          "id": "d7b1ae34-ffe1-4090-bdd0-d3988032ed00",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "A와 B를 JSON에 담기",
+          "comments": "",
+          "instanceIdentifier": "d7b1ae34-ffe1-4090-bdd0-d3988032ed00"
+        },
+        "destination": {
+          "id": "1ab1372f-bf56-4126-a738-b7cbccdb35ba",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "클립당 JSON 하나 저장",
+          "comments": "",
+          "instanceIdentifier": "1ab1372f-bf56-4126-a738-b7cbccdb35ba"
+        },
+        "selectedRelationships": [
+          "success"
+        ],
+        "name": "",
+        "bends": [],
+        "prioritizers": []
+      },
+      {
+        "labelIndex": 1,
+        "zIndex": 54,
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "16 MB",
+        "flowFileExpiration": "0 sec",
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "identifier": "9d146418-2d18-4bc9-99d7-16abe94acb01",
+        "instanceIdentifier": "9d146418-2d18-4bc9-99d7-16abe94acb01",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "source": {
+          "id": "d7b1ae34-ffe1-4090-bdd0-d3988032ed00",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "A와 B를 JSON에 담기",
+          "comments": "",
+          "instanceIdentifier": "d7b1ae34-ffe1-4090-bdd0-d3988032ed00"
+        },
+        "destination": {
+          "id": "5344b14d-4807-4397-98be-ddc704e107fe",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "입력과 저장에서 난 오류",
+          "comments": "",
+          "instanceIdentifier": "5344b14d-4807-4397-98be-ddc704e107fe"
+        },
+        "selectedRelationships": [
+          "failure"
+        ],
+        "name": "",
+        "bends": [],
+        "prioritizers": []
+      },
+      {
+        "labelIndex": 1,
+        "zIndex": 54,
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "16 MB",
+        "flowFileExpiration": "0 sec",
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "identifier": "a3e649da-6670-47df-93ca-7c38999b1637",
+        "instanceIdentifier": "a3e649da-6670-47df-93ca-7c38999b1637",
+        "groupIdentifier": "b3f24797-1f73-4898-9f10-5b32df662430",
+        "source": {
+          "id": "1ab1372f-bf56-4126-a738-b7cbccdb35ba",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "클립당 JSON 하나 저장",
+          "comments": "",
+          "instanceIdentifier": "1ab1372f-bf56-4126-a738-b7cbccdb35ba"
+        },
+        "destination": {
+          "id": "5344b14d-4807-4397-98be-ddc704e107fe",
+          "type": "PROCESSOR",
+          "groupId": "b3f24797-1f73-4898-9f10-5b32df662430",
+          "name": "입력과 저장에서 난 오류",
+          "comments": "",
+          "instanceIdentifier": "5344b14d-4807-4397-98be-ddc704e107fe"
+        },
+        "selectedRelationships": [
+          "failure"
+        ],
+        "name": "",
+        "bends": [],
+        "prioritizers": []
+      }
+    ]
+  },
+  "externalControllerServices": {},
+  "parameterContexts": {},
+  "parameterProviders": {},
+  "flowEncodingVersion": "1.0",
+  "latest": false
+}

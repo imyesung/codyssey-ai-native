@@ -1,0 +1,19 @@
+{
+ "sample_id":"clip01","protocol":"stone-v2","image_sha256":"542895b510292146fcc3884caecf3cc00cddadf7c284042a889ce58c64d144dc",
+ "tool":"NiFi","requested_model":"qwen3-vl:2b-instruct","reader_model":"qwen3-vl:2b-instruct",
+ "reader_revision":"afc393e3572c",
+ "a":{
+  "direction": "downhill",
+  "frames": [1, 2],
+  "evidence": "The stone is consistently moving downhill from frame 1 to frame 2, with the shadow and the position of the rock indicating a downward motion along the slope. The fixed landmark, the grassy slope, is also moving in the same direction, confirming the motion is downhill."
+},"b":{
+  "direction": "downhill",
+  "frames": [
+    1,
+    2
+  ],
+  "evidence": "The stone is positioned higher in frame 1 and progressively lower in frame 2, indicating it is moving downhill along the slope. The shadow of the stone also shifts, confirming the direction of motion."
+},"changed":false,
+ "branch":"agree","error":null,
+ "recorded_at":"2026-12-01T04:39:02.968Z"
+}

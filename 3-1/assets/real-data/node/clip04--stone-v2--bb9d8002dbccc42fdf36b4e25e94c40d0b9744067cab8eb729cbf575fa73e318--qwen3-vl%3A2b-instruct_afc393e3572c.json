@@ -1,0 +1,37 @@
+{
+  "sample_id": "clip04",
+  "protocol": "stone-v2",
+  "image_sha256": "bb9d8002dbccc42fdf36b4e25e94c40d0b9744067cab8eb729cbf575fa73e318",
+  "tool": "Node-RED",
+  "requested_model": "qwen3-vl:2b-instruct",
+  "reader_model": "qwen3-vl:2b-instruct",
+  "reader_revision": "afc393e3572c",
+  "a": {
+    "direction": "downhill",
+    "frames": [
+      1,
+      2
+    ],
+    "evidence": "The stone is positioned at the top of the slope in frame 1 and is progressively moving down the slope in frames 2 and 3, indicating a consistent downhill motion. The fixed terrain and the stone's position relative to the slope support this direction."
+  },
+  "b": {
+    "direction": "downhill",
+    "frames": [
+      1,
+      2
+    ],
+    "evidence": "The stone is positioned at the top of the hill in frame 1 and is clearly moving down the slope in frame 2, with the path of motion visible in the dirt. The stone's position is consistent with a downhill movement, and the fixed terrain shows no significant changes between frames 1 and 2."
+  },
+  "raw": {
+    "a": "{\n  \"direction\": \"downhill\",\n  \"frames\": [\n    1,\n    2\n  ],\n  \"evidence\": \"The stone is positioned at the top of the slope in frame 1 and is progressively moving down the slope in frames 2 and 3, indicating a consistent downhill motion. The fixed terrain and the stone's position relative to the slope support this direction.\"\n}",
+    "b": "{\n  \"direction\": \"downhill\",\n  \"frames\": [\n    1,\n    2\n  ],\n  \"evidence\": \"The stone is positioned at the top of the hill in frame 1 and is clearly moving down the slope in frame 2, with the path of motion visible in the dirt. The stone's position is consistent with a downhill movement, and the fixed terrain shows no significant changes between frames 1 and 2.\"\n}"
+  },
+  "changed": false,
+  "branch": "agree",
+  "error": null,
+  "retries": {
+    "a": 0,
+    "b": 0
+  },
+  "recorded_at": "2026-12-01T04:38:48.170Z"
+}

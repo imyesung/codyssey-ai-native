@@ -1,0 +1,362 @@
+[
+  {
+    "clip": "clip01",
+    "method": "low-resolution pixel-distance match; descriptive, not lossless identity",
+    "panels": [
+      {
+        "panel": 1,
+        "declared_frame": 0,
+        "closest_frames": [
+          0,
+          1,
+          2
+        ],
+        "declared_mean_channel_error": 2.43,
+        "closest_mean_channel_error": 2.43
+      },
+      {
+        "panel": 2,
+        "declared_frame": 24,
+        "closest_frames": [
+          24,
+          23,
+          25
+        ],
+        "declared_mean_channel_error": 2.44,
+        "closest_mean_channel_error": 2.44
+      },
+      {
+        "panel": 3,
+        "declared_frame": 48,
+        "closest_frames": [
+          48,
+          47,
+          49
+        ],
+        "declared_mean_channel_error": 2.16,
+        "closest_mean_channel_error": 2.16
+      },
+      {
+        "panel": 4,
+        "declared_frame": 72,
+        "closest_frames": [
+          72,
+          73,
+          71
+        ],
+        "declared_mean_channel_error": 2.3,
+        "closest_mean_channel_error": 2.3
+      },
+      {
+        "panel": 5,
+        "declared_frame": 96,
+        "closest_frames": [
+          96,
+          95,
+          97
+        ],
+        "declared_mean_channel_error": 2.43,
+        "closest_mean_channel_error": 2.43
+      },
+      {
+        "panel": 6,
+        "declared_frame": 120,
+        "closest_frames": [
+          120,
+          119,
+          118
+        ],
+        "declared_mean_channel_error": 2.47,
+        "closest_mean_channel_error": 2.47
+      }
+    ]
+  },
+  {
+    "clip": "clip02",
+    "method": "low-resolution pixel-distance match; descriptive, not lossless identity",
+    "panels": [
+      {
+        "panel": 1,
+        "declared_frame": 0,
+        "closest_frames": [
+          0,
+          1,
+          2
+        ],
+        "declared_mean_channel_error": 2.39,
+        "closest_mean_channel_error": 2.39
+      },
+      {
+        "panel": 2,
+        "declared_frame": 12,
+        "closest_frames": [
+          12,
+          13,
+          11
+        ],
+        "declared_mean_channel_error": 2.4,
+        "closest_mean_channel_error": 2.4
+      },
+      {
+        "panel": 3,
+        "declared_frame": 24,
+        "closest_frames": [
+          24,
+          23,
+          25
+        ],
+        "declared_mean_channel_error": 2.35,
+        "closest_mean_channel_error": 2.35
+      },
+      {
+        "panel": 4,
+        "declared_frame": 36,
+        "closest_frames": [
+          36,
+          35,
+          37
+        ],
+        "declared_mean_channel_error": 2.38,
+        "closest_mean_channel_error": 2.38
+      },
+      {
+        "panel": 5,
+        "declared_frame": 48,
+        "closest_frames": [
+          48,
+          47,
+          49
+        ],
+        "declared_mean_channel_error": 2.42,
+        "closest_mean_channel_error": 2.42
+      },
+      {
+        "panel": 6,
+        "declared_frame": 60,
+        "closest_frames": [
+          60,
+          59,
+          58
+        ],
+        "declared_mean_channel_error": 2.43,
+        "closest_mean_channel_error": 2.43
+      }
+    ]
+  },
+  {
+    "clip": "clip03",
+    "method": "low-resolution pixel-distance match; descriptive, not lossless identity",
+    "panels": [
+      {
+        "panel": 1,
+        "declared_frame": 0,
+        "closest_frames": [
+          0,
+          2,
+          1
+        ],
+        "declared_mean_channel_error": 4.58,
+        "closest_mean_channel_error": 4.58
+      },
+      {
+        "panel": 2,
+        "declared_frame": 6,
+        "closest_frames": [
+          6,
+          9,
+          5
+        ],
+        "declared_mean_channel_error": 4.92,
+        "closest_mean_channel_error": 4.92
+      },
+      {
+        "panel": 3,
+        "declared_frame": 12,
+        "closest_frames": [
+          12,
+          9,
+          13
+        ],
+        "declared_mean_channel_error": 4.59,
+        "closest_mean_channel_error": 4.59
+      },
+      {
+        "panel": 4,
+        "declared_frame": 19,
+        "closest_frames": [
+          19,
+          20,
+          22
+        ],
+        "declared_mean_channel_error": 4.25,
+        "closest_mean_channel_error": 4.25
+      },
+      {
+        "panel": 5,
+        "declared_frame": 25,
+        "closest_frames": [
+          25,
+          24,
+          23
+        ],
+        "declared_mean_channel_error": 4.43,
+        "closest_mean_channel_error": 4.43
+      },
+      {
+        "panel": 6,
+        "declared_frame": 31,
+        "closest_frames": [
+          31,
+          30,
+          13
+        ],
+        "declared_mean_channel_error": 4.68,
+        "closest_mean_channel_error": 4.68
+      }
+    ]
+  },
+  {
+    "clip": "clip04",
+    "method": "low-resolution pixel-distance match; descriptive, not lossless identity",
+    "panels": [
+      {
+        "panel": 1,
+        "declared_frame": 0,
+        "closest_frames": [
+          0,
+          1,
+          2
+        ],
+        "declared_mean_channel_error": 5.28,
+        "closest_mean_channel_error": 5.28
+      },
+      {
+        "panel": 2,
+        "declared_frame": 12,
+        "closest_frames": [
+          11,
+          10,
+          9
+        ],
+        "declared_mean_channel_error": 5.25,
+        "closest_mean_channel_error": 3.81
+      },
+      {
+        "panel": 3,
+        "declared_frame": 24,
+        "closest_frames": [
+          24,
+          23,
+          25
+        ],
+        "declared_mean_channel_error": 6.25,
+        "closest_mean_channel_error": 6.25
+      },
+      {
+        "panel": 4,
+        "declared_frame": 36,
+        "closest_frames": [
+          36,
+          35,
+          41
+        ],
+        "declared_mean_channel_error": 6.27,
+        "closest_mean_channel_error": 6.27
+      },
+      {
+        "panel": 5,
+        "declared_frame": 48,
+        "closest_frames": [
+          50,
+          49,
+          51
+        ],
+        "declared_mean_channel_error": 6.17,
+        "closest_mean_channel_error": 4.78
+      },
+      {
+        "panel": 6,
+        "declared_frame": 60,
+        "closest_frames": [
+          60,
+          59,
+          55
+        ],
+        "declared_mean_channel_error": 6.08,
+        "closest_mean_channel_error": 6.08
+      }
+    ]
+  },
+  {
+    "clip": "clip05",
+    "method": "low-resolution pixel-distance match; descriptive, not lossless identity",
+    "panels": [
+      {
+        "panel": 1,
+        "declared_frame": 0,
+        "closest_frames": [
+          0,
+          1,
+          2
+        ],
+        "declared_mean_channel_error": 7.22,
+        "closest_mean_channel_error": 7.22
+      },
+      {
+        "panel": 2,
+        "declared_frame": 10,
+        "closest_frames": [
+          9,
+          10,
+          8
+        ],
+        "declared_mean_channel_error": 7.09,
+        "closest_mean_channel_error": 7.06
+      },
+      {
+        "panel": 3,
+        "declared_frame": 19,
+        "closest_frames": [
+          19,
+          18,
+          17
+        ],
+        "declared_mean_channel_error": 6.9,
+        "closest_mean_channel_error": 6.9
+      },
+      {
+        "panel": 4,
+        "declared_frame": 29,
+        "closest_frames": [
+          29,
+          28,
+          30
+        ],
+        "declared_mean_channel_error": 6.88,
+        "closest_mean_channel_error": 6.88
+      },
+      {
+        "panel": 5,
+        "declared_frame": 38,
+        "closest_frames": [
+          38,
+          37,
+          39
+        ],
+        "declared_mean_channel_error": 6.85,
+        "closest_mean_channel_error": 6.85
+      },
+      {
+        "panel": 6,
+        "declared_frame": 48,
+        "closest_frames": [
+          48,
+          47,
+          46
+        ],
+        "declared_mean_channel_error": 7.02,
+        "closest_mean_channel_error": 7.02
+      }
+    ]
+  }
+]
