@@ -62,6 +62,18 @@ https://github.com/user-attachments/assets/c93a3d3e-e6a2-47e5-8350-70b4d71e8751
 - ChatGPT Images (ImageGen)로 [청동상 원화](#i01)를 생성했다. 기존 [올리브 원화](#i02)는 로고 질감에 쓸 명암 소재로 남겼다.
 - Pocket TTS Greek에서 남성 내레이션 테이크를 생성해 사운드 편집용으로 넘겼다.
 
+#### 생성 방식 선택
+
+본편에서는 텍스트로 원화를 만드는 T2I와 텍스트로 영상을 요청하는 T2V를 사용했다. I2V는 기준 이미지를 입력해 영상을 생성하는 방식으로, 후속 제작의 대안으로 비교한다.
+
+| Method | Strengths | Limitations | Use in This Project |
+|---|---|---|---|
+| T2I (Text -> Image) | 구도, 재질, 빛의 사전 확인과 수정 | 움직임 별도 제작 | 본편 적용: ChatGPT Images 청동상 [I01](#i01), RealVisXL 올리브 [I02](#i02) |
+| I2V (Image -> Video) | 기준 이미지의 구도와 외형 활용 | 동작 중 형태 변형 위험, 원화와 영상의 생성 비용 | 후속 제작 대안: 지정 구도에서 피사체 동작 생성 |
+| T2V (Text -> Video) | 장면과 동작 동시 생성, 원화 단계 생략 | 세부 구도와 동작 오차, 재생성 편차 | 본편 적용: Gemini 샌들 [V02](#v02), 세 유적 [V03](#v03), 수니온 [V04](#v04) |
+
+청동상 컷은 조각상이 움직이기보다 손에서 눈으로 시선이 옮겨 가는 장면이다. 원화에 손과 얼굴을 함께 확보하고 편집에서 가상 카메라를 이동하면, 조각상의 형태를 유지하면서 경로를 조정할 수 있다. 이 컷의 재투영과 흐림 합성은 편집 과정이며, I2V 생성 모델로 만든 움직임과 구분한다. 반면 샌들의 동작과 수니온의 파도는 화면 안에서 실제로 움직이는 소재가 필요해 영상 생성 결과를 사용했다.
+
 ### 03 컷 편집 (Fine Cut)
 
 - Cut 01의 v1과 v2를 비교해 도약 대신 v2의 착지 장면을 골랐다. 여행자가 바위를 딛고 앞꿈치로 체중을 옮기는 21 frames로 광고를 연다.
@@ -87,6 +99,19 @@ https://github.com/user-attachments/assets/c93a3d3e-e6a2-47e5-8350-70b4d71e8751
 **Figure 1.** 10초 광고 제작 흐름: 컷 기획부터 최종본 출력까지
 
 ![여섯 컷 기획 뒤 영상과 원화는 컷 편집으로, 그리스어 음성과 기악곡은 사운드 믹싱으로 이어진다. 화면과 소리를 합쳐 가로본, 세로본, 크레딧 상영본을 출력하고 각 파일의 규격을 확인한다.](assets/production-workflow.svg)
+
+### 크레딧 제약 시 재제작 계획
+
+다음은 컷별 소스를 아직 모두 확보하지 못한 재제작 상황을 가정한 대응안이다. 이미 완성한 여섯 컷 본편의 제작 이력과 구분한다. 비율은 최초 계획 대비 남은 생성 예산을 뜻한다. 모든 구성은 광고 본편 10초를 유지한다.
+
+| Budget | Cut Plan | Fallback |
+|---|---|---|
+| 100% | 기존 Cut 01–06의 여섯 컷 구성 | 기존 스토리보드 순서와 타임코드 유지 |
+| 약 50% | 네 컷: Cut 01 샌들 1초, Cut 02 토리코스 2초, Cut 03 델포이 3초, Cut 06 수니온 4초 | Cut 04 미케네와 Cut 05 청동상 제외, 확보한 영상 우선 재사용 |
+| 약 25% | 세 컷: Cut 02 토리코스 3초, Cut 03 델포이 3초, Cut 06 수니온 4초 | Cut 01 추가 제외, 부족한 구간에 기존 유적 스틸의 확대나 이동 효과 적용 |
+| 신규 생성 불가 | 확보한 유적 소재 두 컷 3초씩, 수니온과 로고 4초 | 기존 영상과 스틸 재편집, 기존 내레이션과 자막 활용 |
+
+대응 순서는 **기존 영상 재편집 → 기존 원화나 영상 스틸 활용 → 남은 크레딧과 입력 조건을 확인한 도구에서 새 생성**이다. 새 생성이 필요하면 본편에 사용할 결과를 확보한 Gemini의 잔여 한도부터 확인하고, 부족한 컷이 남으면 Flow, LTX 순으로 한 컷씩 검토한다. 크레딧이 없으면 정적 소재 편집으로 마친다. 축소안에서도 마지막 수니온 컷은 4초를 확보하고 로고는 마지막 3초 동안 노출한다.
 
 ## Cut Breakdown
 
@@ -203,6 +228,32 @@ https://github.com/user-attachments/assets/c93a3d3e-e6a2-47e5-8350-70b4d71e8751
 - **영상:** 직접 촬영한 영상이나 유료 스톡 대신 생성 소재를 썼다. 컷마다 크기와 위치가 달랐던 화면의 Gemini 생성 표시는 편집 과정에서 정리했다. 표시가 남아 있는 생성 원본과 출처 기록은 보존했으며, Gemini 사용은 상영본의 슬레이트와 크레딧, 이 문서와 스토리보드에 표기했다. 성공한 생성본은 세부 모델 ID 대신 도구명 Gemini로 표기했다. [기존 본편 제작 당시](https://github.com/imyesung/codyssey-ai-native/commit/a293d78ad34ab7f016b3782f164611b272bceba1)에는 COPA 호출이 오류로 끝났고, 네이토, Flow, LTX에서는 편집에 쓸 결과물을 확보하지 못했다.
 - **음성:** Myned AI와 Kyutai의 Pocket TTS Greek 모델을 사용했다. 모델 라이선스는 CC BY 4.0이다.
 - **음악:** 2026년 11월 23일 15:16(KST)에 Suno에서 생성한 기악곡을 개인 비상업 학습 과제에 사용했다. [Suno의 Basic 이용 안내](https://help.suno.com/en/articles/9601601)는 개인 비수익 프로젝트 사용을 안내한다. 곡을 생성할 당시의 플랜과 공개 GitHub 배포에 관한 곡별 권한은 확인되지 않았다. 상세 출처는 [스토리보드 15쪽](ΕΠΟΣ_스토리보드.pdf#page=15)에 기록했다.
+
+## 도구 선택과 대안
+
+### 선택 우선순위
+
+본편 제작 결과를 바탕으로 후속 제작의 선택 기준을 **품질 > 비용 > 속도**로 정리한다. 짧게 노출되는 컷에서도 유적과 여행자의 동작이 읽히고, 앞뒤 장면의 실사풍이 이어지는지를 먼저 본다. 이 품질 기준을 충족한 도구 사이에서는 추가 결제와 재생성 부담이 적은 쪽을 고르고, 그다음 생성부터 수정과 편집까지 걸리는 시간을 비교한다. 이미 확보한 Gemini 영상과 원화를 우선 활용하면 새 생성의 비용과 대기 시간을 줄일 수 있다. 정확한 10초 길이는 생성 요청보다 최종 편집에서 맞춘다.
+
+### 대체 도구 비교
+
+2026년 12월 6일 공개 평가와 공식 안내를 기준으로 [Flow](https://support.google.com/flow/answer/16352836)의 Omni Flash 1.2와 [LTX Studio](https://ltx.io/studio/pricing)의 LTX-2.5 Fast를 비교했다.
+
+| Option | Quality | Speed | Cost |
+|---|---|---|---|
+| Flow / Omni Flash 1.2 | [Elo 1,152](https://artificialanalysis.ai/video/leaderboard/text-to-video)<br>[참고 이미지 유지와 연속 카메라 이동 개선](https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/) | [34.5초, DesignArena](https://www.designarena.ai/leaderboard/video/video) | [Flow: 3 × 10 = 30크레딧](https://support.google.com/flow/answer/16526234?hl=en)<br>[API: $0.07 × 10 = $0.70](https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/) |
+| LTX Studio / LTX-2.5 Fast | [Elo 939](https://artificialanalysis.ai/video/leaderboard/text-to-video)<br>[최대 4K, 여러 쇼트 연속 생성](https://docs.ltx.io/models/ltx-2-5) | [75.17초, fal](https://fal.ai/learn/tools/fastest-ai-video-generation-models)<br>1080p, 6초 영상, 9:16 | [API Fast: $0.09 × 10 = $0.90<br>API Pro: $0.12 × 10 = $1.20](https://docs.ltx.io/pricing) |
+
+- Quality: AA-Video-T2V v2.1의 음성 포함 영상 선호도. 같은 프롬프트의 결과를 모델명 없이 비교하며, 높은 점수일수록 우세.
+- Speed: 출처별 생성 시간. 서비스와 영상 조건이 달라 직접 비교에 한계.
+- Cost: 720p 10초 기준, 초당 단가 × 10초. API는 플랫폼 구독과 별도 과금.
+
+| Plan | Monthly Credits |
+|---|---|
+| [Google AI Plus](https://support.google.com/flow/answer/16526234?hl=en) | Flow 200크레딧 추가 |
+| [LTX Studio Lite, 월 $15](https://ltx.io/studio/pricing) | 8,000크레딧 |
+
+크레딧 단위는 서비스마다 다르므로 후속 제작에서는 선호도 점수와 기존 구독을 고려해 Flow를 먼저 검토한다. LTX는 4K 원본을 잘라 쓰거나 여러 쇼트를 이어 만들 때의 대안으로 둔다.
 
 ## 실제 프롬프트
 
