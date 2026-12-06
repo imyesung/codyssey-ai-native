@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="2194" viewBox="0 0 1440 2194" role="img" aria-labelledby="t d">
+<title id="t">Qwen의 답을 Node-RED가 확인하는 순서</title>
+<desc id="d">Qwen3-VL 2B가 direction, frames, evidence 세 값을 JSON 글로 보낸다. Node-RED의 방향과 근거 확인 노드는 글을 세 값으로 풀 수 있는지, direction이 다섯 값 중 하나인지, evidence에 글이 있는지, frames가 규칙에 맞는지를 차례로 본다. 하나라도 아니면 A와 B를 비교하지 않고 오류로 저장한다.</desc>
+<style>
+text{font-family:"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","Nanum Gothic",sans-serif;fill:#111}
+.h{font-size:48px;font-weight:700}
+.b{font-size:38px}
+.k{font-size:38px;font-weight:700}
+.s{font-size:32px}
+.m{font-family:"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;font-size:32px}
+.box{fill:#fff;stroke:#111;stroke-width:4}
+.ln{fill:none;stroke:#111;stroke-width:4}
+.thin{fill:none;stroke:#111;stroke-width:2}
+.ah{fill:#111}
+</style>
+<rect width="1440" height="2194" fill="#fff"/>
+
+<!-- Qwen의 답 -->
+<rect class="box" x="28" y="24" width="1380" height="422"/>
+<text class="h" x="72" y="96">판독 모델: Qwen3-VL 2B</text>
+<text class="b" x="72" y="158">질문이 정한 JSON 모양에 맞춰 세 값을 글로 보낸다.</text>
+<rect class="thin" x="72" y="192" width="1292" height="176"/>
+<text class="m" x="100" y="250">{"direction": "downhill",</text>
+<text class="m" x="100" y="298" xml:space="preserve"> "frames": [1, 2],</text>
+<text class="m" x="100" y="346" xml:space="preserve"> "evidence": "The stone is ..."}</text>
+<text class="b" x="780" y="250">← 방향</text>
+<text class="b" x="780" y="298">← 근거로 고른 두 장면 번호</text>
+<text class="b" x="780" y="346">← 근거 문장</text>
+<text class="s" x="72" y="416">clip03 A의 실제 답이다. evidence는 앞부분만 옮겼다.</text>
+
+<path class="ln" d="M496 446V504"/><path class="ah" d="M482 504h28l-14 26z"/>
+<text class="b" x="540" y="500">Node-RED <tspan font-weight="700">방향과 근거 확인</tspan> 노드가 받는다</text>
+
+<!-- ① -->
+<rect class="box" x="28" y="530" width="940" height="214"/>
+<text class="h" x="72" y="602">① 글을 세 값으로 풀 수 있나?</text>
+<text class="b" x="72" y="660">JSON 모양이 깨진 글은 풀 수 없다.</text>
+<text class="b" x="72" y="710">예: 앞에 ```json 같은 표시가 붙거나 중간에 끊긴 글</text>
+
+<path class="ln" d="M496 744V798"/><path class="ah" d="M482 798h28l-14 26z"/>
+<text class="b" x="540" y="796">예</text>
+
+<!-- ② -->
+<rect class="box" x="28" y="824" width="940" height="414"/>
+<text class="h" x="72" y="896">② direction이 다섯 값 중 하나인가?</text>
+<text class="k" x="72" y="954">downhill</text><text class="b" x="320" y="954">비탈 아래로</text>
+<text class="k" x="72" y="1004">uphill</text><text class="b" x="320" y="1004">비탈 위로</text>
+<text class="k" x="72" y="1054">stationary</text><text class="b" x="320" y="1054">움직이지 않음</text>
+<text class="k" x="72" y="1104">mixed</text><text class="b" x="320" y="1104">한 방향으로 정할 수 없음</text>
+<text class="k" x="72" y="1154">unclear</text><text class="b" x="320" y="1154">돌, 비탈, 공통 기준물 중 하나라도</text>
+<text class="b" x="320" y="1204">두 장면 이상에서 찾지 못함</text>
+
+<path class="ln" d="M496 1238V1292"/><path class="ah" d="M482 1292h28l-14 26z"/>
+<text class="b" x="540" y="1290">예</text>
+
+<!-- ③ -->
+<rect class="box" x="28" y="1318" width="940" height="164"/>
+<text class="h" x="72" y="1390">③ evidence에 글이 있나?</text>
+<text class="b" x="72" y="1448">내용이 맞는지는 보지 않고 비었는지만 본다.</text>
+
+<path class="ln" d="M496 1482V1536"/><path class="ah" d="M482 1536h28l-14 26z"/>
+<text class="b" x="540" y="1534">예</text>
+
+<!-- ④ -->
+<rect class="box" x="28" y="1562" width="940" height="314"/>
+<text class="h" x="72" y="1634">④ frames가 규칙에 맞나?</text>
+<text class="b" x="72" y="1692">1~6 중 서로 다른 두 번호, 작은 번호가 앞</text>
+<text class="b" x="72" y="1742">[1, 2]는 통과, [2, 2]와 [3, 1]은 아니오</text>
+<text class="b" x="72" y="1792">direction이 unclear면 빈 목록 []도 통과</text>
+<text class="b" x="72" y="1842">번호는 JPEG 속 여섯 장면의 순서다.</text>
+
+<path class="ln" d="M496 1876V1930"/><path class="ah" d="M482 1930h28l-14 26z"/>
+<text class="b" x="540" y="1928">예</text>
+
+<!-- 통과 -->
+<rect class="box" x="28" y="1956" width="940" height="214"/>
+<text class="h" x="72" y="2028">통과</text>
+<text class="b" x="72" y="2086">A의 답이면 보관하고 B를 묻는다.</text>
+<text class="b" x="72" y="2136">B의 답이면 A와 B의 방향을 비교한다.</text>
+
+<!-- 아니오 → error -->
+<path class="ln" d="M968 588H1224V1930"/><path class="ah" d="M1210 1930h28l-14 26z"/>
+<text class="b" x="1000" y="570">아니오</text>
+<path class="ln" d="M968 882H1198"/><path class="ah" d="M1198 868v28l26-14z"/>
+<text class="b" x="1000" y="864">아니오</text>
+<path class="ln" d="M968 1376H1198"/><path class="ah" d="M1198 1362v28l26-14z"/>
+<text class="b" x="1000" y="1358">아니오</text>
+<path class="ln" d="M968 1620H1198"/><path class="ah" d="M1198 1606v28l26-14z"/>
+<text class="b" x="1000" y="1602">아니오</text>
+<circle class="ah" cx="1224" cy="882" r="8"/>
+<circle class="ah" cx="1224" cy="1376" r="8"/>
+<circle class="ah" cx="1224" cy="1620" r="8"/>
+
+<rect class="box" x="1040" y="1956" width="368" height="214"/>
+<text class="h" x="1224" y="2028" text-anchor="middle">error</text>
+<text class="b" x="1224" y="2086" text-anchor="middle">비교하지 않고</text>
+<text class="b" x="1224" y="2136" text-anchor="middle">오류로 저장</text>
+</svg>
