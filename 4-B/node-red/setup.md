@@ -8,7 +8,7 @@
 
 ## 저장된 결과와 RSS 원문 열기
 
-GitHub에서 [RSS 수집실](../docs/rss-briefing.html)을 열고 **Download raw file**을 눌러 HTML을 내려받는다. 브라우저로 파일을 열면 12월 8일 저장한 예시와 위원회 회의 목록을 볼 수 있다. ‘RSS 두 종류 살펴보기 → XML 원문’에서 ‘부처 공식 RSS’ 또는 ‘개인 회의록 RSS’를 고른다. GitHub에서 이미지만 보려면 [편집기 화면](../assets/workflow-diagram.png)과 [Grist 저장 화면](../assets/grist-results.png)을 연다.
+GitHub에서 [RSS 수집실](../docs/rss-briefing.html)을 열고 **Download raw file**을 눌러 HTML을 내려받는다. 브라우저로 파일을 열면 12월 8일 저장한 예시와 위원회 회의 목록을 볼 수 있다. ‘RSS 두 종류 살펴보기 → XML 원문’에서 ‘부처 공식 RSS’ 또는 ‘개인 회의록 RSS’를 고른다. GitHub에서 이미지만 보려면 [편집기 화면](../workflow-diagram.png)과 [Grist 저장 화면](../grist-results.png)을 연다.
 
 현재 피드도 확인하려면 저장소 루트에서 다음 명령으로 발표 서버를 켠다. Node.js와 npm, Python 3가 필요하다.
 
@@ -83,7 +83,7 @@ npm start
 
 1. [로컬 Node-RED 편집기](http://127.0.0.1:1889/)의 ‘뉴스 수집함’ 탭을 연다. 최초 시작 시 루트의 내보내기 파일을 편집기 작업 폴더로 가져온다. 이후에는 편집한 흐름과 원문 링크별 처리 기록을 이어 쓴다.
 2. ‘지금 수집’ 블록 왼쪽의 작은 네모를 누른다. 오른쪽 디버그 창에서 ‘실행 결과’를 확인한다. `stored`면 Grist의 뉴스표에 들어간 행을 연다. 현재 피드에 유효한 후보가 없으면 `empty`, 후보가 모두 기존 기사면 `duplicate`로 끝날 수 있다. 기사 목록은 시간에 따라 달라진다.
-3. ‘매일 서울 09:00’ 블록을 두 번 눌러 시간대 `Asia/Seoul`을 확인한다. 예약 시각에 컴퓨터, Node-RED 프로세스, 모델, Grist가 켜져 있으면 같은 경로가 자동으로 시작한다. 환경 파일을 바꾼 경우 편집기를 다시 시작해 새 값을 읽게 한다. [단계별 흐름과 오류 처리](../docs/workflow-guide.md) / [12월 8일 실행 기록](../responses/run-evidence.json)
+3. ‘매일 서울 09:00’ 블록을 두 번 눌러 시간대 `Asia/Seoul`을 확인한다. 예약 시각에 컴퓨터, Node-RED 프로세스, 모델, Grist가 켜져 있으면 같은 경로가 자동으로 시작한다. 환경 파일을 바꾼 경우 편집기를 다시 시작해 새 값을 읽게 한다. [단계별 흐름과 오류 처리](../workflow-guide.md) / [12월 8일 실행 기록](../responses/run-evidence.json)
 
 이전 내보내기를 이미 실행한 경우에는 편집기에서 기존 흐름을 백업하고 새 버전의 수집 흐름으로 교체해 배포한다. 같은 일정이 두 번 실행되지 않도록 활성 수집 흐름을 하나로 유지한다.
 

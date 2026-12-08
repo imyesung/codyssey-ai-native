@@ -4,16 +4,18 @@
 
 **[RSS 발표 열기](https://imyesung.github.io/codyssey-ai-native/4-B/)**　[Grist에서 저장된 행 보기](https://ai-policy-news-grist.limyesung.chatgpt.site/table.html?p=2)
 
-- **발표 보기**　HTML 하나로 12월 8일 보관한 기사와 요약 2줄을 읽고 선정 과정을 재생합니다. 발표만 볼 때는 설치가 필요 없습니다.
+- **발표 보기**　HTML 하나로 12월 8일 보관한 기사와 요약 2줄을 읽고 선정 과정을 재생합니다. 오프라인에서는 [발표 HTML](docs/rss-briefing.html)을 내려받아 브라우저로 엽니다.
 - **새 기사 수집**　서울 시각 오전 9시에 Node-RED가 RSS를 읽고, Qwen이 요약하고, Grist가 행을 저장합니다. 세 서비스가 동작하는 컴퓨터나 서버가 켜져 있어야 합니다. 브라우저 창은 닫아도 됩니다.
 - **Grist 파일**　이미 저장한 기사 1건은 [news.grist](node-red/news.grist)에 있습니다. 직접 수집을 시작할 때는 [news-template.grist](node-red/news-template.grist)를 자신의 Grist로 가져옵니다.
 
-## 코랩에서 열 자료
+## 제출 파일
 
-- [workflow-diagram.png](assets/workflow-diagram.png)　# 워크플로우 구조
-- [workflow-guide.md](docs/workflow-guide.md)　# 단계별 설명과 기사 선택 기준
-- [grist-results.png](assets/grist-results.png)　# Grist에 저장한 시민토론회 기사
-- [rss-briefing.html](docs/rss-briefing.html)　오프라인 발표용 HTML. GitHub에서 **Download raw file**을 선택한 뒤 브라우저로 열기
+- [workflow-guide.md](workflow-guide.md)　# 워크플로우 설명과 기사 선택 기준
+- [workflow-diagram.png](workflow-diagram.png)　# 워크플로우 구조 캡처
+- [grist-results.png](grist-results.png)　# Grist에 저장한 기사와 요약 캡처
+- [workflow.json](workflow.json)　# Node-RED 워크플로우 내보내기 (선택 제출)
+
+코랩 세션을 마치면 조원과 비교한 내용을 `코랩세션리포트.md`로 작성해 이 폴더에 추가합니다.
 
 ## 수집 기준
 
@@ -52,7 +54,5 @@
 ## 직접 실행
 
 - [setup.md](node-red/setup.md)　Grist와 모델을 켠 뒤 Node-RED 편집기에서 **지금 수집** 선택
-- [workflow.json](workflow.json)　기존 Node-RED 편집기로 워크플로 가져오기
 
-코랩 후 조원과 비교한 내용을 `코랩세션리포트.md`로 작성합니다.
 최종 제출 시 과제에서 지정한 새 GitHub 저장소에 산출물과 리포트를 올립니다.
