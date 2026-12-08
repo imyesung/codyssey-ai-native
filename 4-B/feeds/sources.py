@@ -15,6 +15,7 @@ HOME = ORIGIN + "/web/main.do"
 MSIT = "https://www.msit.go.kr/user/rss/rss.do?bbsSeqNo=94"
 AGENCY = "국가인공지능전략위원회"
 AGENT = "PersonalMeetingReader"
+MAX_RESPONSE_BYTES = 4 * 1024 * 1024
 BOARDS = {
     "meeting_all": ("Plenary", "full_meet"),
     "meeting_sub": ("Subcommittee", "sub_meet"),
@@ -29,7 +30,16 @@ DOC = re.compile(r"/fileDownload/\d+\.do$|\.(?:pdf|hwpx?|docx?|pptx?|xlsx?|zip)$
 def read(url, accept):
     req = Request(url, headers={"User-Agent": AGENT, "Accept": accept})
     with urlopen(req, timeout=18) as response:
-        return response.read()
+        length = response.headers.get("Content-Length")
+        expected = int(length) if length is not None else None
+        if expected is not None and not 0 <= expected <= MAX_RESPONSE_BYTES:
+            raise ValueError("Source response length is outside the 4 MiB limit")
+        data = response.read(MAX_RESPONSE_BYTES + 1)
+        if len(data) > MAX_RESPONSE_BYTES:
+            raise ValueError("Source response exceeds 4 MiB")
+        if expected is not None and len(data) != expected:
+            raise ValueError("Source response length differs from Content-Length")
+        return data
 
 
 def council_policy():

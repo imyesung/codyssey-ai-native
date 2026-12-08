@@ -8,13 +8,25 @@
   },
   "scripts": {
     "prestart": "mkdir -p unuse/editor && if [ ! -f unuse/editor/flows.json ]; then cp ../workflow.json unuse/editor/flows.json; fi",
-    "start": "node --env-file-if-exists=.env node_modules/node-red/red.js --no-telemetry --userDir unuse/editor --port ${B_EDITOR_PORT:-1889} -D uiHost=127.0.0.1 -D 'contextStorage={\"default\":{\"module\":\"localfilesystem\",\"config\":{\"cache\":false}}}' flows.json",
+    "start": "node --env-file-if-exists=.env --require ./loopback-proxy.cjs node_modules/node-red/red.js --no-telemetry --userDir unuse/editor --port ${B_EDITOR_PORT:-1889} -D uiHost=127.0.0.1 -D 'contextStorage={\"default\":{\"module\":\"localfilesystem\",\"config\":{\"cache\":false}}}' flows.json",
     "present": "python3 presentation_server.py"
   },
   "dependencies": {
-    "node-red": "4.1.18",
+    "node-red": "5.0.10",
     "node-red-contrib-cron-plus": "2.2.4",
     "node-red-contrib-moment": "5.0.0",
     "node-red-contrib-semaphore": "1.0.1"
+  },
+  "overrides": {
+    "@node-red/registry": {
+      "tar": "7.5.24",
+      "npm": "11.21.3"
+    },
+    "@node-red/nodes": {
+      "ws": "7.5.14"
+    },
+    "@node-red/editor-api": {
+      "ws": "7.5.14"
+    }
   }
 }

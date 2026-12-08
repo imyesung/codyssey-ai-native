@@ -1,5 +1,11 @@
 # 뉴스 수집함 실행 안내
 
+## 발표 보기와 자동 수집
+
+발표만 보려면 [발표 페이지](https://imyesung.github.io/codyssey-ai-native/4-B/)를 연다. 첫 화면에서 12월 8일 저장한 기사와 요약을 읽는다. 재생 버튼은 당시 수집 순서를 보여 준다. [Grist 보기 링크](https://ai-policy-news-grist.limyesung.chatgpt.site/table.html?p=2)에서도 같은 행을 열 수 있다.
+
+실제 수집을 검증한 곳은 Codex Cloud의 Linux 작업환경이다. 직접 운영할 때는 예약 시각에 Node-RED 프로세스, 모델 서버, 쓰기 가능한 Grist가 실행 중이어야 한다. 사용자 브라우저와 발표 페이지는 닫아도 된다. GitHub Pages는 발표 파일을 제공한다.
+
 ## 저장된 결과와 RSS 원문 열기
 
 GitHub에서 [RSS 수집실](../docs/rss-briefing.html)을 열고 **Download raw file**을 눌러 HTML을 내려받는다. 브라우저로 파일을 열면 12월 8일 저장한 예시와 위원회 회의 목록을 볼 수 있다. ‘RSS 두 종류 살펴보기 → XML 원문’에서 ‘부처 공식 RSS’ 또는 ‘개인 회의록 RSS’를 고른다. GitHub에서 이미지만 보려면 [편집기 화면](../assets/workflow-diagram.png)과 [Grist 저장 화면](../assets/grist-results.png)을 연다.
@@ -32,7 +38,7 @@ docker run -d --name codyssey-b-news --restart unless-stopped \
 
 1. [로컬 Grist 홈](http://127.0.0.1:8491/)의 ‘새로 추가 → 문서 가져오기’에서 [빈 뉴스표](news-template.grist)를 연다. 이미 만들어 둔 컨테이너가 멈춰 있으면 `docker start codyssey-b-news`로 다시 켠다.
 2. 가져온 문서의 문서 설정에서 문서 ID를 확인한다. 표 ID는 `News`다. 계정 설정의 API 키 항목에서 이 문서에 쓰기 권한이 있는 계정의 키를 준비한다.
-3. 저장된 기사만 읽으려면 [뉴스 수집함 사본](news.grist)을 별도로 가져온다. 시민토론회 제목 왼쪽의 행 번호를 클릭하고 스페이스 키를 누르면 두 줄 요약, 원문 주소, 발행일이 카드로 열린다. 이 로컬 주소는 Grist를 켠 컴퓨터에서 사용한다.
+3. 기사와 열 형식을 내 Grist에서도 확인하려면 [뉴스 수집함 사본](news.grist)을 별도로 가져온다. 시민토론회 제목 왼쪽의 행 번호를 클릭하고 스페이스 키를 누르면 두 줄 요약, 원문 주소, 발행일이 카드로 열린다. 이 로컬 주소는 Grist를 켠 컴퓨터에서 사용한다.
 
 ### 2. 로컬 Qwen 서버
 
@@ -55,6 +61,8 @@ cp -n .env.example .env
 chmod 600 .env
 ```
 
+제공한 버전은 Node-RED 5.0.10이다. 편집기는 이 컴퓨터의 루프백 주소에 바인딩한다. Grist 인증 헤더는 HTTPS 또는 이 컴퓨터의 루프백 HTTP 주소로만 전송한다. 시작 스크립트가 로컬 서비스 통신을 프록시 예외에 추가한다.
+
 같은 폴더의 `.env`를 열고 아래 값들을 맞춘다. 실제 인증값은 Git에서 제외한 이 파일에만 적는다. [공개 설정 예시](.env.example)
 
 | 변수 | 채울 값 |
@@ -75,7 +83,7 @@ npm start
 
 1. [로컬 Node-RED 편집기](http://127.0.0.1:1889/)의 ‘뉴스 수집함’ 탭을 연다. 최초 시작 시 루트의 내보내기 파일을 편집기 작업 폴더로 가져온다. 이후에는 편집한 흐름과 원문 링크별 처리 기록을 이어 쓴다.
 2. ‘지금 수집’ 블록 왼쪽의 작은 네모를 누른다. 오른쪽 디버그 창에서 ‘실행 결과’를 확인한다. `stored`면 Grist의 뉴스표에 들어간 행을 연다. 현재 피드에 유효한 후보가 없으면 `empty`, 후보가 모두 기존 기사면 `duplicate`로 끝날 수 있다. 기사 목록은 시간에 따라 달라진다.
-3. ‘매일 서울 09:00’ 블록을 두 번 눌러 시간대 `Asia/Seoul`을 확인한다. 예약 시각에 컴퓨터, 편집기, 모델, Grist가 켜져 있으면 같은 경로가 자동으로 시작한다. 환경 파일을 바꾼 경우 편집기를 다시 시작해 새 값을 읽게 한다. [단계별 흐름과 오류 처리](../docs/workflow-guide.md) / [12월 8일 실행 기록](../responses/run-evidence.json)
+3. ‘매일 서울 09:00’ 블록을 두 번 눌러 시간대 `Asia/Seoul`을 확인한다. 예약 시각에 컴퓨터, Node-RED 프로세스, 모델, Grist가 켜져 있으면 같은 경로가 자동으로 시작한다. 환경 파일을 바꾼 경우 편집기를 다시 시작해 새 값을 읽게 한다. [단계별 흐름과 오류 처리](../docs/workflow-guide.md) / [12월 8일 실행 기록](../responses/run-evidence.json)
 
 기존 Node-RED를 쓰는 경우 팔레트에 `node-red-contrib-cron-plus` 2.2.4, `node-red-contrib-moment` 5.0.0, `node-red-contrib-semaphore` 1.0.1을 설치한다. 편집기 메뉴의 ‘가져오기’로 [workflow.json](../workflow.json)을 열고 배포한다. 같은 환경 변수를 제공하고 기본 context 저장소를 `localfilesystem`(`cache: false`)으로 지정하면 재시작 후 시도 횟수와 이미 받은 요약을 이어 쓸 수 있다. 제공한 `npm start`에는 이 설정이 들어 있다.
 

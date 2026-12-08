@@ -148,7 +148,10 @@ class Presentation(BaseHTTPRequestHandler):
             mime = XML if status == 200 else TEXT
         elif self.path.partition("?")[0] in ("/", "/index.html"):
             try:
-                status, mime, body = 200, "text/html; charset=utf-8", SLIDES.read_bytes()
+                status, mime = 200, "text/html; charset=utf-8"
+                body = SLIDES.read_bytes().replace(
+                    b"</head>", b'<meta name="rss-live-service" content="local"></head>', 1
+                )
             except OSError:
                 status, mime, body = 404, TEXT, "발표 파일을 열 수 없다.".encode()
         else:
@@ -159,6 +162,8 @@ class Presentation(BaseHTTPRequestHandler):
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Cross-Origin-Resource-Policy", "same-origin")
+        if mime == XML:
+            self.send_header("Content-Security-Policy", "sandbox; default-src 'none'")
         if source:
             self.send_header("X-RSS-Source", source)
         self.end_headers()
