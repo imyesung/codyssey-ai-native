@@ -14,7 +14,7 @@ from xml.etree import ElementTree
 
 
 PROJECT = Path(__file__).resolve().parents[1]
-SLIDES = PROJECT / "docs/RSS수집실.html"
+SLIDES = PROJECT / "docs/rss-briefing.html"
 PERSONAL_DATA = PROJECT.parent / "unuse/4-runtime/personal-feed"
 OFFICIAL = "https://www.msit.go.kr/user/rss/rss.do?bbsSeqNo=94"
 PERSONAL = "http://127.0.0.1:18766/feed.xml"

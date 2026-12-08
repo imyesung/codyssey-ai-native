@@ -2,12 +2,12 @@
 
 ## 저장된 결과와 RSS 원문 열기
 
-GitHub에서 [RSS 수집실](../docs/RSS수집실.html)을 열고 **Download raw file**을 눌러 HTML을 내려받는다. 브라우저로 파일을 열면 12월 8일 저장한 예시와 위원회 회의 목록을 볼 수 있다. ‘RSS 두 종류 살펴보기 → XML 원문’에서 ‘부처 공식 RSS’ 또는 ‘개인 회의록 RSS’를 고른다. GitHub에서 이미지만 보려면 [편집기 화면](../워크플로우구조.png)과 [Grist 저장 화면](../협업DB저장결과.png)을 연다.
+GitHub에서 [RSS 수집실](../docs/rss-briefing.html)을 열고 **Download raw file**을 눌러 HTML을 내려받는다. 브라우저로 파일을 열면 12월 8일 저장한 예시와 위원회 회의 목록을 볼 수 있다. ‘RSS 두 종류 살펴보기 → XML 원문’에서 ‘부처 공식 RSS’ 또는 ‘개인 회의록 RSS’를 고른다. GitHub에서 이미지만 보려면 [편집기 화면](../assets/workflow-diagram.png)과 [Grist 저장 화면](../assets/grist-results.png)을 연다.
 
 현재 피드도 확인하려면 저장소 루트에서 다음 명령으로 발표 서버를 켠다. Node.js와 npm, Python 3가 필요하다.
 
 ```sh
-cd 4-B/노코드
+cd 4-B/node-red
 npm run present
 ```
 
@@ -30,26 +30,26 @@ docker run -d --name codyssey-b-news --restart unless-stopped \
   gristlabs/grist@sha256:edbfebfa523d3ebc01280f138fb676ae31c9b774894a43676feada23ef2ef8d5
 ```
 
-1. [로컬 Grist 홈](http://127.0.0.1:8491/)의 ‘새로 추가 → 문서 가져오기’에서 [빈 뉴스표](뉴스표.grist)를 연다. 이미 만들어 둔 컨테이너가 멈춰 있으면 `docker start codyssey-b-news`로 다시 켠다.
+1. [로컬 Grist 홈](http://127.0.0.1:8491/)의 ‘새로 추가 → 문서 가져오기’에서 [빈 뉴스표](news-template.grist)를 연다. 이미 만들어 둔 컨테이너가 멈춰 있으면 `docker start codyssey-b-news`로 다시 켠다.
 2. 가져온 문서의 문서 설정에서 문서 ID를 확인한다. 표 ID는 `News`다. 계정 설정의 API 키 항목에서 이 문서에 쓰기 권한이 있는 계정의 키를 준비한다.
-3. 저장된 기사만 읽으려면 [뉴스 수집함 사본](뉴스수집함.grist)을 별도로 가져온다. 시민토론회 제목 왼쪽의 행 번호를 클릭하고 스페이스 키를 누르면 두 줄 요약, 원문 주소, 발행일이 카드로 열린다. 이 로컬 주소는 Grist를 켠 컴퓨터에서 사용한다.
+3. 저장된 기사만 읽으려면 [뉴스 수집함 사본](news.grist)을 별도로 가져온다. 시민토론회 제목 왼쪽의 행 번호를 클릭하고 스페이스 키를 누르면 두 줄 요약, 원문 주소, 발행일이 카드로 열린다. 이 로컬 주소는 Grist를 켠 컴퓨터에서 사용한다.
 
 ### 2. 로컬 Qwen 서버
 
 저장소 루트에서 모델 서버를 시작한 뒤 이 터미널을 켜 둔다.
 
 ```sh
-bash 4-B/자동화/local-model.sh
+bash 4-B/model/start-model.sh
 ```
 
-설치 도구는 실행 파일과 모델의 SHA-256을 대조한다. Qwen3-4B-Instruct-2507은 llama.cpp에서 `aigo-editor`라는 이름으로 실행된다. Node-RED가 요청할 주소는 `http://127.0.0.1:1885/v1/chat/completions`다. 이 로컬 모델에는 외부 AI 서비스의 API 키가 필요하지 않다. [모델 시작 파일](../자동화/local-model.sh)
+설치 도구는 실행 파일과 모델의 SHA-256을 대조한다. Qwen3-4B-Instruct-2507은 llama.cpp에서 `aigo-editor`라는 이름으로 실행된다. Node-RED가 요청할 주소는 `http://127.0.0.1:1885/v1/chat/completions`다. 이 로컬 모델에는 외부 AI 서비스의 API 키가 필요하지 않다. [모델 시작 파일](../model/start-model.sh)
 
 ### 3. Node-RED 연결 설정
 
 새 터미널을 저장소 루트에서 열고 실행한다.
 
 ```sh
-cd 4-B/노코드
+cd 4-B/node-red
 npm ci
 cp -n .env.example .env
 chmod 600 .env
@@ -67,7 +67,7 @@ chmod 600 .env
 
 ### 4. 기사 한 건 수집
 
-설정을 저장하고 같은 터미널의 `4-B/노코드`에서 실행한다.
+설정을 저장하고 같은 터미널의 `4-B/node-red`에서 실행한다.
 
 ```sh
 npm start
@@ -75,9 +75,9 @@ npm start
 
 1. [로컬 Node-RED 편집기](http://127.0.0.1:1889/)의 ‘뉴스 수집함’ 탭을 연다. 최초 시작 시 루트의 내보내기 파일을 편집기 작업 폴더로 가져온다. 이후에는 편집한 흐름과 원문 링크별 처리 기록을 이어 쓴다.
 2. ‘지금 수집’ 블록 왼쪽의 작은 네모를 누른다. 오른쪽 디버그 창에서 ‘실행 결과’를 확인한다. `stored`면 Grist의 뉴스표에 들어간 행을 연다. 현재 피드에 유효한 후보가 없으면 `empty`, 후보가 모두 기존 기사면 `duplicate`로 끝날 수 있다. 기사 목록은 시간에 따라 달라진다.
-3. ‘매일 서울 09:00’ 블록을 두 번 눌러 시간대 `Asia/Seoul`을 확인한다. 예약 시각에 컴퓨터, 편집기, 모델, Grist가 켜져 있으면 같은 경로가 자동으로 시작한다. 환경 파일을 바꾼 경우 편집기를 다시 시작해 새 값을 읽게 한다. [단계별 흐름과 오류 처리](../docs/워크플로우설명.md) / [12월 8일 실행 기록](../responses/노코드_실행검증.json)
+3. ‘매일 서울 09:00’ 블록을 두 번 눌러 시간대 `Asia/Seoul`을 확인한다. 예약 시각에 컴퓨터, 편집기, 모델, Grist가 켜져 있으면 같은 경로가 자동으로 시작한다. 환경 파일을 바꾼 경우 편집기를 다시 시작해 새 값을 읽게 한다. [단계별 흐름과 오류 처리](../docs/workflow-guide.md) / [12월 8일 실행 기록](../responses/run-evidence.json)
 
-기존 Node-RED를 쓰는 경우 팔레트에 `node-red-contrib-cron-plus` 2.2.4, `node-red-contrib-moment` 5.0.0, `node-red-contrib-semaphore` 1.0.1을 설치한다. 편집기 메뉴의 ‘가져오기’로 [워크플로우내보내기.json](../워크플로우내보내기.json)을 열고 배포한다. 같은 환경 변수를 제공하고 기본 context 저장소를 `localfilesystem`(`cache: false`)으로 지정하면 재시작 후 시도 횟수와 이미 받은 요약을 이어 쓸 수 있다. 제공한 `npm start`에는 이 설정이 들어 있다.
+기존 Node-RED를 쓰는 경우 팔레트에 `node-red-contrib-cron-plus` 2.2.4, `node-red-contrib-moment` 5.0.0, `node-red-contrib-semaphore` 1.0.1을 설치한다. 편집기 메뉴의 ‘가져오기’로 [workflow.json](../workflow.json)을 열고 배포한다. 같은 환경 변수를 제공하고 기본 context 저장소를 `localfilesystem`(`cache: false`)으로 지정하면 재시작 후 시도 횟수와 이미 받은 요약을 이어 쓸 수 있다. 제공한 `npm start`에는 이 설정이 들어 있다.
 
 ## 선택 사항　위원회 회의록 개인 RSS
 
@@ -86,7 +86,7 @@ npm start
 ```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install 'lxml>=5,<7'
-.venv/bin/python 4-B/개인RSS/feed.py serve
+.venv/bin/python 4-B/feeds/feed.py serve
 ```
 
-첫 수집이 끝나면 `http://127.0.0.1:18766/feed.xml`에서 피드를 읽을 수 있다. 이 주소를 `.env`의 `B_FEED_MEETINGS`에 넣고 Node-RED를 다시 시작한다. 발표 서버 화면에서는 ‘RSS 두 종류 살펴보기’를 다시 열어 개인 피드에 실린 회의와 원문 링크를 살핀다. [개인 피드 발행 코드](../개인RSS/feed.py) / [위원회 공개 회의록 예시](https://www.aikorea.go.kr/operation/meeting_sub_view.html?num=1171)
+첫 수집이 끝나면 `http://127.0.0.1:18766/feed.xml`에서 피드를 읽을 수 있다. 이 주소를 `.env`의 `B_FEED_MEETINGS`에 넣고 Node-RED를 다시 시작한다. 발표 서버 화면에서는 ‘RSS 두 종류 살펴보기’를 다시 열어 개인 피드에 실린 회의와 원문 링크를 살핀다. [개인 피드 발행 코드](../feeds/feed.py) / [위원회 공개 회의록 예시](https://www.aikorea.go.kr/operation/meeting_sub_view.html?num=1171)

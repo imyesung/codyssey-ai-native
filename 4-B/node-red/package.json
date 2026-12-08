@@ -7,9 +7,9 @@
     "node": ">=22.12.0"
   },
   "scripts": {
-    "prestart": "mkdir -p unuse/editor && if [ ! -f unuse/editor/flows.json ]; then cp ../워크플로우내보내기.json unuse/editor/flows.json; fi",
+    "prestart": "mkdir -p unuse/editor && if [ ! -f unuse/editor/flows.json ]; then cp ../workflow.json unuse/editor/flows.json; fi",
     "start": "node --env-file-if-exists=.env node_modules/node-red/red.js --no-telemetry --userDir unuse/editor --port ${B_EDITOR_PORT:-1889} -D uiHost=127.0.0.1 -D 'contextStorage={\"default\":{\"module\":\"localfilesystem\",\"config\":{\"cache\":false}}}' flows.json",
-    "present": "python3 발표서버.py"
+    "present": "python3 presentation_server.py"
   },
   "dependencies": {
     "node-red": "4.1.18",
