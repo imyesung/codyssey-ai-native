@@ -46,6 +46,6 @@ Grist에서 시민토론회 행을 선택하고 스페이스 키를 누르면 �
 | `isolated_cases` | 실제 Node-RED에 시험용 HTTP 응답을 연결했다. 후보가 없으면 `empty`, 두 피드가 모두 실패하면 `feed_error`로 끝난다. 일시 오류는 최초 1회 뒤 최대 2회 더 시도하고, 권한 오류는 멈춘다. 저장 실패 때는 보관해 둔 요약으로 저장만 다시 시도한다. |
 | `schedule` | 별도 Node-RED의 시험 시계를 서울 오전 8시 59분대로 맞췄다. 수동 입력 없이 9시에 예약이 시작됐다. 시민토론회를 실제 수신한 경로는 위의 수동 실행이다. |
 
-현재 제공하는 Node-RED 5.0.10도 Codex Cloud에서 검증했다. 12월 8일 14시 33분에 공식 RSS 50건을 받아 유효한 미저장 기사 1건을 골랐다. Qwen 호출 1회, Grist 저장 1회로 빈 표에 행 1개가 생겼다. 외부 HTTP 주소를 Grist로 지정한 시험에서는 인증을 보내기 전에 멈췄다. [현재 버전 재실행](../responses/main-verification.json)
+현재 제공하는 Node-RED 5.0.10도 Codex Cloud에서 검증했다. 12월 8일 14시 44분에 공식 RSS 50건을 받아 유효한 미저장 기사 1건을 골랐다. Qwen 호출 1회, Grist 저장 1회로 빈 표에 행 1개가 생겼다. Grist에 외부 HTTP를 지정하거나 모델 인증값과 외부 HTTP를 함께 설정한 시험에서는 해당 주소로 요청을 보내기 전에 멈췄다. [현재 버전 재실행](../responses/main-verification.json)
 
 [당시 수신 및 재수신 기록](../responses/run-evidence.json) / [내 컴퓨터에서 실행하기](../node-red/setup.md)

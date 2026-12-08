@@ -1,8 +1,8 @@
 {
   "workflow": {
     "file": "../workflow.json",
-    "sha256": "680005b005f4eb10789e6dc748b8fe375381362f318c2414978aff7074ac0af7",
-    "nodes": 221,
+    "sha256": "e529c477221df6df3969d0d41e973a193a21c010d2dcd1ff1acaeeceac088342",
+    "nodes": 222,
     "node_red": "5.0.10",
     "node": "v24.22.3",
     "npm_lock_sha256": "e9a561cff32279935804b7ce57c2c818837d54a1cec30ec2f9e3d6308a299eac",
@@ -10,8 +10,8 @@
   },
   "normal_run": {
     "entrypoint": "npm start → Node-RED 편집기의 지금 수집",
-    "started_at_kst": "2026-12-08T14:33:53+09:00",
-    "finished_at_kst": "2026-12-08T14:34:08+09:00",
+    "started_at_kst": "2026-12-08T14:44:12+09:00",
+    "finished_at_kst": "2026-12-08T14:44:27+09:00",
     "editor_http": 200,
     "inject_http": 200,
     "status": "stored",
@@ -50,7 +50,7 @@
   },
   "rejected_configuration": {
     "entrypoint": "같은 워크플로 편집기의 지금 수집",
-    "finished_at_kst": "2026-12-08T14:34:43+09:00",
+    "finished_at_kst": "2026-12-08T14:43:57+09:00",
     "configured_grist_origin": "http://example.invalid",
     "test_credential": "검사용 대체값",
     "inject_http": 200,
@@ -64,7 +64,45 @@
     },
     "requests_to_rejected_origin": 0
   },
-  "scope": "두 실행 모두 발행처의 공식 RSS를 이 시각에 직접 읽었다. 정상 실행은 원래 발행일의 기존 기사를 빈 격리 문서에서 확인했다. 요청 수는 편집기 프로세스에서 관측했다. 독립 원문 대조와 Grist 행 검증 조회는 제외했다.",
+  "rejected_model_configurations": [
+    {
+      "finished_at_kst": "2026-12-08T14:43:57+09:00",
+      "model_scheme": "http",
+      "model_host": "example.invalid",
+      "embedded_userinfo": false,
+      "model_auth_configured": true,
+      "inject_http": 200,
+      "status": "model_config_error",
+      "request_counts": {
+        "official_rss": 1,
+        "grist_get": 1,
+        "qwen_post": 0,
+        "grist_put": 0
+      },
+      "requests_to_rejected_origin": 0
+    },
+    {
+      "finished_at_kst": "2026-12-08T14:43:57+09:00",
+      "model_scheme": "https",
+      "model_host": "example.invalid",
+      "embedded_userinfo": true,
+      "model_auth_configured": true,
+      "inject_http": 200,
+      "status": "model_config_error",
+      "request_counts": {
+        "official_rss": 1,
+        "grist_get": 1,
+        "qwen_post": 0,
+        "grist_put": 0
+      },
+      "requests_to_rejected_origin": 0
+    }
+  ],
+  "prior_main_verification": {
+    "commit": "b28f9cb",
+    "sha256": "5163ebf882bf8b5430b28c7872898977ae7eea1474e4fdfd304976d969fc6622"
+  },
+  "scope": "네 실행 모두 발행처의 공식 RSS를 이 시각에 직접 읽었다. 정상 실행은 원래 발행일의 기존 기사를 빈 격리 문서에서 확인했다. 요청 수는 편집기 프로세스에서 관측했다. 독립 원문 대조와 Grist 행 검증 조회는 제외했다.",
   "loopback_proxy": {
     "local_origins": [
       "localhost",

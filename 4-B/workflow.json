@@ -5644,6 +5644,9 @@
         "ai_prompt"
       ],
       [
+        "ai_plain_auth"
+      ],
+      [
         "ai_bad_config"
       ]
     ],
@@ -5652,8 +5655,42 @@
     "rules": [
       {
         "t": "regex",
-        "v": "^https?://[^\\s/?#]+(?:/[^\\s?#]+)+$",
+        "v": "^(?:https://(?:[^\\s\\x00-\\x1f\\x7f:/?#@\\\\\\[\\]<>|\"^%]+|\\[[0-9A-Fa-f:.]+\\])|http://(?:localhost|127\\.0\\.0\\.1|\\[::1\\]))(?::[0-9]{1,5})?/[^\\s\\x00-\\x1f\\x7f?#\\\\<>\"]+$",
         "vt": "str"
+      },
+      {
+        "t": "regex",
+        "v": "^http://(?:[^\\s\\x00-\\x1f\\x7f:/?#@\\\\\\[\\]<>|\"^%]+|\\[[0-9A-Fa-f:.]+\\])(?::[0-9]{1,5})?/[^\\s\\x00-\\x1f\\x7f?#\\\\<>\"]+$",
+        "vt": "str"
+      },
+      {
+        "t": "else"
+      }
+    ],
+    "checkall": "false",
+    "repair": false,
+    "outputs": 3
+  },
+  {
+    "id": "ai_plain_auth",
+    "type": "switch",
+    "z": "b4_qwen",
+    "name": "외부 HTTP 인증 설정",
+    "x": 180,
+    "y": 225,
+    "wires": [
+      [
+        "ai_bad_config"
+      ],
+      [
+        "ai_prompt"
+      ]
+    ],
+    "property": "B_MODEL_AUTH",
+    "propertyType": "env",
+    "rules": [
+      {
+        "t": "nempty"
       },
       {
         "t": "else"
