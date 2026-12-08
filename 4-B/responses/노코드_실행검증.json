@@ -1,0 +1,1339 @@
+{
+  "record_scope": "세 번의 실수신은 각각 다른 빈 로컬 Grist 문서로 실행했다. live는 제출 화면과 사본의 기사이며, intermediate_live는 분류 보정 전 재실행, final_live는 제출한 최종 워크플로의 재실행이다.",
+  "live": {
+    "verified_at": "2026-12-08T12:41:43+09:00",
+    "runtime": "Node-RED 4.1.18의 편집기 ‘지금 수집’ Inject",
+    "flow_sha256": "e532b8e13dd094b978499f97a7fec92101bffbb251292df67738241c88fb632e",
+    "local_model_service": "llama.cpp",
+    "rss_provenance": "두 RSS를 이 실행에서 HTTP로 직접 수신했다. 과기정통부 피드에 당시 남아 있던 12월 2일 발표문을 빈 격리 문서에 수집했다.",
+    "sources": [
+      {
+        "label": "과학기술정보통신부 보도자료 RSS",
+        "channel": "보도자료",
+        "http": 200,
+        "items": 50,
+        "raw_utf8_bytes": 943025,
+        "sha256": "9a6bd3e3ca0e6fbb27c9a672a4c5132ee786874549c043d6061720c7a1234e1d",
+        "independent_get_same_bytes": true,
+        "publisher_feed": "https://www.msit.go.kr/user/rss/rss.do?bbsSeqNo=94"
+      },
+      {
+        "label": "위원회 회의·부처 발표를 모은 개인 RSS",
+        "channel": "Korea AI Policy | Meeting Notes",
+        "http": 200,
+        "items": 46,
+        "raw_utf8_bytes": 66529,
+        "sha256": "7c733c806db8ae11d8191a6c47bb19b3d7c0f378a221ca7a74a146a71ba84d40",
+        "independent_get_same_bytes": true
+      }
+    ],
+    "article": {
+      "position": 20,
+      "title": "[관계부처 합동] 모두가 인공지능의 혜택을 누리고 있는가? 제2회 ｢인공지능 쟁점 공론화 시민토론회｣ 개최",
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188039",
+      "source_date": "2026.12.02",
+      "content_field": "content:encoded",
+      "clean_body": "- 국가인공지능전략위, 과기정통부, 12월 3일 제2회 ｢인공지능 쟁점 공론화 시민토론회｣ 개최 - - 100명의 시민토론단과 민간 전문가, 관계기관 등이 함께 우리 사회의 인공지능 혜택 격차와 공정한 확산 방안을 논의 -"
+    },
+    "terminal": {
+      "trigger": "manual",
+      "article": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188039",
+      "date": "2026-12-02",
+      "modelAttempts": 1,
+      "model": "requested",
+      "status": "stored",
+      "http": 200,
+      "saveAttempts": 1,
+      "meetingType": "토론회",
+      "subcommittee": "",
+      "regularity": "",
+      "feeds": {
+        "meetings": {
+          "source": "meetings",
+          "status": "ok",
+          "items": 46,
+          "attempts": 1,
+          "http": 200
+        },
+        "official": {
+          "source": "official",
+          "status": "ok",
+          "items": 50,
+          "attempts": 1,
+          "http": 200
+        }
+      },
+      "finishedAt": "2026-12-08T03:40:04.663Z"
+    },
+    "http_calls": {
+      "official_rss": 1,
+      "personal_rss": 1,
+      "lookup": 1,
+      "model": 1,
+      "write": 1
+    },
+    "http_status": {
+      "personal_rss": [
+        200
+      ],
+      "official_rss": [
+        200
+      ],
+      "lookup": [
+        200
+      ],
+      "model": [
+        200
+      ],
+      "write": [
+        200
+      ]
+    },
+    "model": {
+      "id": "aigo-editor",
+      "weights": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+      "build": "b11541-f2918cabb",
+      "parameters": 4022468096,
+      "summary": [
+        "국가인공지능전략위와 과기정통부가 12월 3일 인공지능 혜택 격차 문제를 공론화한다.",
+        "시민토론단과 민간 전문가들이 인공지능의 공정한 확산 방안을 논의한다."
+      ],
+      "output_lines": 2,
+      "matched_stored_summary": true,
+      "comparison": "모델 출력 각 줄의 앞뒤 공백을 정리한 뒤 Grist 요약과 일치한다.",
+      "source_review": {
+        "hosts": "국가인공지능전략위와 과기정통부",
+        "announcement_date": "2026-12-02",
+        "announced_for": "2026-12-03",
+        "subject": "인공지능 혜택 격차와 공정한 확산 방안",
+        "number_in_source": "시민토론단 100명",
+        "number_in_summary": "인원수 생략"
+      },
+      "usage": {
+        "completion_tokens": 74,
+        "prompt_tokens": 373,
+        "total_tokens": 447,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "grist": {
+      "destination": "별도 로컬 Grist의 News 표",
+      "before_rows": 0,
+      "after_rows": 1,
+      "fields": {
+        "Title": "[관계부처 합동] 모두가 인공지능의 혜택을 누리고 있는가? 제2회 ｢인공지능 쟁점 공론화 시민토론회｣ 개최",
+        "Summary": "국가인공지능전략위와 과기정통부가 12월 3일 인공지능 혜택 격차 문제를 공론화한다.\n시민토론단과 민간 전문가들이 인공지능의 공정한 확산 방안을 논의한다.",
+        "OriginalURL": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188039",
+        "PublishedDate": 1796169600,
+        "PublishedAt": null,
+        "Source": "과학기술정보통신부",
+        "Regularity": "",
+        "Subcommittee": "",
+        "MeetingType": "토론회"
+      },
+      "date_iso": "2026-12-02",
+      "published_at_precision": "날짜만 제공되어 원문 발행일시 열은 null"
+    },
+    "original_grist_read_only": {
+      "before_rows": 4,
+      "after_rows": 4,
+      "before_sha256": "29d48f304d677665fa08fcf08ae125f0f28199e4cb715b00f713f3dd5bffd0b4",
+      "after_sha256": "29d48f304d677665fa08fcf08ae125f0f28199e4cb715b00f713f3dd5bffd0b4",
+      "hash_scope": "Grist News records 배열을 json.dumps(rows, ensure_ascii=False, sort_keys=True)로 직렬화한 UTF-8 바이트"
+    },
+    "started_seoul": "2026-12-08T12:39:41.443+09:00",
+    "finished_seoul": "2026-12-08T12:40:04.663+09:00"
+  },
+  "intermediate_live": {
+    "flow_sha256": "0c2e4a72eb335b2c547b776ec10ebf3195a9fe0444d49b4f3658ea1bec5ff54a",
+    "finished_seoul": "2026-12-08T12:44:29.263+09:00",
+    "rss_items": {
+      "official": 50,
+      "personal": 46
+    },
+    "http_calls": {
+      "official_rss": 1,
+      "personal_rss": 1,
+      "lookup": 1,
+      "model": 1,
+      "write": 1
+    },
+    "http_status": {
+      "personal_rss": [
+        200
+      ],
+      "official_rss": [
+        200
+      ],
+      "lookup": [
+        200
+      ],
+      "model": [
+        200
+      ],
+      "write": [
+        200
+      ]
+    },
+    "summary": [
+      "국가인공지능전략위와 과기정통부가 12월 3일 인공지능 혜택 격차 문제를 공론화한다.",
+      "시민토론단과 민간 전문가가 인공지능의 공정한 확산 방안을 논의한다."
+    ],
+    "fields": {
+      "Title": "[관계부처 합동] 모두가 인공지능의 혜택을 누리고 있는가? 제2회 ｢인공지능 쟁점 공론화 시민토론회｣ 개최",
+      "Summary": "국가인공지능전략위와 과기정통부가 12월 3일 인공지능 혜택 격차 문제를 공론화한다.\n시민토론단과 민간 전문가가 인공지능의 공정한 확산 방안을 논의한다.",
+      "OriginalURL": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188039",
+      "PublishedDate": 1796169600,
+      "PublishedAt": null,
+      "Source": "과학기술정보통신부",
+      "MeetingType": "토론회",
+      "Regularity": "",
+      "Subcommittee": ""
+    },
+    "before_rows": 0,
+    "after_rows": 1
+  },
+  "final_live": {
+    "verified_at": "2026-12-08T12:50:05+09:00",
+    "started_seoul": "2026-12-08T12:49:21.764+09:00",
+    "finished_seoul": "2026-12-08T12:49:31.994+09:00",
+    "runtime": "Node-RED 4.1.18의 편집기 ‘지금 수집’ Inject",
+    "flow_sha256": "d14573818de01d8742378ef1973c5176305d5a1dbd10ad4966873cf749f1c16d",
+    "local_model_service": "llama.cpp",
+    "rss_provenance": "두 RSS를 이 실행에서 HTTP로 직접 수신했다. 과기정통부 피드에 당시 남아 있던 12월 2일 발표문을 빈 격리 문서에 수집했다.",
+    "sources": [
+      {
+        "label": "과학기술정보통신부 보도자료 RSS",
+        "channel": "보도자료",
+        "http": 200,
+        "items": 50,
+        "raw_utf8_bytes": 943025,
+        "sha256": "9a6bd3e3ca0e6fbb27c9a672a4c5132ee786874549c043d6061720c7a1234e1d",
+        "independent_get_same_bytes": true,
+        "publisher_feed": "https://www.msit.go.kr/user/rss/rss.do?bbsSeqNo=94"
+      },
+      {
+        "label": "위원회 회의·부처 발표를 모은 개인 RSS",
+        "channel": "Korea AI Policy | Meeting Notes",
+        "http": 200,
+        "items": 46,
+        "raw_utf8_bytes": 66529,
+        "sha256": "7c733c806db8ae11d8191a6c47bb19b3d7c0f378a221ca7a74a146a71ba84d40",
+        "independent_get_same_bytes": true,
+        "first_item_dates": {
+          "dc:date": "2026-12-07",
+          "pubDate": "Tue, 08 Dec 2026 02:56:47 +0000"
+        }
+      }
+    ],
+    "article": {
+      "position": 20,
+      "title": "[관계부처 합동] 모두가 인공지능의 혜택을 누리고 있는가? 제2회 ｢인공지능 쟁점 공론화 시민토론회｣ 개최",
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188039",
+      "source_date": "2026.12.02",
+      "content_field": "content:encoded",
+      "clean_body": "- 국가인공지능전략위, 과기정통부, 12월 3일 제2회 ｢인공지능 쟁점 공론화 시민토론회｣ 개최 - - 100명의 시민토론단과 민간 전문가, 관계기관 등이 함께 우리 사회의 인공지능 혜택 격차와 공정한 확산 방안을 논의 -"
+    },
+    "terminal": {
+      "trigger": "manual",
+      "article": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188039",
+      "date": "2026-12-02",
+      "modelAttempts": 1,
+      "model": "requested",
+      "status": "stored",
+      "http": 200,
+      "saveAttempts": 1,
+      "meetingType": "토론회",
+      "subcommittee": "",
+      "regularity": "",
+      "feeds": {
+        "meetings": {
+          "source": "meetings",
+          "status": "ok",
+          "items": 46,
+          "attempts": 1,
+          "http": 200
+        },
+        "official": {
+          "source": "official",
+          "status": "ok",
+          "items": 50,
+          "attempts": 1,
+          "http": 200
+        }
+      },
+      "finishedAt": "2026-12-08T03:49:31.994Z"
+    },
+    "http_calls": {
+      "official_rss": 1,
+      "personal_rss": 1,
+      "lookup": 1,
+      "model": 1,
+      "write": 1
+    },
+    "http_status": {
+      "personal_rss": [
+        200
+      ],
+      "official_rss": [
+        200
+      ],
+      "lookup": [
+        200
+      ],
+      "model": [
+        200
+      ],
+      "write": [
+        200
+      ]
+    },
+    "model": {
+      "id": "aigo-editor",
+      "weights": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+      "build": "b11541-f2918cabb",
+      "parameters": 4022468096,
+      "summary": [
+        "국가인공지능전략위와 과기정통부가 12월 3일 인공지능 혜택 격차 문제를 공론화한다.",
+        "시민토론단과 민간 전문가가 인공지능의 공정한 확산 방안을 논의한다."
+      ],
+      "output_lines": 2,
+      "matched_stored_summary": true,
+      "comparison": "모델 출력 각 줄의 앞뒤 공백을 정리한 뒤 Grist 요약과 일치한다.",
+      "source_review": {
+        "hosts": "국가인공지능전략위와 과기정통부",
+        "announcement_date": "2026-12-02",
+        "announced_for": "2026-12-03",
+        "subject": "인공지능 혜택 격차와 공정한 확산 방안",
+        "number_in_source": "시민토론단 100명",
+        "number_in_summary": "인원수 생략"
+      },
+      "usage": {
+        "completion_tokens": 74,
+        "prompt_tokens": 373,
+        "total_tokens": 447,
+        "prompt_tokens_details": {
+          "cached_tokens": 372
+        }
+      }
+    },
+    "grist": {
+      "destination": "별도 로컬 Grist의 News 표",
+      "before_rows": 0,
+      "after_rows": 1,
+      "fields": {
+        "Title": "[관계부처 합동] 모두가 인공지능의 혜택을 누리고 있는가? 제2회 ｢인공지능 쟁점 공론화 시민토론회｣ 개최",
+        "Summary": "국가인공지능전략위와 과기정통부가 12월 3일 인공지능 혜택 격차 문제를 공론화한다.\n시민토론단과 민간 전문가가 인공지능의 공정한 확산 방안을 논의한다.",
+        "OriginalURL": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188039",
+        "PublishedDate": 1796169600,
+        "PublishedAt": null,
+        "Source": "과학기술정보통신부",
+        "MeetingType": "토론회",
+        "Regularity": "",
+        "Subcommittee": ""
+      },
+      "date_iso": "2026-12-02",
+      "published_at_precision": "날짜만 제공되어 원문 발행일시 열은 null"
+    },
+    "original_grist_read_only": {
+      "before_rows": 4,
+      "after_rows": 4,
+      "before_sha256": "29d48f304d677665fa08fcf08ae125f0f28199e4cb715b00f713f3dd5bffd0b4",
+      "after_sha256": "29d48f304d677665fa08fcf08ae125f0f28199e4cb715b00f713f3dd5bffd0b4",
+      "hash_scope": "Grist News records 배열을 json.dumps(rows, ensure_ascii=False, sort_keys=True)로 직렬화한 UTF-8 바이트"
+    }
+  },
+  "real_run_comparison": {
+    "capture_run": "live",
+    "submitted_grist_nine_fields_match_capture_run": true,
+    "current_export_run": "final_live",
+    "capture_vs_final_different_fields": [
+      "Summary"
+    ],
+    "capture_vs_final_equal_fields_count": 8,
+    "capture_vs_intermediate_different_fields": [
+      "Summary"
+    ],
+    "source_article_is_same_in_all_three": true,
+    "model_requests_across_three_isolated_runs": 3,
+    "grist_puts_across_three_isolated_runs": 3
+  },
+  "final_flow_sha256": "d14573818de01d8742378ef1973c5176305d5a1dbd10ad4966873cf749f1c16d",
+  "duplicate_replay": {
+    "input": "같은 과기정통부 RSS 항목 1건을 원문 그대로 로컬 HTTP로 재생했다. 개인 RSS 대역은 빈 목록이며 모델과 Grist는 실서비스 주소를 유지했다.",
+    "upstream_article_url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188039",
+    "before_rows": 1,
+    "after_rows": 1,
+    "fields_unchanged": true,
+    "additional_model_requests": 0,
+    "additional_write_requests": 0,
+    "lookup_requests": 1,
+    "grist_lookup_http": [
+      200
+    ],
+    "terminal": {
+      "trigger": "manual",
+      "article": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188039",
+      "status": "duplicate",
+      "feeds": {
+        "meetings": {
+          "source": "meetings",
+          "status": "empty",
+          "items": 0,
+          "attempts": 1,
+          "http": 200
+        },
+        "official": {
+          "source": "official",
+          "status": "ok",
+          "items": 1,
+          "attempts": 1,
+          "http": 200
+        }
+      },
+      "finishedAt": "2026-12-08T03:50:06.689Z"
+    }
+  },
+  "isolated_cases_scope": "아래 사례는 실제 Node-RED에 작성한 HTTP 시험 응답을 연결했다. RSS 입력, 모델과 Grist의 실패·성공 응답 및 모의 행수를 통제했다.",
+  "isolated_cases": {
+    "unrelated": {
+      "model_requests": 0,
+      "write_requests": 0,
+      "lookup_requests": 0,
+      "model_http": [],
+      "write_http": [],
+      "fixture_rows_after": 0,
+      "terminal": {
+        "trigger": "manual",
+        "status": "empty",
+        "feeds": {
+          "official": {
+            "source": "official",
+            "status": "ok",
+            "items": 1,
+            "attempts": 1,
+            "http": 200
+          },
+          "meetings": {
+            "source": "meetings",
+            "status": "empty",
+            "items": 0,
+            "attempts": 1,
+            "http": 200
+          }
+        },
+        "finishedAt": "2026-12-08T03:47:26.291Z"
+      }
+    },
+    "empty": {
+      "model_requests": 0,
+      "write_requests": 0,
+      "lookup_requests": 0,
+      "model_http": [],
+      "write_http": [],
+      "fixture_rows_after": 0,
+      "terminal": {
+        "trigger": "manual",
+        "status": "empty",
+        "feeds": {
+          "official": {
+            "source": "official",
+            "status": "empty",
+            "items": 0,
+            "attempts": 1,
+            "http": 200
+          },
+          "meetings": {
+            "source": "meetings",
+            "status": "empty",
+            "items": 0,
+            "attempts": 1,
+            "http": 200
+          }
+        },
+        "finishedAt": "2026-12-08T03:47:27.617Z"
+      }
+    },
+    "duplicate_only": {
+      "model_requests": 0,
+      "write_requests": 0,
+      "lookup_requests": 1,
+      "model_http": [],
+      "write_http": [],
+      "fixture_rows_after": 1,
+      "terminal": {
+        "trigger": "manual",
+        "article": "https://example.test/articles/alpha",
+        "status": "duplicate",
+        "feeds": {
+          "official": {
+            "source": "official",
+            "status": "ok",
+            "items": 1,
+            "attempts": 1,
+            "http": 200
+          },
+          "meetings": {
+            "source": "meetings",
+            "status": "empty",
+            "items": 0,
+            "attempts": 1,
+            "http": 200
+          }
+        },
+        "finishedAt": "2026-12-08T03:47:28.882Z"
+      }
+    },
+    "retry_recovery": {
+      "model_requests": 3,
+      "write_requests": 3,
+      "lookup_requests": 1,
+      "model_http": [
+        503,
+        503,
+        200
+      ],
+      "write_http": [
+        503,
+        503,
+        200
+      ],
+      "fixture_rows_after": 1,
+      "terminal": {
+        "trigger": "manual",
+        "article": "https://example.test/articles/alpha",
+        "date": "2026-12-02",
+        "modelAttempts": 3,
+        "model": "requested",
+        "status": "stored",
+        "http": 200,
+        "saveAttempts": 3,
+        "meetingType": "",
+        "subcommittee": "교육 분과",
+        "regularity": "",
+        "feeds": {
+          "official": {
+            "source": "official",
+            "status": "ok",
+            "items": 1,
+            "attempts": 1,
+            "http": 200
+          },
+          "meetings": {
+            "source": "meetings",
+            "status": "empty",
+            "items": 0,
+            "attempts": 1,
+            "http": 200
+          }
+        },
+        "finishedAt": "2026-12-08T03:47:36.097Z"
+      }
+    },
+    "model_retry_ceiling": {
+      "model_requests": 3,
+      "write_requests": 0,
+      "lookup_requests": 1,
+      "model_http": [
+        503,
+        503,
+        503
+      ],
+      "write_http": [],
+      "fixture_rows_after": 0,
+      "terminal": {
+        "trigger": "manual",
+        "article": "https://example.test/articles/alpha",
+        "date": "2026-12-02",
+        "modelAttempts": 3,
+        "model": "requested",
+        "status": "model_error",
+        "http": 503,
+        "feeds": {
+          "official": {
+            "source": "official",
+            "status": "ok",
+            "items": 1,
+            "attempts": 1,
+            "http": 200
+          },
+          "meetings": {
+            "source": "meetings",
+            "status": "empty",
+            "items": 0,
+            "attempts": 1,
+            "http": 200
+          }
+        },
+        "finishedAt": "2026-12-08T03:47:40.246Z"
+      }
+    },
+    "save_retry_ceiling": {
+      "model_requests": 1,
+      "write_requests": 3,
+      "lookup_requests": 1,
+      "model_http": [
+        200
+      ],
+      "write_http": [
+        503,
+        503,
+        503
+      ],
+      "fixture_rows_after": 0,
+      "terminal": {
+        "trigger": "manual",
+        "article": "https://example.test/articles/alpha",
+        "date": "2026-12-02",
+        "modelAttempts": 1,
+        "model": "requested",
+        "status": "save_error",
+        "http": 503,
+        "saveAttempts": 3,
+        "feeds": {
+          "official": {
+            "source": "official",
+            "status": "ok",
+            "items": 1,
+            "attempts": 1,
+            "http": 200
+          },
+          "meetings": {
+            "source": "meetings",
+            "status": "empty",
+            "items": 0,
+            "attempts": 1,
+            "http": 200
+          }
+        },
+        "finishedAt": "2026-12-08T03:47:44.333Z"
+      }
+    },
+    "permanent_model_error": {
+      "model_requests": 1,
+      "write_requests": 0,
+      "lookup_requests": 1,
+      "model_http": [
+        401
+      ],
+      "write_http": [],
+      "fixture_rows_after": 0,
+      "terminal": {
+        "trigger": "manual",
+        "article": "https://example.test/articles/alpha",
+        "date": "2026-12-02",
+        "modelAttempts": 1,
+        "model": "requested",
+        "status": "model_error",
+        "http": 401,
+        "feeds": {
+          "official": {
+            "source": "official",
+            "status": "ok",
+            "items": 1,
+            "attempts": 1,
+            "http": 200
+          },
+          "meetings": {
+            "source": "meetings",
+            "status": "empty",
+            "items": 0,
+            "attempts": 1,
+            "http": 200
+          }
+        },
+        "finishedAt": "2026-12-08T03:47:45.622Z"
+      }
+    },
+    "invalid_summary": {
+      "model_requests": 3,
+      "write_requests": 0,
+      "lookup_requests": 1,
+      "model_http": [
+        200,
+        200,
+        200
+      ],
+      "write_http": [],
+      "fixture_rows_after": 0,
+      "terminal": {
+        "trigger": "manual",
+        "article": "https://example.test/articles/alpha",
+        "date": "2026-12-02",
+        "modelAttempts": 3,
+        "model": "requested",
+        "status": "model_error",
+        "http": "invalid_summary",
+        "feeds": {
+          "official": {
+            "source": "official",
+            "status": "ok",
+            "items": 1,
+            "attempts": 1,
+            "http": 200
+          },
+          "meetings": {
+            "source": "meetings",
+            "status": "empty",
+            "items": 0,
+            "attempts": 1,
+            "http": 200
+          }
+        },
+        "finishedAt": "2026-12-08T03:47:49.876Z"
+      }
+    },
+    "local_date_priority": {
+      "model_requests": 1,
+      "write_requests": 1,
+      "lookup_requests": 1,
+      "model_http": [
+        200
+      ],
+      "write_http": [
+        200
+      ],
+      "fixture_rows_after": 1,
+      "terminal": {
+        "trigger": "manual",
+        "article": "https://example.test/articles/source-date",
+        "date": "2026-11-24",
+        "modelAttempts": 1,
+        "model": "requested",
+        "status": "stored",
+        "http": 200,
+        "saveAttempts": 1,
+        "meetingType": "",
+        "subcommittee": "교육 분과",
+        "regularity": "",
+        "feeds": {
+          "official": {
+            "source": "official",
+            "status": "empty",
+            "items": 0,
+            "attempts": 1,
+            "http": 200
+          },
+          "meetings": {
+            "source": "meetings",
+            "status": "ok",
+            "items": 1,
+            "attempts": 1,
+            "http": 200
+          }
+        },
+        "finishedAt": "2026-12-08T03:47:51.147Z"
+      },
+      "source_dates": {
+        "dc:date": "2026-11-24",
+        "pubDate": "Tue, 08 Dec 2026 02:56:47 +0000"
+      },
+      "saved_date_fields": {
+        "PublishedAt": null,
+        "PublishedDate": "2026-11-24"
+      }
+    },
+    "numbered_subcommittee_source": {
+      "model_requests": 1,
+      "write_requests": 1,
+      "lookup_requests": 1,
+      "model_http": [
+        200
+      ],
+      "write_http": [
+        200
+      ],
+      "fixture_rows_after": 1,
+      "terminal": {
+        "trigger": "manual",
+        "article": "https://www.aikorea.go.kr/operation/meeting_sub_view.html?num=1171",
+        "date": "2026-11-24",
+        "modelAttempts": 1,
+        "model": "requested",
+        "status": "stored",
+        "http": 200,
+        "saveAttempts": 1,
+        "meetingType": "분과회의",
+        "subcommittee": "교육·인재 분과",
+        "regularity": "",
+        "feeds": {
+          "official": {
+            "source": "official",
+            "status": "empty",
+            "items": 0,
+            "attempts": 1,
+            "http": 200
+          },
+          "meetings": {
+            "source": "meetings",
+            "status": "ok",
+            "items": 1,
+            "attempts": 1,
+            "http": 200
+          }
+        },
+        "finishedAt": "2026-12-08T03:47:52.127Z"
+      },
+      "origin": "실제 수신 개인 RSS의 교육·인재 분과 회의록 항목 재생",
+      "source": {
+        "title": "[New Meeting] 제23차 교육·인재 분과 회의록",
+        "url": "https://www.aikorea.go.kr/operation/meeting_sub_view.html?num=1171",
+        "source_date": "2026-11-24",
+        "meeting_scope": "Subcommittee",
+        "meeting_group": "교육·인재 분과",
+        "contains_regular_marker": false,
+        "description_length": 206
+      },
+      "classification": {
+        "MeetingType": "분과회의",
+        "Subcommittee": "교육·인재 분과",
+        "Regularity": ""
+      }
+    },
+    "explicit_regular_subcommittee": {
+      "model_requests": 1,
+      "write_requests": 1,
+      "lookup_requests": 1,
+      "model_http": [
+        200
+      ],
+      "write_http": [
+        200
+      ],
+      "fixture_rows_after": 1,
+      "terminal": {
+        "trigger": "manual",
+        "article": "https://example.test/articles/regular-fixture",
+        "date": "2026-11-24",
+        "modelAttempts": 1,
+        "model": "requested",
+        "status": "stored",
+        "http": 200,
+        "saveAttempts": 1,
+        "meetingType": "분과회의",
+        "subcommittee": "교육·인재 분과",
+        "regularity": "정례",
+        "feeds": {
+          "official": {
+            "source": "official",
+            "status": "empty",
+            "items": 0,
+            "attempts": 1,
+            "http": 200
+          },
+          "meetings": {
+            "source": "meetings",
+            "status": "ok",
+            "items": 1,
+            "attempts": 1,
+            "http": 200
+          }
+        },
+        "finishedAt": "2026-12-08T03:47:52.980Z"
+      },
+      "origin": "교육·인재 분과 정례회의를 본문·제목에 명시한 합성 RSS 입력",
+      "classification": {
+        "MeetingType": "분과회의",
+        "Subcommittee": "교육·인재 분과",
+        "Regularity": "정례"
+      }
+    },
+    "subcommittee_unfamiliar_name": {
+      "model_requests": 1,
+      "write_requests": 1,
+      "lookup_requests": 1,
+      "model_http": [
+        200
+      ],
+      "write_http": [
+        200
+      ],
+      "fixture_rows_after": 1,
+      "terminal": {
+        "trigger": "manual",
+        "article": "https://example.test/articles/group-without-suffix",
+        "date": "2026-11-24",
+        "modelAttempts": 1,
+        "model": "requested",
+        "status": "stored",
+        "http": 200,
+        "saveAttempts": 1,
+        "meetingType": "분과회의",
+        "subcommittee": "디지털포용",
+        "regularity": "",
+        "feeds": {
+          "official": {
+            "source": "official",
+            "status": "empty",
+            "items": 0,
+            "attempts": 1,
+            "http": 200
+          },
+          "meetings": {
+            "source": "meetings",
+            "status": "ok",
+            "items": 1,
+            "attempts": 1,
+            "http": 200
+          }
+        },
+        "finishedAt": "2026-12-08T03:47:54.431Z"
+      },
+      "origin": "합성 개인 RSS 항목",
+      "classification": {
+        "MeetingType": "분과회의",
+        "Subcommittee": "디지털포용",
+        "Regularity": ""
+      },
+      "input_cue": "meeting:scope=Subcommittee, meeting:group=디지털포용"
+    },
+    "subcommittee_hosted_forum": {
+      "model_requests": 1,
+      "write_requests": 1,
+      "lookup_requests": 1,
+      "model_http": [
+        200
+      ],
+      "write_http": [
+        200
+      ],
+      "fixture_rows_after": 1,
+      "terminal": {
+        "trigger": "manual",
+        "article": "https://example.test/articles/forum",
+        "date": "2026-11-24",
+        "modelAttempts": 1,
+        "model": "requested",
+        "status": "stored",
+        "http": 200,
+        "saveAttempts": 1,
+        "meetingType": "토론회",
+        "subcommittee": "교육·인재 분과",
+        "regularity": "",
+        "feeds": {
+          "official": {
+            "source": "official",
+            "status": "empty",
+            "items": 0,
+            "attempts": 1,
+            "http": 200
+          },
+          "meetings": {
+            "source": "meetings",
+            "status": "ok",
+            "items": 1,
+            "attempts": 1,
+            "http": 200
+          }
+        },
+        "finishedAt": "2026-12-08T03:47:55.300Z"
+      },
+      "origin": "합성 개인 RSS 항목",
+      "classification": {
+        "MeetingType": "토론회",
+        "Subcommittee": "교육·인재 분과",
+        "Regularity": ""
+      },
+      "input_cue": "제목에 교육·인재 분과 주최 시민토론회, meeting:group=교육·인재 분과"
+    },
+    "missing_title": {
+      "model_requests": 0,
+      "write_requests": 0,
+      "lookup_requests": 0,
+      "model_http": [],
+      "write_http": [],
+      "fixture_rows_after": 0,
+      "terminal": {
+        "trigger": "manual",
+        "status": "empty",
+        "feeds": {
+          "official": {
+            "source": "official",
+            "status": "ok",
+            "items": 1,
+            "attempts": 1,
+            "http": 200
+          },
+          "meetings": {
+            "source": "meetings",
+            "status": "empty",
+            "items": 0,
+            "attempts": 1,
+            "http": 200
+          }
+        },
+        "finishedAt": "2026-12-08T03:47:56.491Z"
+      }
+    },
+    "all_feeds_error": {
+      "model_requests": 0,
+      "write_requests": 0,
+      "lookup_requests": 0,
+      "model_http": [],
+      "write_http": [],
+      "fixture_rows_after": 0,
+      "terminal": {
+        "trigger": "manual",
+        "status": "feed_error",
+        "feeds": {
+          "official": {
+            "source": "official",
+            "status": "feed_error",
+            "items": 0,
+            "attempts": 3,
+            "http": 503
+          },
+          "meetings": {
+            "source": "meetings",
+            "status": "feed_error",
+            "items": 0,
+            "attempts": 3,
+            "http": 503
+          }
+        },
+        "finishedAt": "2026-12-08T03:48:00.410Z"
+      },
+      "official_rss_http": [
+        503,
+        503,
+        503
+      ],
+      "personal_rss_http": [
+        503,
+        503,
+        503
+      ],
+      "lookup_http": []
+    },
+    "one_feed_error": {
+      "model_requests": 1,
+      "write_requests": 1,
+      "lookup_requests": 1,
+      "model_http": [
+        200
+      ],
+      "write_http": [
+        200
+      ],
+      "fixture_rows_after": 1,
+      "terminal": {
+        "trigger": "manual",
+        "article": "https://www.aikorea.go.kr/operation/meeting_sub_view.html?num=1171",
+        "date": "2026-11-24",
+        "modelAttempts": 1,
+        "model": "requested",
+        "status": "stored",
+        "http": 200,
+        "saveAttempts": 1,
+        "meetingType": "분과회의",
+        "subcommittee": "교육·인재 분과",
+        "regularity": "",
+        "feeds": {
+          "meetings": {
+            "source": "meetings",
+            "status": "ok",
+            "items": 1,
+            "attempts": 1,
+            "http": 200
+          },
+          "official": {
+            "source": "official",
+            "status": "feed_error",
+            "items": 0,
+            "attempts": 3,
+            "http": 503
+          }
+        },
+        "finishedAt": "2026-12-08T03:48:04.482Z"
+      },
+      "official_rss_http": [
+        503,
+        503,
+        503
+      ],
+      "personal_rss_http": [
+        200
+      ],
+      "lookup_http": [
+        200
+      ]
+    },
+    "lookup_retry_ceiling": {
+      "model_requests": 0,
+      "write_requests": 0,
+      "lookup_requests": 3,
+      "model_http": [],
+      "write_http": [],
+      "fixture_rows_after": 0,
+      "terminal": {
+        "trigger": "manual",
+        "article": "https://example.test/articles/alpha",
+        "status": "lookup_error",
+        "http": 503,
+        "attempts": 3,
+        "feeds": {
+          "official": {
+            "source": "official",
+            "status": "ok",
+            "items": 1,
+            "attempts": 1,
+            "http": 200
+          },
+          "meetings": {
+            "source": "meetings",
+            "status": "empty",
+            "items": 0,
+            "attempts": 1,
+            "http": 200
+          }
+        },
+        "finishedAt": "2026-12-08T03:48:08.870Z"
+      },
+      "official_rss_http": [
+        200
+      ],
+      "personal_rss_http": [
+        200
+      ],
+      "lookup_http": [
+        503,
+        503,
+        503
+      ]
+    },
+    "permanent_write_error": {
+      "model_requests": 1,
+      "write_requests": 1,
+      "lookup_requests": 1,
+      "model_http": [
+        200
+      ],
+      "write_http": [
+        422
+      ],
+      "fixture_rows_after": 0,
+      "terminal": {
+        "trigger": "manual",
+        "article": "https://example.test/articles/alpha",
+        "date": "2026-12-02",
+        "modelAttempts": 1,
+        "model": "requested",
+        "status": "save_error",
+        "http": 422,
+        "saveAttempts": 1,
+        "feeds": {
+          "official": {
+            "source": "official",
+            "status": "ok",
+            "items": 1,
+            "attempts": 1,
+            "http": 200
+          },
+          "meetings": {
+            "source": "meetings",
+            "status": "empty",
+            "items": 0,
+            "attempts": 1,
+            "http": 200
+          }
+        },
+        "finishedAt": "2026-12-08T03:48:09.956Z"
+      }
+    },
+    "clock_with_offset": {
+      "model_requests": 1,
+      "write_requests": 1,
+      "lookup_requests": 1,
+      "model_http": [
+        200
+      ],
+      "write_http": [
+        200
+      ],
+      "fixture_rows_after": 1,
+      "terminal": {
+        "trigger": "manual",
+        "article": "https://example.test/articles/exact-time",
+        "date": "2026-12-08",
+        "modelAttempts": 1,
+        "model": "requested",
+        "status": "stored",
+        "http": 200,
+        "saveAttempts": 1,
+        "meetingType": "",
+        "subcommittee": "교육 분과",
+        "regularity": "",
+        "feeds": {
+          "official": {
+            "source": "official",
+            "status": "ok",
+            "items": 1,
+            "attempts": 1,
+            "http": 200
+          },
+          "meetings": {
+            "source": "meetings",
+            "status": "empty",
+            "items": 0,
+            "attempts": 1,
+            "http": 200
+          }
+        },
+        "finishedAt": "2026-12-08T03:48:11.199Z"
+      },
+      "source_pubDate": "Mon, 07 Dec 2026 16:05:00 GMT",
+      "saved_time_fields": {
+        "PublishedAt": "2026-12-08T01:05:00.000+09:00",
+        "PublishedDate": "2026-12-08"
+      }
+    },
+    "resume_cached_summary": {
+      "input": "모델 성공 뒤 첫 PUT에 503을 주고 다음 재시도 전에 시험 프로세스를 종료했다. 같은 userDir로 재기동해 같은 기사를 받았다.",
+      "before_process_stop": {
+        "official": 1,
+        "meetings": 1,
+        "lookup": 1,
+        "model": 1,
+        "save": 1
+      },
+      "after_process_restart": {
+        "official": 1,
+        "meetings": 1,
+        "lookup": 1,
+        "save": 1
+      },
+      "rows_after": 1
+    },
+    "per_article_budget_restart": {
+      "input": "허용된 모델 3회를 모두 503으로 끝낸 뒤 같은 userDir로 재기동하고 같은 기사를 다시 입력했다.",
+      "before_restart": {
+        "official": 1,
+        "meetings": 1,
+        "lookup": 1,
+        "model": 3
+      },
+      "after_restart": {
+        "official": 1,
+        "meetings": 1,
+        "lookup": 1
+      },
+      "final": {
+        "trigger": "manual",
+        "article": "https://example.test/articles/alpha",
+        "status": "model_exhausted",
+        "feeds": {
+          "official": {
+            "source": "official",
+            "status": "ok",
+            "items": 1,
+            "attempts": 1,
+            "http": 200
+          },
+          "meetings": {
+            "source": "meetings",
+            "status": "empty",
+            "items": 0,
+            "attempts": 1,
+            "http": 200
+          }
+        },
+        "finishedAt": "2026-12-08T03:48:19.370Z"
+      }
+    },
+    "concurrent_manual": {
+      "input": "가까운 시각에 같은 편집기 Inject를 2회 실행했다.",
+      "model_requests": 1,
+      "write_requests": 1,
+      "rows_after": 1,
+      "outcomes": [
+        {
+          "trigger": "manual",
+          "article": "https://example.test/articles/alpha",
+          "date": "2026-12-02",
+          "modelAttempts": 1,
+          "model": "requested",
+          "status": "stored",
+          "http": 200,
+          "saveAttempts": 1,
+          "meetingType": "",
+          "subcommittee": "교육 분과",
+          "regularity": "",
+          "feeds": {
+            "official": {
+              "source": "official",
+              "status": "ok",
+              "items": 1,
+              "attempts": 1,
+              "http": 200
+            },
+            "meetings": {
+              "source": "meetings",
+              "status": "empty",
+              "items": 0,
+              "attempts": 1,
+              "http": 200
+            }
+          },
+          "finishedAt": "2026-12-08T03:48:20.986Z"
+        },
+        {
+          "trigger": "manual",
+          "article": "https://example.test/articles/alpha",
+          "status": "duplicate",
+          "feeds": {
+            "official": {
+              "source": "official",
+              "status": "ok",
+              "items": 1,
+              "attempts": 1,
+              "http": 200
+            },
+            "meetings": {
+              "source": "meetings",
+              "status": "empty",
+              "items": 0,
+              "attempts": 1,
+              "http": 200
+            }
+          },
+          "finishedAt": "2026-12-08T03:48:21.009Z"
+        }
+      ]
+    }
+  },
+  "schedule": {
+    "scope": "격리된 Node-RED 프로세스의 시계를 서울 오전 8시 59분대로 맞추어, 내보낸 cron-plus 설정이 오전 9시에 스스로 발화하는지 관찰했다. 실제 컴퓨터의 오전 9시 운영 기록은 별도다.",
+    "flow_sha256": "d14573818de01d8742378ef1973c5176305d5a1dbd10ad4966873cf749f1c16d",
+    "expression": "0 0 9 * * *",
+    "configured_time_zone": "Asia/Seoul",
+    "process_TZ": "UTC",
+    "virtual_clock_start": "2026-12-08T08:59:44+09:00",
+    "expected_seoul": "2026-12-08T09:00:00+09:00",
+    "observed_virtual_seoul": "2026-12-08T09:00:00.024+09:00",
+    "observed_wall_seoul": "2026-12-08T12:48:37.136+09:00",
+    "manual_injections": 0,
+    "outcome": {
+      "trigger": "scheduled",
+      "status": "empty",
+      "feeds": {
+        "official": {
+          "source": "official",
+          "status": "ok",
+          "items": 1,
+          "attempts": 1,
+          "http": 200
+        },
+        "meetings": {
+          "source": "meetings",
+          "status": "empty",
+          "items": 0,
+          "attempts": 1,
+          "http": 200
+        }
+      },
+      "finishedAt": "2026-12-08T00:00:00.120Z"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "codyssey-rss-news",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RSS에서 읽은 정책 소식을 요약해 Grist에 저장하는 Node-RED 편집기",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "prestart": "mkdir -p unuse/editor && if [ ! -f unuse/editor/flows.json ]; then cp ../워크플로우내보내기.json unuse/editor/flows.json; fi",
+    "start": "node --env-file-if-exists=.env node_modules/node-red/red.js --no-telemetry --userDir unuse/editor --port ${B_EDITOR_PORT:-1889} -D uiHost=127.0.0.1 -D 'contextStorage={\"default\":{\"module\":\"localfilesystem\",\"config\":{\"cache\":false}}}' flows.json",
+    "present": "python3 발표서버.py"
+  },
+  "dependencies": {
+    "node-red": "4.1.18",
+    "node-red-contrib-cron-plus": "2.2.4",
+    "node-red-contrib-moment": "5.0.0",
+    "node-red-contrib-semaphore": "1.0.1"
+  }
+}
