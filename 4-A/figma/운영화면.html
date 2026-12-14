@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIGO 운영 화면 비교</title>
+<style>
+:root{--ink:#000;--green:#19583f;font-family:"Apple SD Gothic Neo","Noto Sans CJK KR","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--ink);background:#fff}
+*{box-sizing:border-box}body{margin:0}.wrap{width:min(1488px,calc(100% - 40px));margin-inline:auto}header{padding:20px 0 12px;display:flex;gap:16px 24px;align-items:baseline;flex-wrap:wrap}h1,p{margin:0}.brand{font:italic 900 42px/.9 Georgia,serif;letter-spacing:-.105em;color:var(--ink);text-decoration:none}h1{font-size:1.15rem;line-height:1.4}.intro{font-size:.95rem;line-height:1.6;color:#46544c;margin:0 0 7px}.tools{display:flex;flex-wrap:wrap;gap:0 18px;align-items:center;margin:0 0 9px}.group{display:flex;gap:3px;flex-wrap:wrap}.tools button,.tools a{min-height:44px;display:inline-flex;align-items:center;justify-content:center;font:inherit;font-size:.87rem;white-space:nowrap}.tools button{appearance:none;border:0;border-bottom:2px solid transparent;background:#fff;color:var(--ink);padding:0 8px;cursor:pointer}.tools button[aria-pressed=true]{font-weight:750;color:var(--green);border-bottom-color:var(--green)}.tools a{color:var(--green);margin-left:auto}.tools a:focus-visible,.tools button:focus-visible,.brand:focus-visible{outline:3px solid var(--green);outline-offset:2px}.status{font-size:.85rem;margin-bottom:8px;color:#46544c}.shell{border:1px solid #b7c4ba;overflow:hidden;background:#fff;max-width:100%;margin-bottom:18px}.shell iframe{display:block;border:0;transform-origin:top left;background:#fff}.visually-hidden{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden;white-space:nowrap}@media(max-width:480px){.wrap{width:calc(100% - 28px)}.tools{column-gap:8px}.tools a{margin-left:0}.tools button{padding-inline:6px}}
+</style>
+</head>
+<body>
+<header class="wrap"><a class="brand" href="../index.html" aria-label="AIGO 오늘의 지면">AIGO</a><h1>운영 화면 비교</h1></header>
+<main class="wrap">
+<p class="intro">같은 배포 지면을 화면 폭만 바꿔 열어 봅니다. 아래 화면에서 직접 클릭할 수 있습니다.</p>
+<div class="tools">
+<div class="group" role="group" aria-label="화면 폭"><button type="button" data-size="desktop" aria-pressed="false">데스크톱</button><button type="button" data-size="tablet" aria-pressed="false">태블릿</button><button type="button" data-size="mobile" aria-pressed="false">모바일</button></div>
+<div class="group" role="group" aria-label="시작 화면"><button type="button" data-page="today" aria-pressed="false">오늘 지면</button><button type="button" data-page="detail" aria-pressed="false">보관 본문</button></div>
+<a href="../index.html" id="open">직접 열기</a>
+</div>
+<p id="width" class="status" aria-live="polite"></p>
+<div class="shell" id="shell"><iframe id="frame" title="AIGO 실제 배포 지면" src="about:blank" width="390" height="844"></iframe></div>
+<noscript><p>비교 기능은 자바스크립트를 사용합니다. <a href="../index.html">오늘 지면 열기</a></p></noscript>
+</main>
+<script>
+'use strict';
+const sizes={desktop:[1440,900],tablet:[768,900],mobile:[390,844]};
+const pages={today:'../index.html',detail:'../안건읽기.html#story'};
+const q=new URLSearchParams(location.search),shell=document.getElementById('shell'),frame=document.getElementById('frame');
+const status=document.getElementById('width'),open=document.getElementById('open');
+let size=Object.hasOwn(sizes,q.get('device'))?q.get('device'):(innerWidth<600?'mobile':'desktop');
+let page=Object.hasOwn(pages,q.get('page'))?q.get('page'):'today';
+function indicator(){for(const b of document.querySelectorAll('[data-size],[data-page]')) b.setAttribute('aria-pressed',String(b.dataset.size===size||b.dataset.page===page))}
+function layout(){
+ const [w,h]=sizes[size];shell.style.width=w+'px';
+ const scale=Math.min(1,(shell.clientWidth||w)/w);
+ frame.style.width=w+'px';frame.style.height=h+'px';frame.style.transform='scale('+scale+')';
+ shell.style.height=Math.ceil(h*scale+2)+'px';
+ status.textContent=w+' × '+h+' CSS px'+(scale<1?' (맞춤 배율 '+Math.round(scale*100)+'%)':'');
+ indicator();
+}
+function loadPage(){
+ const u=new URL(pages[page],location.href);u.searchParams.set('view',Math.floor(Date.now()/3600000).toString());
+ frame.src=u.href;open.href=u.href;indicator();
+}
+for(const b of document.querySelectorAll('[data-size]'))b.addEventListener('click',()=>{size=b.dataset.size;layout()});
+for(const b of document.querySelectorAll('[data-page]'))b.addEventListener('click',()=>{page=b.dataset.page;loadPage()});
+addEventListener('resize',layout);layout();loadPage();
+</script>
+</body>
+</html>

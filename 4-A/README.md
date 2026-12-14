@@ -1,30 +1,27 @@
 # AIGO
 
-날짜가 바뀌어도 같은 주소에서 그날의 안건을 읽는 지면입니다. 목록에는 날짜와 발행처를 먼저 둡니다. 정리한 기사는 제목을 누르기 전에 요지를 읽을 수 있고, 제목을 누르면 본문이 열립니다. AIGO에서 따로 정리하지 않은 자료는 제목에서 발행처 원문으로 연결됩니다.
+하루에 한 편을 영상과 기사로 먼저 읽고, 그날 받은 공개 원문을 이어 봅니다. 영상과 기사는 같은 원문을 다룹니다.
 
-## 화면과 작업 기록
+## 발표 화면
 
-- [화면 1: 오늘의 지면](ui/화면1_메인.png). 지면의 날짜와 대표 안건, 받은 안건 목록의 입구.
-- [화면 2: 받은 안건](ui/화면2_목록.png). 날짜와 발행처, 제목, 확인한 내용을 읽는 순서.
-- [화면 3: 안건 본문](ui/화면3_상세.png). 상세 일정, 발행처 원문, 목록으로 돌아가는 버튼.
-- Figma Hotspot 캡처. 받은 안건을 열고, 팥티 제목에서 본문으로 이동한 뒤 목록으로 돌아가는 실제 연결.
-  - [웹 1440px](figma/hotspot-web.svg): 목록과 본문을 나란히 표시.
-  - [태블릿 768px](figma/hotspot-tablet.svg): 한 칼럼에서 목록과 본문 전환.
-  - [모바일 396px](figma/화면흐름_Hotspot.png): 한 칼럼에서 목록과 본문 전환.
-- [작업 로그](작업로그.md). 이미지 생성에 보낸 프롬프트, 수정 이유, 수정 전후와 최종 화면. 예전 시안은 작업 로그의 해당 시점 링크로 이동.
-- [코랩 세션 리포트](코랩세션리포트.md). 실제 코랩에서 비교한 화면과 질문, 다음 작업을 기록. 공개 사본의 참여자 이름과 조는 비공개 처리.
-- [Figma 보기](https://www.figma.com/design/mRYUQgN4Liu4z5LTu5FhnZ/AIGO?node-id=173-89). 한 캔버스에서 웹, 태블릿, 모바일 화면을 확인. 초대 전용이며 보기 권한이 있는 계정으로 열 수 있음.
+- [AIGO 오늘의 지면](https://imyesung.github.io/codyssey-ai-native/4-A/index.html). 데스크톱과 태블릿은 왼쪽 영상, 오른쪽 본문입니다. 모바일에서는 제목 다음에 영상과 본문이 이어집니다.
+- [12월 13일 지면](https://imyesung.github.io/codyssey-ai-native/4-A/index.html?day=2026-12-13). 일요일에 받은 원문 77건을 보존하고, 동지 팥티 기사와 영상을 14일에 붙였습니다.
+- [운영 화면 기기별 보기](https://imyesung.github.io/codyssey-ai-native/4-A/figma/%EC%9A%B4%EC%98%81%ED%99%94%EB%A9%B4.html). 같은 배포 화면을 데스크톱 1440px, 태블릿 768px, 모바일 390px에서 확인합니다.
+- [세 기기 클릭 안내](figma/클릭안내.md). DDP 기사 제목을 눌러 본문을 열고, 읽던 검색 결과로 돌아가는 화면입니다. Figma 원본의 클릭 연결은 배포 화면과 구분해 두었습니다.
+- [Figma 4-A 발표: 12월 14일 운영 화면과 시연](https://www.figma.com/design/mRYUQgN4Liu4z5LTu5FhnZ/AIGO?node-id=213-2). 초대 전용입니다. 위쪽에 실제 데스크톱, 태블릿, 모바일 화면을 놓고, 아래에 시안의 클릭과 목록 복귀를 모았습니다. 배포 지면은 위의 AIGO 링크에서 열 수 있습니다.
 
-**사용한 도구:** OpenAI ImageGen, Figma, ChatGPT. 웹 지면에는 HTML, CSS, JavaScript를 사용했습니다.
+## 파일 위치
 
-## 웹 지면
+- `ui/`: 모바일 운영 화면 3장입니다. [12월 14일 첫 지면 시안](ui/화면1_메인.png), [보관 원문 목록](ui/화면2_목록.png), [DDP 본문](ui/화면3_상세.png) 순서입니다.
+- `figma/`: [클릭 안내](figma/클릭안내.md), Figma 연결 캡처, 운영 화면 비교와 캡처가 들어 있습니다. Figma 연결 캡처에는 제작 당시의 시안이 보입니다.
+- [작업 로그](작업로그.md): 이미지 생성 프롬프트, 후가공과 화면 전환을 바꾼 이유입니다.
+- [코랩 세션 리포트](코랩세션리포트.md): 조원과 나눈 질문과 작업 비교입니다. 공개본은 이름과 조를 가렸습니다.
 
-- https://imyesung.github.io/codyssey-ai-native/4-A/index.html
-- `index.html`은 고정 주소의 첫 화면입니다. 서울 날짜와 수집 기록을 대조합니다. 새 지면이 아직 없으면 수집 대기로 표시하고, 과거 영상은 보관 지면에서 계속 볼 수 있습니다.
-- `today.json`은 웹이 읽는 수집 기록입니다. 원문 주소와 확인한 기록 중 첫 수신일, RSS 또는 게시판 날짜와 선택한 한 편의 제작물을 담습니다. 피드를 읽고 파일을 갱신하는 일은 웹 화면 밖에서 진행합니다.
-- 12월 14일 07:01:39 서울 기준 실제 확인: 공식 RSS 50건, 공개 회의 자료를 포함해 다시 구성한 개인 RSS 46건, 중복 21건. 고유 원문 75건 중 신규 수신과 오늘 날짜인 원문이 각 0건이라 대표 안건을 비웠습니다. 이전 영상은 보관 지면에서 볼 수 있습니다.
-- `안건읽기.html`은 기사와 영상 보관본입니다. [팥티 본문](안건읽기.html#second), [날짜별로 받은 원문](안건읽기.html#inbox), [ASK 2027 영상](안건읽기.html#watch/2026-12-11/3188083)을 열 수 있습니다.
+`index.html`은 오늘 지면, `안건읽기.html`은 보관 지면과 상세를 여는 파일입니다. `today.json`은 오늘의 기사와 수집 기록입니다. `editions/`에 날짜별 기록, `media/`에 같은 날의 영상, 표지, 자막을 둡니다. 발표할 때는 이 파일들을 각각 열 필요 없이 위의 지면 링크를 사용합니다.
+
+이미지 생성에는 OpenAI ImageGen, 화면 편집과 연결에는 Figma, 웹 변환에는 ChatGPT를 사용했습니다.
 
 ## 원문과 화면 설계 참고
 
-[과학기술정보통신부 동지 팥티 보도자료](https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188088), [국가인공지능전략위원회 회의록](https://www.aikorea.go.kr/operation/meeting_sub_view.html?num=1171), [영국 정부 디자인 시스템의 돌아가기](https://design-system.service.gov.uk/components/back-link/)
+- 원문: [동지 팥티 보도자료](https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188088), [국가인공지능전략위원회 회의록](https://www.aikorea.go.kr/operation/meeting_sub_view.html?num=1171).
+- 링크와 복귀: [미국 정부 디자인 시스템](https://designsystem.digital.gov/components/link/), [W3C H30](https://www.w3.org/WAI/WCAG22/Techniques/html/H30), [W3C G91](https://www.w3.org/WAI/WCAG22/Techniques/general/G91), [영국 정부 디자인 시스템](https://design-system.service.gov.uk/components/back-link/).
