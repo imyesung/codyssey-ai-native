@@ -187,7 +187,7 @@ function validDate(value){
  const t=Date.parse(value+'T00:00:00Z');
  return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===value;
 }
-const requestedDay=()=>archiveDay===null?kst():archiveDay;
+const requestedDay=(d=data)=>archiveDay??(d?.state!=='unrun'&&validDate(d?.day)&&d.day<=kst()?d.day:kst());
 const datedURL=day=>'./index.html?day='+day;
 const textOK=(s,n=500)=>typeof s==='string'&&s.trim()&&s.length<=n;
 function mediaPath(s,date,id,extension){
@@ -204,7 +204,7 @@ function dateHeading(tag){
 }
 function prepareEdition(d){
  const e=d.edition;
- if(!e||d.state==='unrun'||e.date!==d.day||d.day!==requestedDay()||!['brief','fresh'].includes(e.mode))return;
+ if(!e||d.state==='unrun'||e.date!==d.day||d.day!==requestedDay(d)||!['brief','fresh'].includes(e.mode))return;
  const id=String(e.articleId),partial=d.state!=='ok';
  if(partial&&(e.mode!=='brief'||!textOK(e.editionNote,220)))return;
  let a=d.items.find(a=>a.url===e.sourceUrl);
@@ -222,11 +222,11 @@ function prepareEdition(d){
  const body=lines.filter(s=>textOK(s,1600)).map(s=>s.trim());
  if(!body.length||body.length>16||body.length!==lines.filter(s=>typeof s!=='string'||s.trim()).length)return;
  const valid=(s,pattern)=>mediaPath(s,e.date,id,pattern);
- if(!valid(e.videoUrl,/\.mp4$/)||!Number.isFinite(e.videoSeconds)||e.videoSeconds<=0)return;
+ const hasFilm=valid(e.videoUrl,/\.mp4$/)&&Number.isFinite(e.videoSeconds)&&e.videoSeconds>0;
  const section=$('edition-story'),story=el('article',null,'edition-grid');
  const text=el('div',null,'edition-text'),head=el('header',null,'edition-heading'),stamp=el('div',null,'edition-stamp');
  const date=el('time',longDay(e.date));date.dateTime=e.date;
- stamp.append(date,el('span',e.mode==='brief'?'기획 해설':'오늘의 기사','tag'));
+ stamp.append(date,el('span',archiveDay===null&&d.day<kst()?'최근 발행 지면':e.mode==='brief'?'기획 해설':'오늘의 기사','tag'));
  if(partial)stamp.append(el('span',d.state==='failed'?'수신 실패':'일부 수신','small'));
  const title=el('h1',e.headline);title.id='featured-story';title.tabIndex=-1;
  head.append(stamp);
@@ -254,10 +254,13 @@ function prepareEdition(d){
  const back=el('a','읽던 목록으로');back.href='#items';back.id='featured-back';back.hidden=true;
  links.append(back);copy.append(links);
  if(archiveDay!==null){
-  const home=el('a','오늘 지면','archive-return');home.href='./index.html';copy.append(home);
+  const home=el('a','최근 발행 지면','archive-return');home.href='./index.html';copy.append(home);
  }
+ for(const element of [story,title]){element.dataset.articleId=id;element.dataset.edition=e.date}
+ text.append(head,copy);story.append(text);
+ if(hasFilm){
  const film=el('figure',null,'edition-film'),video=el('video'),entry=$('today-video-link');
- for(const element of [story,video,title]){element.dataset.articleId=id;element.dataset.edition=e.date}
+ video.dataset.articleId=id;video.dataset.edition=e.date;
  video.id='featured-video';video.controls=video.playsInline=true;video.preload='metadata';
  video.setAttribute('aria-label',e.headline+' 영상 ('+Math.round(e.videoSeconds)+'초)');
  if(valid(e.posterUrl,/\.(jpg|jpeg|png|webp)$/))video.poster=e.posterUrl;
@@ -275,10 +278,11 @@ function prepareEdition(d){
      !Number.isFinite(video.duration)||Math.abs(video.duration-e.videoSeconds)>1)unavailable();
  },{once:true});
  video.src=e.videoUrl;
- film.append(video);text.append(head,copy);story.append(film,text);
- section.append(story);section.hidden=false;
+ film.append(video);story.prepend(film);
  const when=el('time',md(e.date),'index-date'),open=el('a',e.headline+' ('+Math.round(e.videoSeconds)+'초)');
  when.dateTime=e.date;open.href='#featured-video';entry.append(when,open);entry.hidden=false;
+ }else story.classList.add('no-film');
+ section.append(story);section.hidden=false;
  dateHeading('h2');
  $('date').textContent='원문 수집 기록';
  featuredSource=a.url;
@@ -320,7 +324,7 @@ async function loadArchive(){
  $('date').textContent=validDate(archiveDay)?longDay(archiveDay):'보관 지면';
  $('brief').textContent='보관 지면을 불러오는 중';
  document.querySelector('.brand').href='./index.html';
- document.querySelector('.brand').setAttribute('aria-label','AIGO 오늘 지면');
+ document.querySelector('.brand').setAttribute('aria-label','AIGO 최근 발행 지면');
  try{
   if(!validDate(archiveDay)||archiveDay>kst())throw Error();
   const snapshot=check(await fetchJSON('./editions/'+archiveDay+'.json'));
@@ -330,7 +334,7 @@ async function loadArchive(){
  }catch{
   data=null;reset();document.body.dataset.state='missing';
   $('headline').textContent='해당 날짜의 보관 지면을 찾을 수 없습니다.';
-  const live=el('a','오늘 지면 열기','archive-return');live.href='./index.html';$('brief').append(live);
+  const live=el('a','최근 발행 지면 열기','archive-return');live.href='./index.html';$('brief').append(live);
  }
 }
 function check(d){
@@ -447,7 +451,7 @@ function list(d){
 let leadKey='';
 function editionKey(d){
  const e=d?.edition;
- if(!e||d.day!==requestedDay()||e.date!==d.day)return '';
+ if(!e||d.day!==requestedDay(d)||e.date!==d.day)return '';
  const a=d.items.find(x=>x.url===e.sourceUrl);
  return JSON.stringify([d.day,d.state,d.history,Object.entries(e).sort(([a],[b])=>a.localeCompare(b)),
   a?[a.url,a.first,a.source]:d.editionSource]);
@@ -504,7 +508,7 @@ function measure(label,count,hint){
  value.append(el('span',String(count),'digits'),'건');pair.append(term,value);$('measures').append(pair)
 }
 function show(d){
- const day=requestedDay();
+ const day=requestedDay(d);
  if(current!==day){current=day;$('scope').value='all';$('q').value=''}
  const key=editionKey(d),keepLead=!!key&&key===leadKey;
  reset(keepLead);
@@ -591,14 +595,13 @@ function warn(){
 }
 async function update(force=false){
  if(archiveDay!==null)return;
- const changed=kst()!==current;
+ const changed=requestedDay(data)!==current;
  if(changed)show(data);
  if(busy||!/^https?:$/.test(location.protocol)||(!force&&!changed&&Date.now()-lastRead<60000))return;
  busy=true;lastRead=Date.now();
  try{
   const next=check(await fetchJSON('./today.json'));
-  if(next.day===kst()&&JSON.stringify(next)!==JSON.stringify(data)){data=next;show(data)}
-  else if(next.day!==kst()&&(!data||data.day!==kst()))show(null);
+  if(next.state!=='unrun'&&next.day<=kst()&&(!data||next.day>=data.day)&&JSON.stringify(next)!==JSON.stringify(data)){data=next;show(data)}
   else if(!data?.feature)$('info').hidden=true;
  }catch{warn()}finally{busy=false}
 }
