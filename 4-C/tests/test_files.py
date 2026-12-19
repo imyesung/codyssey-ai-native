@@ -208,6 +208,9 @@ class Publication(unittest.TestCase):
         self.assertEqual(digest(self.dom.media['workflowOriginal']), '65af4fa980463c612b25445c34cd76cd2457564f524485dbcc6376a2940e9325')
         self.assertIn('viewBox="0 0 1994 1152"', self.html)
         self.assertEqual(re.findall(r'data-hl="([a-z]+)"', self.html), ['in', 'draft', 'pick', 'out', 'check'])
+        self.assertEqual(re.findall(r'<g data-hl="([a-z]+)" hidden>', self.html), ['in', 'draft', 'pick', 'out', 'check'])
+        self.assertEqual(self.html.count('aria-pressed="false">01 입력'), 1)
+        self.assertIn('Node-RED 편집기 전체</title>', self.html)
 
     def test_10_media_fallback_and_draft_toolbar(self):
         self.assertIn('aria-label="24초 영상 받기"', self.html)
