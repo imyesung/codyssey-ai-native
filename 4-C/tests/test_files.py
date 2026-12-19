@@ -212,6 +212,21 @@ class Publication(unittest.TestCase):
         self.assertEqual(self.html.count('aria-pressed="false">01 입력'), 1)
         self.assertIn('Node-RED 편집기 전체</title>', self.html)
 
+    def test_each_highlight_has_an_exported_node(self):
+        nodes = json.loads((ROOT / 'workflow.json').read_text())
+        ids = {node['id']: node for node in nodes}
+        groups = re.findall(r'<g data-hl="([^"]+)" hidden>(.*?)</g>', self.html, re.S)
+        by_stage = {}
+        for stage, markup in groups:
+            targets = re.findall(r'data-node-id="([^"]+)"[^>]*?(?: data-node-child="([^"]+)")?/>', markup)
+            self.assertTrue(targets, stage)
+            by_stage[stage] = {node_id for node_id, _ in targets}
+            self.assertTrue(by_stage[stage] <= ids.keys())
+        self.assertNotEqual(by_stage['draft'], by_stage['pick'])
+        self.assertIn('data-node-child="두 말투 대조"', self.html)
+        self.assertIn('data-node-child="대표 MP4 읽기"', self.html)
+        self.assertIn('id="wf-json"', self.html)
+
     def test_10_media_fallback_and_draft_toolbar(self):
         self.assertIn('aria-label="24초 영상 받기"', self.html)
         fallback = re.search(r'<div class="film-fallback" id="film-fallback" hidden>(.*?)</div>', self.html, re.S)
