@@ -1,0 +1,6 @@
+node_modules/
+unuse/
+.env
+.env.*
+*.log
+*.bak

@@ -1,0 +1,21 @@
+{
+  "mode": "reviewed_copy_and_cover_replay_real_google",
+  "input_http": 303,
+  "phase": "done",
+  "problem": false,
+  "text_calls": 1,
+  "image_calls": 1,
+  "sheet_creates": 1,
+  "png_writes": 1,
+  "batches": 1,
+  "private_readback_verified": true,
+  "original_png_sha256": "567b08f3cbb38d77358e43a6d41543a506be99430fc5af0dd3782f81041b0333",
+  "cells_verified": 34,
+  "article_day": "2026-12-19",
+  "article_id": "3188119",
+  "publication": "private",
+  "replay_input": [
+    "reviewed_drafts",
+    "original_naito_png"
+  ]
+}

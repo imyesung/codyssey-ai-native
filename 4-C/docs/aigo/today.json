@@ -1,0 +1,37 @@
+{
+  "day": "2026-12-15",
+  "state": "partial",
+  "edition": {
+    "articleId": "3188092",
+    "body": [
+      "SKT 에이닷올은 전화와 문자, 카카오 톡톡박사는 카카오톡에서 이용할 수 있다. KT 이음큐브는 전화와 TV에서도 이용할 수 있다.",
+      "에이닷올이 기차표 예매나 증명서 발급 같은 일을 대신할 때는 이용자의 승인과 본인 인증을 거친다.",
+      "12월 30일까지 국민체험단을 운영한다. 누구나 ‘모두의 AI 칭찬왕’에 유용한 활용 사례를 제안할 수 있다."
+    ],
+    "date": "2026-12-15",
+    "deck": "12월 15일 오전 10시부터 전화, 카카오톡, TV처럼 익숙한 곳에서 AI를 써 볼 수 있다.",
+    "editionNote": "일부 출처의 수신만 확인해 보관 자료와 함께 살펴봤다.",
+    "headline": "새 앱 없이 ‘모두의 AI’를 쓰려면",
+    "mode": "brief",
+    "posterUrl": "./media/2026-12-15/3188092.jpg",
+    "sourceDate": "2026-12-14",
+    "sourceLabel": "과학기술정보통신부",
+    "sourceUrl": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188092",
+    "subtitlesUrl": "./media/2026-12-15/3188092.vtt",
+    "videoSeconds": 38.5,
+    "videoUrl": "./media/2026-12-15/3188092.mp4"
+  },
+  "items": [
+    {
+      "feeds": [
+        "official",
+        "meetings"
+      ],
+      "first": "2026-12-15",
+      "source": "2026-12-14",
+      "title": "국민과 함께 만들어 가는 ‘모두의 AI’(약칭 “모두 아이”)가 여러분의 일상에 찾아옵니다",
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188092"
+    }
+  ],
+  "sample": true
+}

@@ -1,0 +1,68 @@
+{
+  "day": "2026-12-15",
+  "sourceFile": "4-A/editions/2026-12-15.json",
+  "sourceFileSHA256": "3a86baeb5fd11fffd1e52e9981f07320e28597925769bb35fc0ff180a0a14c0f",
+  "coverage": "partial",
+  "officialReceivedAt": "2026-12-15T07:20:05+09:00",
+  "editionCommittedAt": "2026-12-15T07:21:15+09:00",
+  "total": 50,
+  "firstSeen": 8,
+  "prior": 42,
+  "uniqueTitles": 7,
+  "selection": {
+    "field": "edition.sourceUrl",
+    "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188092",
+    "articleId": "3188092",
+    "headline": "새 앱 없이 ‘모두의 AI’를 쓰려면"
+  },
+  "items": [
+    {
+      "title": "국민 아이디어, 과학관 인공지능이 되다",
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188097",
+      "source": "2026-12-14",
+      "first": "2026-12-15"
+    },
+    {
+      "title": "국민 아이디어, 과학관 인공지능이 되다",
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188096",
+      "source": "2026-12-14",
+      "first": "2026-12-15"
+    },
+    {
+      "title": "2026년 11월 정보통신산업(ICT) 수출입 동향",
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188095",
+      "source": "2026-12-14",
+      "first": "2026-12-15"
+    },
+    {
+      "title": "대한민국, 아시아‧태평양 전기통신협의체(APT) 총회 부의장 진출, 아태지역 정보통신 주도력 강화",
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188094",
+      "source": "2026-12-14",
+      "first": "2026-12-15"
+    },
+    {
+      "title": "'26년 12월 ‘대한민국 엔지니어 상’ 수상자 선정",
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188093",
+      "source": "2026-12-14",
+      "first": "2026-12-15"
+    },
+    {
+      "title": "국민과 함께 만들어 가는 ‘모두의 AI’(약칭 “모두 아이”)가 여러분의 일상에 찾아옵니다",
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188092",
+      "source": "2026-12-14",
+      "first": "2026-12-15"
+    },
+    {
+      "title": "데이터와 클라우드로 여는 인공지능 혁신의 미래「2026 클라우드·데이터 진흥주간」 개막",
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188091",
+      "source": "2026-12-14",
+      "first": "2026-12-15"
+    },
+    {
+      "title": "오늘 밤, 한겨울 밤하늘 수놓을 별똥별 향연 쌍둥이 유성우",
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188090",
+      "source": "2026-12-14",
+      "first": "2026-12-15"
+    }
+  ]
+}

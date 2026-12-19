@@ -1,0 +1,60 @@
+{
+  "execution": "Node-RED real; text, image and Google mocked",
+  "events": [
+    {
+      "time": "2026-12-19T15:03:02+09:00",
+      "stage": "input"
+    },
+    {
+      "time": "2026-12-19T15:03:02+09:00",
+      "stage": "accepted"
+    },
+    {
+      "time": "2026-12-19T15:03:02+09:00",
+      "stage": "text"
+    },
+    {
+      "time": "2026-12-19T15:03:02+09:00",
+      "stage": "image"
+    },
+    {
+      "time": "2026-12-19T15:03:03+09:00",
+      "stage": "png"
+    },
+    {
+      "time": "2026-12-19T15:03:03+09:00",
+      "stage": "metadata"
+    },
+    {
+      "time": "2026-12-19T15:03:03+09:00",
+      "stage": "sheet"
+    },
+    {
+      "time": "2026-12-19T15:03:03+09:00",
+      "stage": "structure"
+    },
+    {
+      "time": "2026-12-19T15:03:03+09:00",
+      "stage": "range"
+    },
+    {
+      "time": "2026-12-19T15:03:03+09:00",
+      "stage": "batch"
+    },
+    {
+      "time": "2026-12-19T15:03:03+09:00",
+      "stage": "range"
+    },
+    {
+      "time": "2026-12-19T15:03:04+09:00",
+      "stage": "verified",
+      "cells": 28,
+      "drafts": 3,
+      "template_png": 1
+    }
+  ],
+  "input": "문장으로 특허를 찾기 전에 검색 결과에서 확인할 것",
+  "mode": "mock",
+  "externalGoogleWrites": 0,
+  "workflowSHA256": "1b4777eb5cda92d610783feb98e350e54936f829fb63475a802cb7089e88999e"
+}

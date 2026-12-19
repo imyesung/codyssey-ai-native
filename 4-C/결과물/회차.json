@@ -1,0 +1,77 @@
+{
+  "key": "e69c873c63f0d2cf31fdf45b7f11cb507d043af72406385d0e8218172c8b4f42",
+  "topic": "새 앱 없이 ‘모두의 AI’를 쓰려면",
+  "version": 2,
+  "tone": "A",
+  "platforms": {
+    "instagram": {
+      "tags": 10,
+      "captionChars": 104
+    },
+    "blog": {
+      "bodyChars": 761,
+      "headings": 3
+    },
+    "x": {
+      "chars": 85,
+      "weighted": 135,
+      "counter": "twitter-text 3.1.0"
+    }
+  },
+  "image": {
+    "width": 1254,
+    "height": 1254,
+    "format": "PNG"
+  },
+  "sha256": {
+    "ig": "62370769aeb6af89ea3dce20a95c4c114908f586b7e167b1f184f17bb5609c35",
+    "blog": "773b5b91bec878ae84bef87ad071881fe0ee7287d457c32bb97c9cb19095dbd7",
+    "x": "85487f36030440bf33bf54265d688bb1a627b50a00469b5f3c1512e91cc06558",
+    "png": "3ae7978b8513c9ff736633c979e1735dd3601c01d9b8133716932071f7f5c3f3"
+  },
+  "packetSHA256": "9371976a1289c398c92192ff2ceb1a1a835ffe190b3a8dd2f26321aafe2cdcaf",
+  "scope": "single writer, one persistent ledger",
+  "checks": {
+    "localMockTestsPassed": 30,
+    "realConnectorRun": true,
+    "textRequests": 2,
+    "imageRequests": 2,
+    "driveReadback": true,
+    "cellsCompared": 34,
+    "sameJobDuplicateGenerations": 0,
+    "sameJobDuplicateWrites": 0,
+    "responseLossTest": "local mock only",
+    "sharedReaderCheck": false,
+    "sheetScreenshot": false,
+    "sheetPrintHeader": true,
+    "staticFileTests": 9,
+    "modelConnection": "Qwen3.5 and DreamShaper local draft, ChatGPT and ImageGen via session bridge in revision",
+    "googleConnection": "Node-RED via session connector, single edition"
+  },
+  "source": {
+    "page": "https://imyesung.github.io/codyssey-ai-native/4-A/index.html?day=2026-12-15",
+    "date": "2026-12-15",
+    "sourceURL": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188092",
+    "sourceDate": "2026-12-14",
+    "articleId": "3188092",
+    "video": "https://imyesung.github.io/codyssey-ai-native/4-A/media/2026-12-15/3188092.mp4",
+    "videoSHA256": "73fb6b3cf21d9e9bc245598116d1357a4496cfb68262814fc68b6b295d4c6da1",
+    "subtitlesSHA256": "edd885f686abf85e47a0a1de7bb72ff64c95cf473ae0dbb84883896105112bdc",
+    "sourceSubtitlesSHA256": "4078a05ee652ece0597e84104fd99e89fa40fdf27be29b55f1142243a0ddf7fd",
+    "selection": "4-A edition",
+    "coverage": "partial",
+    "articleSHA256": "15635a4eb91b4f7332341df107a53d6bfcb807c73ecb9b2279e0b0f26d863609"
+  },
+  "editorial": {
+    "firstDraft": "Qwen3.5-4B",
+    "revision": "ChatGPT",
+    "draftPacketSHA256": "d0ecd78e2de137852804d2332d83735450b427d3ac464256b358835350456be2",
+    "draftBodyLength": 568,
+    "sameImage": false,
+    "firstCoverSHA256": "ba9569f05884752381324b30a9d600089761b4cdfabf9078ee0d80672d56f5f7",
+    "firstCoverModel": "DreamShaper 8 LCM",
+    "coverModel": "ChatGPT ImageGen",
+    "googleSavedVersion": 2,
+    "realGoogleRuns": 1
+  }
+}
