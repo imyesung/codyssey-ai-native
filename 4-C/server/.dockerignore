@@ -1,0 +1,9 @@
+.git
+**/__pycache__
+**/node_modules
+**/.env*
+**/client_secret*
+**/*credentials*
+**/*.pem
+**/*.key
+**/*.db

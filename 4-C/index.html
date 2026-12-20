@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; media-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; media-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; connect-src 'self' https://aigo-4c-render-test.onrender.com">
 <title>AIGO에서 원고까지, 12월 15일 / 코디세이 4-C</title>
 <style>*{box-sizing:border-box}
 :root{color-scheme:light;--ink:#000;--paper:#fff;--text:"Noto Serif CJK KR","Noto Serif KR",Batang,serif;--ui:Pretendard,"Noto Sans CJK KR","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
@@ -574,7 +574,24 @@ figcaption:has(.zoom-hint){display:block}.zoom-hint{display:block;margin-top:3px
 #wf-node-detail .jk-box{margin:8px 0 0}#wf-node-detail .jk-box pre{border:0}
 
 </style>
-</head>
+<style>
+body.deck #article-picker{display:none}
+#article-picker{margin:3.4rem 0;scroll-margin-top:1.4rem}
+#article-picker .ap-head{display:flex;align-items:end;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+#article-picker h2{margin:.3rem 0 0}
+#article-picker small,#article-picker .metadata{display:block;font:13px/1.45 system-ui;color:#444}
+#article-picker ul{padding:0;list-style:none;margin:1.15rem 0 0}
+#article-picker li{display:flex;gap:12px;align-items:center;min-height:66px;padding:8px 0;border-top:1px solid #ddd}
+#article-picker .slot{display:flex;gap:6px;min-width:94px;flex:none}#article-picker .slot:empty{display:none}
+#article-picker .slot button{width:44px;height:44px;padding:0;border-radius:5px;display:grid;place-items:center;background:#fff;border:1px solid #171717}
+#article-picker .slot .go{background:#075dd7;color:#fff;border-color:#075dd7}
+#article-picker .slot .back{color:#a62323;border-color:#a62323}
+#article-picker svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
+#article-picker button:focus-visible,#article-picker input:focus-visible{outline:2px solid #075dd7;outline-offset:3px}
+#article-picker button:disabled{opacity:.48;cursor:not-allowed}#article-picker .headline{font:600 16px/1.45 system-ui;overflow-wrap:anywhere}
+#article-lock:not([hidden]){display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:14px 0}#article-code{font:inherit;padding:6px 8px;max-width:100%}
+#article-output pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}#article-output img{width:min(100%,360px);height:auto}
+</style></head>
 <body>
 <a class="skip" href="#main">본문으로</a>
 <div class="wrap">
@@ -620,6 +637,130 @@ if(document.fullscreenEnabled&&document.documentElement.requestFullscreen){
 <div class="film-guide-links"><a href="https://www.korea.kr/multi/visualNewsView.do?newsId=148978086" target="_blank" rel="noopener noreferrer">과기정통부 이용 안내 ↗</a><a href="#movie" data-film-up>영상으로 돌아가기</a></div>
 </details>
 </section>
+<section id="article-picker" aria-labelledby="article-picker-title">
+<div class="ap-head"><div><small id="article-day"></small><h2 id="article-picker-title">받은 기사</h2></div><button type="button" id="article-toggle" aria-pressed="false" disabled>SNS 콘텐츠 제작</button></div>
+<label id="article-lock" hidden>평가용 실행 코드 <input id="article-code" type="password" autocomplete="off"></label>
+<ul id="article-items" aria-label="받은 기사"></ul>
+<p id="article-status" role="status"></p><div id="article-output"></div>
+</section>
+<script>
+(()=>{
+"use strict";
+let manifest={day:null,items:[]}, executionOrigin=null;
+
+const el=id=>document.getElementById(id),items=el("article-items"),toggle=el("article-toggle"),status=el("article-status"),output=el("article-output");
+let active=false,selected=null,busy=false;
+const art={"select":"<circle cx='12' cy='12' r='7'/>","go":"<path d='m5 12 4 4L19 6'/>","back":"<path d='M9 7l-5 5 5 5M4 12h11a4 4 0 0 1 4 4'/>"};
+function control(key,label,action){
+ const b=document.createElement("button");b.type="button";b.className=key;b.setAttribute("aria-label",label);b.title=label;
+ b.innerHTML="<svg viewBox='0 0 24 24' aria-hidden='true'>"+art[key]+"</svg>";
+ b.disabled=busy||(key==="go"&&!executionOrigin);b.onclick=action;return b;
+}
+function paint(){
+ toggle.disabled=busy||!manifest.items.length;toggle.setAttribute("aria-pressed",String(active));toggle.textContent=active?"선택 모드 닫기":"SNS 콘텐츠 제작";
+ el("article-lock").hidden=!active||!executionOrigin;
+ items.replaceChildren();
+ for(const row of manifest.items){
+  const li=document.createElement("li"),slot=document.createElement("span"),copy=document.createElement("span");
+  slot.className="slot";
+  if(active&&selected===row.id){
+   slot.append(control("go","선택한 기사로 진행",()=>run(row)),control("back","선택 취소",()=>choose(null,row.id)));
+  }else if(active){
+   const b=control("select","기사 선택: "+row.title,()=>choose(row.id,row.id));b.dataset.pick=row.id;slot.append(b);
+  }
+  const meta=document.createElement("span"), title=document.createElement("div");
+  meta.className="metadata";meta.textContent="원문 "+row.published;title.className="headline";title.textContent=row.title;copy.append(meta,title);li.append(slot,copy);items.append(li);
+ }
+}
+function choose(id,focusId){selected=id;paint();if(id)(items.querySelector(".go:not(:disabled)")||items.querySelector(".back"))?.focus();else [...items.querySelectorAll("[data-pick]")].find(b=>b.dataset.pick===focusId)?.focus();}
+function result(label,value){const s=document.createElement("section"),h=document.createElement("h2"),p=document.createElement("pre");h.textContent=label;p.textContent=value;s.append(h,p);output.append(s);}
+async function request(path,code,body){
+ const r=await fetch(new URL(path,executionOrigin),{method:body?"POST":"GET",cache:"no-store",credentials:"omit",redirect:"error",referrerPolicy:"no-referrer",signal:AbortSignal.timeout(15000),headers:{Authorization:"Bearer "+code,...(body?{"Content-Type":"application/json"}:{})},body:body?JSON.stringify(body):undefined});
+ if(!r.ok){throw Error(({401:"실행 코드가 맞지 않거나 만료됐어.",403:"실행 코드가 맞지 않거나 만료됐어.",409:"회차 상태를 확인해. 같은 요청은 다시 보내지 않았어.",400:"기사 수신일 또는 기사 번호가 맞지 않아."})[r.status]||"실행 API 응답을 확인하지 못했어.");}
+ return r;
+}
+async function run(row){
+ if(busy||row.id!==selected)return;
+ if(!executionOrigin||(!manifest.rehearsal&&manifest.day!==kstDay())){status.textContent="기사 날짜와 실행 연결을 확인해.";return;}
+ const code=el("article-code").value.trim();if(!/^[A-Za-z0-9_-]{20,120}$/.test(code)){status.textContent="평가용 실행 코드를 먼저 입력해.";el("article-code").focus();return;}
+ busy=true;paint();status.textContent="기사로 회차를 접수하는 중";
+ try{
+  const response=await request("/api/run",code,{article_id:row.id,collection_day:manifest.day});
+  if(response.status!==202)throw Error("회차 접수를 확인하지 못했어.");
+  const {job}=await response.json();
+  if(typeof job!=="string"||!(/^[0-9a-f]{48}$/).test(job))throw Error("회차 번호를 확인하지 못했어.");
+  el("article-code").value="";
+  const waitUntil=Date.now()+12*60*1000;
+  while(Date.now()<waitUntil){
+   const data=await (await request("/api/job/"+job,code)).json();status.textContent=data.status==="검수 대기"?"원고와 표지 검수 중. 확인이 끝나면 저장 결과를 보여 줘.":"회차 처리 중";
+   if(data.phase==="stopped")throw Error("회차가 멈췄어. 요청을 다시 보내지 않았어.");
+   if(data.phase==="done"){
+    for(const key of ["ig","blog","x"]){if(typeof data[key]!=="string"||!data[key].trim()||data[key].length>15000)throw Error("원고 응답 형식을 확인하지 못했어.");}
+    const cover=await request("/api/cover/"+job,code);
+    if(cover.headers.get("Content-Type")?.split(";")[0]!=="image/png")throw Error("표지가 PNG가 아니야.");
+    let bytes=0;const parts=[], reader=cover.body.getReader();
+    try{for(;;){const {done,value}=await reader.read();if(done)break;bytes+=value.length;if(bytes>8000000)throw Error("표지 파일이 너무 커.");parts.push(value);}}
+    finally{await reader.cancel().catch(()=>{});}
+    const src=URL.createObjectURL(new Blob(parts,{type:"image/png"})),png=new Image();
+    png.alt="선택한 기사의 대표 이미지";png.src=src;
+    try{await png.decode();}finally{URL.revokeObjectURL(src);}
+    output.replaceChildren();for(const [key,label] of [["ig","인스타그램"],["blog","블로그"],["x","X"]])result(label,data[key]);
+    output.append(png);
+    status.textContent="원고 3편과 표지 1장 저장을 확인했어.";
+    active=false;selected=null;return;
+   }
+   await new Promise(r=>setTimeout(r,3000));
+  }
+  status.textContent="처리가 늦어지고 있어. 요청을 다시 보내지 않았어.";
+ }catch(e){status.textContent=e.message;}
+ finally{busy=false;paint();}
+}
+toggle.onclick=()=>{active=!active;selected=null;status.textContent="";paint();if(active)items.querySelector(".select")?.focus();};
+function kstDay(){return new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());}
+async function read(path){const r=await fetch(path,{cache:"no-store",credentials:"omit",redirect:"error"});if(!r.ok)throw Error();return r.json();}
+async function load(){
+ if(location.protocol==="file:"){status.textContent="웹에서 열면 오늘 받은 기사를 볼 수 있어.";return;}
+ const today=kstDay(), archive=new URLSearchParams(location.search).get("rehearsal");
+ const date=/^\d{4}-\d{2}-\d{2}$/;
+ const day=archive&&date.test(archive)&&archive<today?archive:today;
+ function validate(m){
+  if(m.day!==day||!Array.isArray(m.items)||m.items.length>40)throw Error();
+  const ids=new Set();
+  for(const row of m.items){
+   if(!row||typeof row.id!=="string"||!(/^[A-Za-z0-9_-]{1,80}$/).test(row.id)||ids.has(row.id)||typeof row.title!=="string"||!row.title.trim()||row.title.length>200||typeof row.published!=="string"||!date.test(row.published)||row.published>m.day)throw Error();
+   ids.add(row.id);
+  }
+  return m;
+ }
+ let local=null;
+ try{if(day===today)local=validate(await read("./web/candidates.json"));}catch{}
+ try{
+   const config=await read("./web/config.json"), origin=config.execution_origin;
+   if(origin==="same-origin"&&["localhost","127.0.0.1","[::1]"].includes(location.hostname))executionOrigin=location.origin;
+   else if(origin==="https://aigo-4c-render-test.onrender.com")executionOrigin=origin;
+ }catch{}
+ let picked=local;
+ if(executionOrigin){
+  try{
+   const url=new URL("/api/candidates",executionOrigin);
+   if(day!==today)url.searchParams.set("day",day);
+   const r=await fetch(url,{cache:"no-store",credentials:"omit",redirect:"error",signal:AbortSignal.timeout(20000)});
+   if(!r.ok)throw Error();
+   const live=validate(await r.json());
+   if(live.rehearsal!==(day!==today))throw Error();
+   picked=live;
+  }catch{executionOrigin=null;}
+ }
+ if(!picked||!picked.items.length){status.textContent=day===today?"오늘 확인된 기사가 아직 없어.":"이 날짜에 열어 둔 보관 기사 시연이 없어.";return;}
+ manifest=picked;
+ el("article-day").textContent=day===today?day+" 수신 (KST)":day+" 보관 기사로 시연";
+ if(!executionOrigin)status.textContent="기사 목록 미리보기. 현재 실행 연결은 닫혀 있어.";
+ paint();
+}
+
+paint();void load();
+})();
+</script>
 <section id="outputs" class="slide" data-title="원고 3편">
 <h2 tabindex="-1">원고 3편</h2>
 <div class="outputs-layout">
@@ -1128,7 +1269,7 @@ image는 소식과 직접 관련된 생활 속 물건 두 가지가 한 장면�
 <section id="criteria" class="slide" data-title="미션 조건과 증거" aria-labelledby="criteria-title">
 <div class="eyebrow">세미나 C</div>
 <h2 id="criteria-title" tabindex="-1">평가 확인</h2>
-<table class="matrix audit-table evaluation-table"><thead><tr><th scope="col">평가 항목</th><th scope="col">상태</th><th scope="col">확인할 자료</th></tr></thead><tbody><tr><th scope="row">주제 입력과 워크플로우</th><td>흐름과 모의 실행 확인</td><td><a href="#flow">입력 폼, 구조 캡처, 단계 설명</a></td></tr><tr><th scope="row">플랫폼 원고 3편과 AI 대표 이미지</th><td>결과 확인</td><td><a href="#outputs">인스타그램, 블로그, X 원고</a><a href="#showcase">대표 이미지</a></td></tr><tr><th scope="row">프롬프트 수정</th><td>과정 기록 확인</td><td><a href="#revisions">초안에서 최종으로 바꾼 근거</a></td></tr><tr><th scope="row">협업 도구 저장</th><td>연결 앱 저장 확인</td><td><a href="#storage">12월 15일 저장 기록</a><span>16~19일 운영판에도 저장. 12월 19일 검수본으로 실제 저장 확인. 새 생성부터 이어지는 시험은 별도.</span></td></tr><tr><th scope="row">협업 화면과 읽기 권한</th><td>제출 전 보완</td><td><span>팀원 역할과 개인별 작업 요약을 실제 기록으로 보완. 시트는 비공개이며 평가자 열람은 아직 미설정.</span><a href="#storage">현재 저장 기록</a></td></tr><tr><th scope="row">코랩 세션 리포트</th><td>세션 후 채울 항목</td><td><span>실제 코랩이 끝난 뒤 원양식으로 별도 제출.</span></td></tr></tbody></table>
+<table class="matrix audit-table evaluation-table"><thead><tr><th scope="col">평가 항목</th><th scope="col">상태</th><th scope="col">확인할 자료</th></tr></thead><tbody><tr><th scope="row">주제 입력과 워크플로우</th><td>흐름과 모의 실행 확인</td><td><a href="#flow">입력 폼, 구조 캡처, 단계 설명</a></td></tr><tr><th scope="row">플랫폼 원고 3편과 AI 대표 이미지</th><td>결과 확인</td><td><a href="#outputs">인스타그램, 블로그, X 원고</a><a href="#showcase">대표 이미지</a></td></tr><tr><th scope="row">프롬프트 수정</th><td>과정 기록 확인</td><td><a href="#revisions">초안에서 최종으로 바꾼 근거</a></td></tr><tr><th scope="row">협업 도구 저장</th><td>연결 앱 저장 확인</td><td><a href="#storage">12월 15일 저장 기록</a><span>12월 19일에는 검수본을 실제로 저장했다. 12월 20일에는 Render 운영 서버에서 새 원고와 표지를 생성해 Google에 저장하고 다시 읽었다. 이 운영 경로는 위에서 설명한 로컬 Node-RED 흐름과 다르다.</span><a href="docs/운영검증.md">12월 20일 운영 기록</a></td></tr><tr><th scope="row">협업 화면과 읽기 권한</th><td>제출 전 보완</td><td><span>팀원 역할과 개인별 작업 요약을 실제 기록으로 보완. 시트는 비공개이며 평가자 열람은 아직 미설정.</span><a href="#storage">현재 저장 기록</a></td></tr><tr><th scope="row">코랩 세션 리포트</th><td>세션 후 채울 항목</td><td><span>실제 코랩이 끝난 뒤 원양식으로 별도 제출.</span></td></tr></tbody></table>
 
 
 </section>

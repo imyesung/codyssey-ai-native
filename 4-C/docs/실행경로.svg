@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="510" viewBox="0 100 1400 510" role="img" aria-labelledby="title desc">
+<title id="title">4-C 평가 당일 사용법</title><desc id="desc">브라우저에서 기사 한 건을 골라 실행한다. Node-RED가 NAITO에 요청하고, Render에서 검수한 원고와 표지를 비공개 Google에 저장하고 재조회한다.</desc>
+<defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10.15" markerHeight="10.15" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#171717"/></marker><marker id="bluehead" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10.15" markerHeight="10.15" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#075dd7"/></marker></defs>
+<style>
+text{font:15px 'Noto Sans CJK KR','Apple SD Gothic Neo',sans-serif;fill:#111}
+.k{font-size:14px;font-weight:700}.title{font-size:40px;font-weight:750;letter-spacing:-1px}.boundary{font-size:18px;font-weight:720}.title2{font-size:18px;font-weight:720}.help{font-size:13px;fill:#434343}.label{font-size:12px;fill:#434343}.mono{font:700 13px 'JetBrains Mono','SFMono-Regular',Consolas,monospace}.blue{fill:#075dd7;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}.white{fill:#fff}.selected{font-size:15px;font-weight:700}</style>
+<rect width="1400" height="658" fill="#fff"/>
+<rect x="32" y="123" width="254" height="462" rx="10" fill="#fff" stroke="#171717" stroke-dasharray="5 4"/>
+<rect x="412" y="123" width="596" height="462" rx="10" fill="#fff" stroke="#171717" stroke-dasharray="5 4"/>
+<rect x="1134" y="123" width="234" height="462" rx="10" fill="#fff" stroke="#171717" stroke-dasharray="5 4"/>
+<text x="50" y="153" class="boundary" text-anchor="start">Browser</text>
+<text x="432" y="153" class="boundary" text-anchor="start">Execution Environment</text>
+<text x="1152" y="153" class="boundary" text-anchor="start">External Services</text>
+<rect x="50" y="182" width="218" height="354" rx="7" fill="#fff" stroke="#171717" />
+<text x="67" y="212" class="title2" text-anchor="start">4-C Page</text>
+<text x="67" y="236" class="help" text-anchor="start">GitHub Pages</text>
+<text x="67" y="279" class="k" text-anchor="start">Received Articles</text>
+<rect x="67" y="294" width="182" height="38" rx="5" fill="#eef4ff" stroke="#075dd7" />
+<rect x="75" y="303" width="19" height="19" rx="3" fill="#075dd7" stroke="#075dd7" />
+<path d="m79 312 4 4 7-8" stroke="#fff" stroke-width="1.6" fill="none"/>
+<text x="103" y="318" class="selected" text-anchor="start">선택한 기사 1건</text>
+<text x="67" y="357" class="help" text-anchor="start">코드 입력 후 파란 체크</text>
+<text x="67" y="483" class="k" text-anchor="start">같은 화면에서 결과 확인</text>
+<text x="67" y="508" class="help" text-anchor="start">원고 3편과 표지 1장</text>
+<rect x="432" y="254" width="184" height="186" rx="7" fill="#fff" stroke="#171717" />
+<text x="448" y="285" class="title2" text-anchor="start">Execution API</text>
+<text x="448" y="313" class="help" text-anchor="start">Check the access code</text>
+<text x="448" y="334" class="help" text-anchor="start">Confirm the article ID</text>
+<text x="448" y="360" class="help" text-anchor="start">Issue a run ID</text>
+<text x="448" y="409" class="help" text-anchor="start">Return verified results</text>
+<rect x="640" y="178" width="348" height="235" rx="8" fill="#fff" stroke="#171717" stroke-width="1.5"/>
+<text x="658" y="206" class="title2" text-anchor="start">Node-RED</text>
+<rect x="658" y="222" width="310" height="70" rx="5" fill="#fff" stroke="#171717" />
+<text x="674" y="249" class="k" text-anchor="start">Draft Generation</text>
+<text x="674" y="272" class="help" text-anchor="start">Article text and platform rules</text>
+<rect x="658" y="321" width="310" height="70" rx="5" fill="#fff" stroke="#171717" />
+<text x="674" y="348" class="k" text-anchor="start">Cover Generation</text>
+<text x="674" y="371" class="help" text-anchor="start">Build the cover prompt</text>
+<rect x="658" y="445" width="310" height="70" rx="5" fill="#fff" stroke="#171717" />
+<text x="674" y="472" class="k" text-anchor="start">Review and Save</text>
+<text x="674" y="495" class="help" text-anchor="start">검수 후 저장하고 다시 읽어 대조</text>
+<rect x="1152" y="181" width="198" height="211" rx="7" fill="#fff" stroke="#171717" />
+<text x="1168" y="209" class="title2" text-anchor="start">NAITO</text>
+<rect x="1168" y="222" width="166" height="61" rx="5" fill="#fff" stroke="#171717" />
+<text x="1182" y="247" class="k" text-anchor="start">Text API</text>
+<text x="1182" y="269" class="help" text-anchor="start">Instagram, Blog, X</text>
+<rect x="1168" y="321" width="166" height="61" rx="5" fill="#fff" stroke="#171717" />
+<text x="1182" y="346" class="k" text-anchor="start">Image API</text>
+<text x="1182" y="368" class="help" text-anchor="start">One cover PNG</text>
+<rect x="1152" y="445" width="198" height="91" rx="7" fill="#fff" stroke="#171717" />
+<text x="1168" y="473" class="title2" text-anchor="start">Google Storage</text>
+<text x="1168" y="502" class="help" text-anchor="start">Private Sheets and Drive</text>
+<path d="M268 303 H432" fill="none" stroke="#075dd7" stroke-width="2.12"  marker-end="url(#bluehead)"/>
+<text x="350" y="291" class="mono blue" text-anchor="middle">POST /api/run</text>
+<path d="M268 387 H432" fill="none" stroke="#075dd7" stroke-width="2.12"  marker-end="url(#bluehead)"/>
+<text x="350" y="375" class="mono blue" text-anchor="middle">GET /api/job/:id</text>
+<path d="M432 414 H268" fill="none" stroke="#171717" stroke-width="2.12" stroke-dasharray="5 4" marker-end="url(#head)"/>
+<text x="350" y="437" class="label" text-anchor="middle">저장 확인 결과</text>
+<path d="M616 271 H625 Q632 271 632 264 V249 Q632 242 639 242 H658" fill="none" stroke="#171717" stroke-width="2.12"  marker-end="url(#head)"/>
+<path d="M813 292 V321" fill="none" stroke="#171717" stroke-width="2.12"  marker-end="url(#head)"/>
+<path d="M813 391 V445" fill="none" stroke="#171717" stroke-width="2.12"  marker-end="url(#head)"/>
+<path d="M968 239 H1168" fill="none" stroke="#075dd7" stroke-width="2.12"  marker-end="url(#bluehead)"/>
+<text x="1068" y="228" class="mono blue" text-anchor="middle">Text Request</text>
+<path d="M1168 264 H968" fill="none" stroke="#171717" stroke-width="2.12" stroke-dasharray="5 4" marker-end="url(#head)"/>
+<text x="1068" y="283" class="label" text-anchor="middle">Three drafts</text>
+<path d="M968 338 H1168" fill="none" stroke="#075dd7" stroke-width="2.12"  marker-end="url(#bluehead)"/>
+<text x="1068" y="327" class="mono blue" text-anchor="middle">Image Request</text>
+<path d="M1168 363 H968" fill="none" stroke="#171717" stroke-width="2.12" stroke-dasharray="5 4" marker-end="url(#head)"/>
+<text x="1068" y="382" class="label" text-anchor="middle">Cover PNG</text>
+<path d="M968 468 H1152" fill="none" stroke="#075dd7" stroke-width="2.12"  marker-end="url(#bluehead)"/>
+<text x="1060" y="456" class="mono blue" text-anchor="middle">Save Request</text>
+<path d="M1152 495 H968" fill="none" stroke="#171717" stroke-width="2.12" stroke-dasharray="5 4" marker-end="url(#head)"/>
+<text x="1060" y="514" class="label" text-anchor="middle">저장값 재조회</text>
+<path d="M658 491 H532 Q524 491 524 483 V440" fill="none" stroke="#171717" stroke-width="2.12" stroke-dasharray="5 4" marker-end="url(#head)"/>
+<text x="584" y="479" class="label" text-anchor="middle">검수된 결과</text>
+</svg>
