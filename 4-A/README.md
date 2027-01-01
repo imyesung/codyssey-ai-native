@@ -57,14 +57,27 @@
 
 월간 검토본은 원문 날짜가 해당 월인 자료를 주소별로 모읍니다. 일일 지면에 남은 확인 시각과 다음 달 이후에 받은 시각을 한국 시간으로 나눠 보여 줍니다. 예를 들어 1월에 찾아낸 12월 보도자료는 12월 수신 건수에 더하지 않습니다. 일일 기록이 없는 날은 수신량을 알 수 없습니다.
 
-12월호에 사용한 [월간 빌더](monthly/build.cjs)는 기존 일일 지면과 월이 끝난 뒤의 추가 수집 기록 한 개를 읽어 `aigo-monthly-v1` 검토본을 만듭니다. 여러 주의 기록을 자동으로 합치지는 않습니다. 원문 날짜는 `source_date`, 확인 시각은 `observations[].observed_at`, 검토본 생성 시각은 `generated_at`입니다. 발행 전이라 `published_on`은 `null`입니다. 일일 지면과 월간 검토본은 서로 다른 형식으로 검사합니다.
+12월호에 사용한 [월간 빌더](monthly/build.cjs)의 기본 입력은 기존 일일 지면과 월이 끝난 뒤의 추가 수집 기록 한 개입니다. 검토본 형식은 `aigo-monthly-v1`입니다. 원문 날짜는 `source_date`, 확인 시각은 `observations[].observed_at`, 검토본 생성 시각은 `generated_at`입니다. 발행 전이라 `published_on`은 `null`입니다. 일일 지면과 월간 검토본은 서로 다른 형식으로 검사합니다.
 
 4-A 폴더에서 Node.js 22로 `node monthly/build.cjs 2026-12 ~/aigo-private/run-001/manifest.json ~/aigo-private/2026-12.json`처럼 실행합니다. 출력은 저장소 밖의 새 파일로 제한합니다. `python3 -m http.server 8000 --bind 127.0.0.1`로 4-A만 열고 `http://127.0.0.1:8000/index.html?review`에서 검토 파일을 선택합니다. 브라우저가 파일을 직접 읽으며 서버에 전송하지 않습니다.
+
+## Weekly review
+
+2027년 1월호부터 주간 기록을 합칠 때는 `--weekly` 사용. 4-A 폴더에서 실행. `ARCHIVE`는 검증한 비공개 보관처, `REVIEW`는 Git 저장소 밖의 비공개 출력 폴더.
+
+```sh
+node monthly/build.cjs --weekly 2027-01 "$ARCHIVE"/snapshots/*/manifest.json "$REVIEW"/2027-01.json
+```
+
+- 출력은 발행 전 검토용 `aigo-weekly-review-v1` JSON. 기존 `?review`용 파일과 별도. 새 파일만 생성. 공개 지면, 일일 기록, 영상 변경 없음.
+- 원문 날짜로 월을 정하고 같은 주소는 한 건으로 집계. 여러 번 받은 원문은 `observations`에 확인 시각, 수신 경로, 당시 제목 보존. 한국 시간 기준 해당 월에 확인한 건은 `in_month`, 월이 끝난 뒤에만 확인한 건은 `later_only`.
+- `coverage.runs`에서 수집별 출처 상태, 실제 수신 건수와 대기 건수 확인. 실패 시 `count`는 `null`, 부분 수신 시 `received`에 실제 건수 기록. `coverage.json`이 있으면 원본 SHA-256과 수집 상태 대조.
+- `missing_weeks`는 일요일 07:17 KST가 지났지만 해당 주 기록이 없는 경우. `upcoming_weeks`는 수집 예정. `possible_gap`은 공식 RSS 50건 이상이 직전 성공 기록과 하나도 겹치지 않는 경우. 누락 건수는 미상.
 
 ## 로컬 검증
 
 - `python3 -B -m unittest discover -s tests -v`로 수집 실패, 중복, 다음 실행의 대기 목록과 진단 워크플로를 검사합니다.
-- `node --test monthly/test.cjs`로 기존 일일 기록과 월간 검토본의 날짜, 출처와 집계를 대조합니다.
+- `node --test monthly/test.cjs monthly/weekly.test.cjs`로 기존 일일 기록과 월간 검토본의 날짜, 출처와 집계를 대조합니다.
 - `node tests/monthly-public.cjs`로 Chrome에서 한국 시간 기준 발행일, 12월호 본문과 원문 링크, 검토본과 공개본의 구분을 확인합니다.
 - Chrome과 Playwright가 있는 환경에서 `node tests/daily.cjs`로 최근 지면, 영상, 글 전용 화면, 목록 복귀와 로고 위치를 확인합니다. `today.json`을 읽을 수 없으면 보관 목록의 가장 최근 날짜와 지면 날짜가 같은지 검사한 뒤 표시합니다.
 
