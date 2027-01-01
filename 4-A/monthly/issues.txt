@@ -1,0 +1,9 @@
+---
+layout: null
+---
+{% for file in site.static_files -%}
+{% assign expected = '/4-A/monthly/' | append: file.name -%}
+{% if file.path == expected and file.extname == '.json' and file.basename.size == 7 -%}
+{{ file.basename }}
+{% endif -%}
+{% endfor -%}
