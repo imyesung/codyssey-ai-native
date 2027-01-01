@@ -1,0 +1,78 @@
+name: AIGO personal RSS check
+"on":
+  push:
+    branches: [test/aigo-rss-network-20270101]
+    paths: [.github/workflows/aigo-rss-full-check.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    if: >-
+      github.repository == 'imyesung/codyssey-ai-native' &&
+      github.event.repository.visibility == 'public' &&
+      github.event.before == 'd2ab9cfca8d42afacea60c9185eb023af53a877a' &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /4-A/reader/
+      - name: Validate the private snapshot in runner temp
+        shell: python3 -I -B {0}
+        run: |
+          import contextlib
+          import hashlib
+          import json
+          import os
+          import sys
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+
+          def verify():
+              sys.path.insert(0, str(Path("4-A/reader").resolve()))
+              import collect
+              os.umask(0o077)
+              root = Path(os.environ["RUNNER_TEMP"]) / "aigo-capture"
+              snapshot = collect.collect(root)
+              report = snapshot["council"]
+              personal = snapshot["personal"]
+              official = snapshot["official"]
+              requests = snapshot["requests"]
+              details = [r for r in requests if "/operation/" in r["url"]]
+              feed = root / "rss/personal.xml"
+              entries = ET.parse(feed).findall("./channel/item") if feed.exists() else []
+              links = {item.findtext("link") for item in entries}
+              expected = {row["url"] for row in snapshot["items"] if "meetings" in row["feeds"]}
+              minutes = [row["minute"] for row in snapshot["items"] if "minute" in row]
+              receipts = requests + minutes + [personal]
+              intact = all("path" in r and hashlib.sha256((root / r["path"]).read_bytes()).hexdigest()
+                           == r["sha256"] for r in receipts)
+              ok = (intact and all(r["status"] == 200 and not r["error"] for r in requests)
+                    and official["state"] == report["state"] == personal["state"] == "ok"
+                    and links == expected and len(links) == len(entries) == personal["count"]
+                    and len(minutes) == report["count"] and len(minutes) > 0
+                    and len(entries) == len(minutes) + official["ai_titles"]
+                    and len(details) == len(minutes) + report["skipped"]
+                    and len({i.findtext("guid") for i in entries}) == len(entries))
+              return dict(full_personal_feed_validated=ok,
+                          official=official["count"], ai_titles=official.get("ai_titles"),
+                          details=len(details), details_ok=sum(r["status"] == 200 for r in details),
+                          minutes=report["count"], skipped=report["skipped"],
+                          pending=len(report["pending"]), personal=personal["count"],
+                          unique_sources=len(snapshot["items"]), hashes_verified=intact,
+                          official_sha256=requests[0].get("sha256"),
+                          personal_sha256=personal.get("sha256"))
+
+          # Only aggregate results may reach the public log, even on an exception.
+          with open(os.devnull, "w") as sink, contextlib.redirect_stdout(sink), contextlib.redirect_stderr(sink):
+              try:
+                  result = verify()
+              except Exception:
+                  result = dict(full_personal_feed_validated=False)
+          print(json.dumps(result))
+          raise SystemExit(0 if result["full_personal_feed_validated"] else 1)
