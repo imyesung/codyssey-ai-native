@@ -1,0 +1,114 @@
+name: AIGO RSS network check
+"on":
+  push:
+    branches: [test/aigo-rss-network-20270101]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    # Do not probe on branch updates, re-creation, forks or re-runs.
+    if: >-
+      github.repository == 'imyesung/codyssey-ai-native' &&
+      github.event.repository.visibility == 'public' &&
+      github.event.created && !github.event.deleted &&
+      github.run_number == '1' && github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Check MSIT RSS and council discovery without storing responses
+        shell: python3 -I {0}
+        run: |
+          import hashlib
+          import json
+          import re
+          import time
+          from datetime import date
+          from urllib.error import HTTPError
+          from urllib.parse import parse_qs, urlsplit
+          from urllib.request import HTTPRedirectHandler, Request, build_opener
+          from urllib.robotparser import RobotFileParser
+          from xml.etree import ElementTree
+
+          AGENT = "PersonalMeetingReader"
+          LIMIT = 4 * 1024 * 1024
+          MSIT = "https://www.msit.go.kr/user/rss/rss.do?bbsSeqNo=94"
+          COUNCIL = "https://www.aikorea.go.kr"
+
+          class NoRedirect(HTTPRedirectHandler):
+              def redirect_request(self, *args):
+                  return None
+
+          opener = build_opener(NoRedirect())
+
+          def get(source, url, accept):
+              start = time.monotonic()
+              stats = dict(source=source, status=None)
+              try:
+                  request = Request(url, headers={"User-Agent": AGENT, "Accept": accept})
+                  try:
+                      response = opener.open(request, timeout=18)
+                  except HTTPError as error:
+                      response = error
+                  with response:
+                      stats["status"] = response.status
+                      body = response.read(LIMIT + 1)
+                      stats["bytes_read"] = len(body)
+                      if response.status != 200 or len(body) > LIMIT:
+                          raise ValueError()
+                      if int(response.headers.get("Content-Length", len(body))) != len(body):
+                          raise ValueError()
+                      stats["sha256"] = hashlib.sha256(body).hexdigest()
+                      return body
+              finally:
+                  stats["seconds"] = round(time.monotonic() - start, 3)
+                  print(json.dumps(stats), flush=True)
+
+          def ministry():
+              body = get("msit", MSIT, "application/rss+xml, application/xml, text/xml")
+              root = ElementTree.fromstring(body)
+              items = root.findall("./channel/item")
+              if root.tag != "rss" or not items:
+                  raise ValueError()
+              ids = set()
+              for item in items:
+                  link = urlsplit(item.findtext("link", "").strip())
+                  nums = parse_qs(link.query, keep_blank_values=True).get("nttSeqNo", [])
+                  if (link.scheme != "https" or link.netloc != "www.msit.go.kr"
+                          or len(nums) != 1 or not nums[0].isdigit()
+                          or not item.findtext("title", "").strip()):
+                      raise ValueError()
+                  date.fromisoformat(item.findtext("pubDate", "").strip().replace(".", "-"))
+                  ids.add(nums[0])
+              return dict(rss_items=len(items), unique_ids=len(ids))
+
+          def council():
+              raw = get("council_robots", COUNCIL + "/robots.txt", "text/plain")
+              rules = raw.decode("utf-8-sig").splitlines()
+              policy = RobotFileParser()
+              policy.parse(rules)
+              home = COUNCIL + "/web/main.do"
+              if not any(re.match(r"(?i)^\s*user-agent\s*:", line) for line in rules):
+                  raise ValueError()
+              if not policy.can_fetch(AGENT, home):
+                  raise PermissionError()
+              data = json.loads(get("council_home", home, "application/json"))
+              pattern = r"/operation/meeting_(?:all|caio|operation|sub)_view\.html\?num=[1-9]\d{0,9}"
+              refs = {row["url"] for rows in data["mainData"].values() if isinstance(rows, list)
+                      for row in rows if isinstance(row, dict) and re.fullmatch(pattern, row.get("url", ""))}
+              if not refs:
+                  raise ValueError()
+              return dict(meeting_links_discovered=len(refs))
+
+          def probe(check):
+              try:
+                  return dict(ok=True, **check())
+              except Exception as error:
+                  # Keep each result independent. Never log server-controlled strings.
+                  return dict(ok=False, error=type(error).__name__)
+
+          msit = probe(ministry)
+          index = probe(council)
+          print(json.dumps(dict(msit=msit, council_index=index, full_personal_feed_validated=False)))
+          raise SystemExit(0 if msit["ok"] and index["ok"] else 1)

@@ -33,6 +33,16 @@
 
 `manifest.json`에는 원문 날짜, 확인 시각, 응답 상태와 SHA-256을 남깁니다. 원본 응답은 `raw/`, 회의록은 `minutes/`, 개인 RSS는 `rss/personal.xml`에 둡니다. 수집이 불완전하면 종료 코드는 1이고 해당 건수는 `null`입니다. 일부만 받았을 때는 `received`로 확인한 수를 따로 표시합니다. 양쪽 모두 실패하면 빈 RSS를 만들지 않습니다. 일일 지면과 영상은 바뀌지 않습니다.
 
+## GitHub Actions 접속 확인
+
+[진단 워크플로](../.github/workflows/aigo-rss-network-check.yml)는 공개 저장소에서 `test/aigo-rss-network-20270101` 브랜치를 만드는 첫 push에만 동작합니다. 저장소 읽기 권한과 표준 Ubuntu 러너를 쓰며 제한 시간은 3분입니다. 코드를 내려받거나 원문과 상태 파일을 올리는 단계는 없습니다.
+
+과기정통부 RSS와 위원회 robots.txt, 목록 JSON을 확인합니다. 응답 상태, 크기, 소요 시간, 해시, 항목 수와 오류 종류만 기록합니다. 위원회 상세와 개인 RSS 전체는 별도로 확인해야 합니다. 같은 요청 헤더를 보내도 실행 환경에 따라 결과가 달라질 수 있습니다.
+
+공개 저장소의 표준 러너는 [GitHub 무료 사용 범위](https://docs.github.com/en/billing/concepts/product-billing/github-actions)에 들어갑니다. [러너 실행 환경](https://docs.github.com/en/actions/concepts/runners/github-hosted-runners)은 작업마다 새로 만들어집니다. [공개 저장소의 아티팩트](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts)는 읽기 권한이 있으면 내려받을 수 있고 보관 기간이 지나면 만료됩니다.
+
+정기 실행은 설정하지 않았습니다. 진단 성공 후 비공개 저장소의 접근 권한과 비용, 보관 기간을 정하고 승인을 받아야 합니다. 그때 직전 수집 기록을 읽어 대기 목록을 이어 가고, 이번 응답과 검증한 기록을 새 경로에 함께 저장합니다. 수집과 지면 발행은 분리합니다.
+
 ## 원문과 화면 설계 참고
 
 - 원문: [동지 팥티 보도자료](https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188088), [국가인공지능전략위원회 회의록](https://www.aikorea.go.kr/operation/meeting_sub_view.html?num=1171).
