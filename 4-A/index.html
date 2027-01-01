@@ -78,16 +78,50 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
 .resource-index [hidden]{display:none}
 #editions:target h2,#videos:target h2{color:var(--green)}
 #info{color:var(--muted);padding:16px 0}
+#latest-month{display:flex;align-items:center;gap:8px 18px;min-height:50px;padding:8px 0;border-block:1px solid #ccd7d0;text-decoration:none}
+#latest-month strong{font:700 1.1rem/1.5 var(--serif);letter-spacing:-.035em}
+#latest-month .action{margin-left:auto;min-height:0;white-space:nowrap}
+#latest-month:hover strong,#latest-month:focus-visible strong{text-decoration:underline}
+#month-feature{margin:0 0 34px;border-bottom:1px solid #ccd7d0}
+#month-feature .edition-deck{max-width:44em;margin-bottom:32px}
+.month-chapter{display:grid;grid-template-columns:minmax(0,58fr) minmax(0,35fr);column-gap:7%;border-top:1px solid #ccd7d0;padding:30px 0 24px}
+.month-chapter h2{font-size:clamp(1.45rem,2.2vw,1.85rem)}
+.month-chapter p{line-height:1.82;margin-top:12px;letter-spacing:-.015em}
+.month-chapter header p{font-size:clamp(1rem,1.32vw,1.1rem)}
+.month-chapter article+article{margin-top:22px}
+.month-chapter article p{margin-top:4px}
+.month-chapter .meta{display:flex;flex-wrap:wrap;gap:0 14px;align-items:center;font-size:.87rem}
+.month-chapter .meta a{display:inline-flex;align-items:center;min-height:44px;color:var(--green)}
+.month-chapter h3{font-size:clamp(1.18rem,1.7vw,1.4rem);line-height:1.5;text-wrap:pretty}
+.month-chapter h3 a{display:inline-block;min-height:44px;text-decoration-thickness:1px}
+.month-chapter h3 a:hover,.month-chapter h3 a:focus-visible{text-decoration-thickness:2px}
+@media(max-width:720px){
+ #latest-month{display:grid;grid-template-columns:1fr auto;gap:3px 10px}
+ #latest-month strong{grid-area:2/1/3/3;font-size:1rem}
+ #latest-month .tag,#latest-month .action{font-size:.85rem}
+ .month-chapter{grid-template-columns:1fr;gap:20px;padding:22px 0 15px}
+ .month-chapter article+article{margin-top:14px}
+ #month-feature .edition-deck{margin-bottom:22px}
+}
+#monthly{margin:20px 0 44px}
+#monthly .lead{padding-bottom:20px}
+#monthly details{margin:0 0 26px;color:var(--muted);font-size:.93rem}
+#monthly summary{color:var(--green);font-weight:700}
+#monthly .small{margin-bottom:18px}
+#monthly input[type=file]{max-width:100%}
+#monthly .row .tag{margin-right:0}
+#month-content{margin-bottom:32px}
 @media(max-width:850px){.lead{grid-template-columns:minmax(0,1fr);gap:24px;padding:20px 0 34px}
 .lead>*{width:min(100%,520px)}.list{grid-template-columns:1fr;row-gap:25px}.row h3{font-size:1.34rem}}
-@media(max-width:720px){.wrap{width:calc(100% - 44px)}.mast{min-height:66px;gap:10px}.brand{font-size:44px}.imprint{display:none}.mast nav{gap:14px;font-size:.83rem}
+/* Keep the wordmark aligned with the article reader on return. */
+@media(max-width:720px){.wrap{width:calc(100% - 44px)}.mast{min-height:69px;gap:8px}.brand{font-size:42px;white-space:nowrap}.imprint{display:none}.mast nav{gap:14px;font-size:.83rem}
 .lead{padding:14px 0 30px;gap:24px}.dateline{margin-bottom:16px}
 .measures dt{font-size:.92rem}.measures dd{font-size:1.15rem;margin-top:5px}.measures .digits{font-size:2.2rem}
 .receipt table{font-size:.92rem}.receipt th,.receipt td{padding:5px 0}.receipt thead th{font-size:.8rem}
 .tools{gap:13px;margin-bottom:8px}#source-note{margin-bottom:18px}.filters{width:100%;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.1fr)}
 .filters input,.filters select{width:100%}.filters select{padding-left:7px}
 .row h3{font-size:1.18rem}.meta span+span{margin-left:9px}}
-@media(max-width:365px){.wrap{width:calc(100% - 32px)}.mast nav{font-size:.78rem}.filters{font-size:.9rem}.row .meta{font-size:.77rem}
+@media(max-width:365px){.wrap{width:calc(100% - 32px)}.mast{min-height:56px}.brand{font-size:36px;align-self:flex-start;margin-top:12px}.mast nav{font-size:.78rem;gap:10px}.filters{font-size:.9rem}.row .meta{font-size:.77rem}
 .receipt table{font-size:.86rem}.receipt thead th{font-size:.77rem}.measures dt{font-size:.87rem}.zone{font-size:.73rem}}
 /* A single dated edition. The clip and the article always share their source. */
 #edition-story{margin:22px 0 30px;scroll-margin-top:16px}
@@ -134,6 +168,34 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
 <header class="wrap mast"><a href="#top" class="brand" aria-label="AIGO 맨 위로">AIGO</a><span class="imprint">안건 읽기</span>
 <nav aria-label="지면"><a id="jump" href="#items">원문</a><a href="#editions">보관 지면</a><a href="#videos">영상</a></nav></header>
 <main class="wrap">
+<a id="latest-month" href="./index.html?month=2026-12" hidden>
+<span class="tag">월간 최신호 · 2026년 12월</span>
+<strong>특허 검색창에 기술 이름 대신 동작을 쓴다면</strong>
+<span class="action">읽기 <span aria-hidden="true">→</span></span>
+</a>
+<template id="month-template">
+<section id="monthly" aria-labelledby="month-title">
+<div class="edition-heading">
+<p class="edition-stamp"><span class="tag">월간 검토본 · 미발행</span><a href="./index.html">최근 발행 지면</a></p>
+<h1 id="month-title">월간 원문 검토</h1>
+</div>
+<p id="month-status" role="status"></p>
+<div id="month-feature" hidden></div>
+<div id="month-content" hidden>
+<div class="lead"><dl id="month-counts" class="measures"></dl><p id="month-coverage"></p></div>
+<details><summary>일일 기록과 수집 상태</summary><div id="month-days"></div></details>
+<div class="tools" id="month-list" tabindex="-1">
+<h2 id="month-total" aria-live="polite"></h2>
+<div class="filters">
+<select id="month-scope" aria-label="확인 시점"><option value="all">전체 원문</option><option value="daily_archive">당시 확인</option><option value="later_capture_only">나중에 확인</option></select>
+<input id="month-q" type="search" aria-label="월간 제목 검색" placeholder="제목 검색" autocomplete="off">
+</div></div>
+<p class="small">원문 날짜는 발행처 기준입니다. 확인 날짜는 수집 기록에 남은 한국 시각 기준입니다. 제목을 누르면 새 탭에서 원문이 열립니다.</p>
+<ol class="list" id="month-rows" aria-labelledby="month-total"></ol>
+</div>
+<label>검토 파일 선택 <input type="file" id="month-file" accept=".json,application/json"></label>
+</section>
+</template>
 <section id="edition-story" aria-labelledby="featured-story" hidden></section>
 <section class="lead" aria-labelledby="date"><div aria-live="polite">
 <div class="dateline"><h1 id="date">오늘의 안건</h1><span class="zone" id="checked">KST</span></div>
@@ -182,6 +244,7 @@ const clockKST=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',
 const longDay=day=>new Intl.DateTimeFormat('ko-KR',{dateStyle:'full',timeZone:'Asia/Seoul'}).format(new Date(day+'T00:00:00+09:00'));
 let data=null,current='',lastRead=0,busy=false,featuredSource=null;
 const archiveDay=new URLSearchParams(location.search).get('day');
+const issueMonth=archiveDay===null?new URLSearchParams(location.search).get('month'):null;
 function validDate(value){
  if(typeof value!=='string'||!/^\d{4}-\d\d-\d\d$/.test(value))return false;
  const t=Date.parse(value+'T00:00:00Z');
@@ -297,6 +360,12 @@ async function fetchJSON(path){
  if(!response.ok)throw Error();
  return response.json();
 }
+// The index and the current edition may finish loading in either order.
+let videoLinks=[];
+function syncVideoIndex(){
+ for(const li of videoLinks)li.remove();
+ $('today-video-link').after(...videoLinks.filter(li=>li.querySelector('time').dateTime!==current));
+}
 async function loadIndex(){
  if(!/^https?:$/.test(location.protocol))return;
  try{
@@ -313,10 +382,11 @@ async function loadIndex(){
     li.append(when,a);container.append(li);
    };
    add(links,'',m.headline);
-   if(m.date!==current&&(m.hasVideo===true||m.videoSeconds>0))add(clips,'#featured-video',m.headline);
+   if(m.hasVideo===true||m.videoSeconds>0)add(clips,'#featured-video',m.headline);
   }
   $('editions').querySelector('ul').prepend(links);
-  $('today-video-link').after(clips);
+  videoLinks=[...clips.children];syncVideoIndex();
+  return seen.values().next().value;
  }catch{} // Static links still work on legacy deployments.
 }
 async function loadArchive(){
@@ -374,6 +444,108 @@ function check(d){
  }
  return d;
 }
+// A monthly draft cannot stand in for a daily receipt, even when its source dates match.
+function monthDays(month){
+ if(typeof month!=='string'||!validDate(month+'-01'))throw Error('월 형식 오류');
+ const days=[];
+ for(let n=1;n<=31;n++){
+  const day=month+'-'+String(n).padStart(2,'0');
+  if(validDate(day))days.push(day);
+ }
+ return days;
+}
+function observedDay(stamp){
+ if(typeof stamp!=='string'||!validDate(stamp.slice(0,10))||
+    !/^\d{4}-\d\d-\d\dT(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/.test(stamp))throw Error('확인 시각 오류');
+ return fmt.format(Date.parse(stamp));
+}
+function checkMonthly(d){
+ if(d.schema!=='aigo-monthly-v1'||d.published_on!==null||!Array.isArray(d.items))throw Error('월간 검토본 형식 오류');
+ observedDay(d.generated_at);
+ const days=monthDays(d.month),{daily_received:daily,without_daily_archive:missing,supplement}=d.coverage;
+ const absent=days.filter(day=>!Object.hasOwn(daily,day));
+ if(!Array.isArray(missing)||missing.length!==absent.length||missing.some((x,i)=>x!==absent[i]))throw Error('보관 날짜 누락');
+ const count=n=>Number.isInteger(n)&&n>=0;
+ for(const [day,sources] of Object.entries(daily)){
+  if(!days.includes(day))throw Error('보관 날짜 오류');
+  for(const key of keys){
+   const {state,at,count:n}=sources[key];
+   if(['ok','partial'].includes(state)){
+    if(!count(n)||observedDay(at)!==day)throw Error('일일 수신 기록 오류');
+   }else if(!['unrun','failed','rollover'].includes(state)||n!==null)throw Error('일일 상태 오류');
+  }
+ }
+ for(const key of ['official','personal','council']){
+  const {state,count:n,received}=supplement[key];
+  if(!['ok','partial','failed'].includes(state)||(state==='ok'?!count(n):n!==null)||
+     (state==='partial'?!count(received):received!==undefined))throw Error('추가 수집 상태 오류');
+ }
+ if(supplement.pending!==null&&!count(supplement.pending))throw Error('대기 건수 오류');
+ const seen=new Set(),supplementDays=new Set();
+ let historical=0;
+ for(const a of d.items){
+  if(typeof a.url!=='string'||!/^https:\/\/www\.(msit\.go\.kr\/bbs\/view\.do\?sCode=user&bbsSeqNo=94&nttSeqNo=\d+|aikorea\.go\.kr\/operation\/meeting_(sub|all|operation|caio)_view\.html\?num=\d+)$/.test(a.url)||
+     seen.has(a.url)||typeof a.title!=='string'||!a.title.trim()||!days.includes(a.source_date)||
+     !Array.isArray(a.observations)||!a.observations.length)throw Error('원문 오류');
+  seen.add(a.url);
+  let archived=false;
+  for(const o of a.observations){
+   const day=observedDay(o.observed_at);
+   if(day<a.source_date||Date.parse(o.observed_at)>Date.parse(d.generated_at)||!keys.includes(o.feed)||
+      o.feed==='official'&&a.url.includes('aikorea.go.kr'))throw Error('확인 기록 오류');
+   if(o.kind==='daily_archive'){
+    const feed=daily[day]?.[o.feed];
+    if(day!==o.archive_day||feed?.at!==o.observed_at||!['ok','partial'].includes(feed.state)||!feed.count||
+       !validDate(a.first_recorded)||a.first_recorded>day)throw Error('일일 기록 불일치');
+    archived=true;
+   }else{
+    const source=supplement[o.feed==='official'?'official':'personal'];
+    if(o.kind!=='later_capture'||'archive_day' in o||day<=days.at(-1)||!(source.count??source.received))throw Error('추가 확인 날짜 오류');
+    supplementDays.add(day);
+   }
+  }
+  if(archived)historical++;
+  if(a.category!==(archived?'daily_archive':'later_capture_only')||!archived&&a.first_recorded!==null)throw Error('확인 구분 오류');
+ }
+ if(d.counts.unique!==seen.size||d.counts.daily_archive!==historical||
+    d.counts.later_capture_only!==seen.size-historical||JSON.stringify([...supplementDays].sort())!==JSON.stringify(supplement.days))throw Error('집계 오류');
+ return d;
+}
+function checkPublicMonth(d,month){
+ const days=monthDays(month);
+ const publication=new Date(Date.parse(days.at(-1)+'T00:00:00Z')+86400000).toISOString().slice(0,10);
+ const ordered=(dates,allowed)=>Array.isArray(dates)&&dates.every((day,i)=>allowed(day)&&(!i||day>dates[i-1]));
+ const hasText=s=>typeof s==='string'&&s.trim();
+ if(d.schema!=='aigo-public-monthly-v1'||d.month!==month||d.published_on!==publication||
+    !hasText(d.headline)||!hasText(d.intro)||!Array.isArray(d.sections)||!d.sections.length||!Array.isArray(d.items))throw Error('월간 지면 형식 오류');
+ const {archive_days:archive,without_daily_archive:missing,official_failed_days:failed,personal_partial_days:partial}=d.coverage;
+ if(!ordered(archive,day=>days.includes(day))||!ordered(missing,day=>days.includes(day)&&!archive.includes(day))||
+    archive.length+missing.length!==days.length||!ordered(failed,day=>archive.includes(day))||
+    !ordered(partial,day=>archive.includes(day)))throw Error('월간 수집 범위 오류');
+ const sources=new Map(),editions=new Set();
+ let historical=0;
+ for(const a of d.items){
+  if(typeof a.url!=='string'||!/^https:\/\/www\.(msit\.go\.kr\/bbs\/view\.do\?sCode=user&bbsSeqNo=94&nttSeqNo=\d+|aikorea\.go\.kr\/operation\/meeting_(sub|all|operation|caio)_view\.html\?num=\d+)$/.test(a.url)||
+     sources.has(a.url)||!hasText(a.title)||!days.includes(a.source_date)||
+     !ordered(a.checked_on,day=>validDate(day)&&day>=a.source_date&&day<=d.published_on&&(archive.includes(day)||day>days.at(-1)))||
+     !a.checked_on.length)throw Error('월간 원문 오류');
+  const prior=archive.includes(a.checked_on[0]);
+  if(a.category!==(prior?'daily_archive':'later_capture_only'))throw Error('원문 확인 날짜 오류');
+  if(prior)historical++;
+  sources.set(a.url,a.source_date);
+ }
+ if(d.counts.unique!==sources.size||d.counts.daily_archive!==historical||
+    d.counts.later_capture_only!==sources.size-historical)throw Error('월간 원문 집계 오류');
+ for(const section of d.sections){
+  if(!hasText(section.heading)||!hasText(section.body)||!Array.isArray(section.articles)||!section.articles.length)throw Error('월간 본문 오류');
+  for(const a of section.articles){
+   if(!archive.includes(a.day)||editions.has(a.day)||!hasText(a.headline)||!hasText(a.deck)||
+      !sources.has(a.url)||sources.get(a.url)!==a.source_date||a.source_date>a.day)throw Error('월간 지면 연결 오류');
+   editions.add(a.day);
+  }
+ }
+ return d;
+}
 function outgoing(url){const a=el('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
 // Canonical source URL, route, title and summary from the dated archive.
 const archiveArticles=new Map([["https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188088",["#second","국립과천과학관 동지 팥티","동지 팥티는 12월 19일, 20일, 22일에 열린다. AI로 새해 소망을 노래로 만드는 체험은 20일과 22일에 열린다."]],["https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188085",["#story","DDP 전국민 AI 페스티벌 관람 안내","12월 12일 DDP 주간 전시는 현장에서 등록할 수 있었다. 오후 3시 쿠킹 배틀은 별도 사전 신청이 필요했다."]],["https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188077",[null,"지역이 그리는 인공지능 전환, 5극3특 균형성장 이끈다","지역별 인공지능 전환 사업의 성과를 나누고 다음 해 권역별 연구개발 방향을 논의했다."]],["https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188075",[null,"지역에서 시작한 인공지능·디지털 혁신, 전국으로 확산한다","스마트빌리지 행사에서 안동, 관악, 산청, 남원의 사례를 소개했다."]],["https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188083",["#inbox-article/3188083","ASK 2027 참가 안내","AI로 과학 문제를 풀거나 연구용 AI 도구를 만드는 대회다. 부문마다 처음에 제출할 서류가 다르다."]],["https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188080",[null,"과기정통부, 제조 인공지능 혁신의 거점이 될 ‘경남 이노베이션아카데미’ 신설","경남 이노베이션아카데미가 제조 현장에서 일할 인재를 키우기 위해 코디세이 과정을 활용한다는 개소 소식이다."]],["https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188070",[null,"한국, 경제협력개발기구와 함께 국제 인공지능 컴퓨트 정책 협력 이끈다","한국과 경제협력개발기구가 인공지능 연산 자원에 관한 정책 협력을 논의했다."]],["https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188071",[null,"인공지능과 함께 일하는 시대, 노동의 권리와 책임을 묻다 제3회 ｢인공지능 쟁점 공론화 시민토론회｣ 개최","제3회 시민토론회의 주제는 일과 권리다. 채용 과정에서 AI의 판단을 어디까지 받아들일지, 노동자의 경험을 학습할 때 누구에게 어떤 책임이 따르는지를 다룬다."]],["https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188066",[null,"‘정보보호산업이 만드는 모두가 안전한 인공지능 대전환 시대’ ‘2026 정보보호 산업인의 밤’ 기념행사 개최","정보보호 산업에 기여한 사람을 포상하고 기업과 대학, 연구기관의 협력 방안을 나눈 행사다."]],["https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188063",[null,"6G 행사에서 소개한 한국 통신산업의 방향","6G 행사에 나온 국내 기업의 기술 시연과 이동통신 산업의 연구 방향을 다룬다."]],["https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188061",[null,"K-문샷 인공지능 신약 임무, 핵심기술·연구역량 결집 본격화","인공지능 신약 개발에 참여하는 여러 연구사업의 협의회가 출범했다."]],["https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188054",[null,"정부 기술 창업기업, 인공지능으로 공공 현장 바꾼다","공공기관과 창업기업이 현장의 문제를 AI로 풀어 본 사례를 소개했다."]],["https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188055",[null,"인공지능을 현실로 만드는 6세대 이동통신, 한국 통신산업 다시 뛴다! 과기정통부, 「6G Vision Fest 2026」 개최","12월 8일부터 11일까지 인천 송도컨벤시아에서 6G 연구 성과와 기술 시연을 소개했다."]],["https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188052",[null,"과기정통부, ‘2026 디지털 이노페스타’ 개최… 정보통신기술 유공자 포상 및 인공지능·디지털 새싹 기업 성과 공유","정보통신기술 분야에 기여한 사람을 포상하고 창업기업이 투자자를 만나는 자리를 마련했다."]],["https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188050",[null,"초·중등학교에서 대학까지, 과기정통부·교육부가 인공지능 인재양성을 뒷받침합니다","과기정통부와 교육부가 학교의 생성형 AI 활용과 대학 간 연구 협력을 점검했다."]],["https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188049",[null,"과기정통부, 인공지능 대리인 사업자 및 이음터·통신사와 간담회 개최","AI 에이전트 사업자와 플랫폼 사업자, 통신사가 이용자 위임과 서비스 연계를 논의했다."]],["https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188047",[null,"인공지능･첨단과학기술 본격 투자로 ‘대체불가 대한민국’ 시동","과기정통부의 2027년도 예산과 기금운용계획을 다룬다. 29조 7천억 원은 과기정통부 기준이다."]],["https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188042",[null,"인공지능 시대, 과학기술정책도 과학적으로 수립한다! ‘메타사이언스 기획위원회’ 착수","메타사이언스 기획위원회가 과학기술 정책과 투자, 평가를 연구 대상으로 삼는 방안을 논의했다."]],["https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188031",[null,"고속열차 예매, 한국철도와 「모두의 인공지능」이 손잡는다","철도 승차권 예매에 AI를 활용하기 위한 협약이다. 보도자료에서 다룬 내용은 도입 계획이다."]],["https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188033",[null,"“공개 소프트웨어로 여는, 행동하는 인공지능” 「2026 공개 소프트웨어 축제」 개최","공개 소프트웨어 개발대회 출품작과 현장 활용 사례를 소개하고 산업 발전에 기여한 사람을 포상했다."]],["https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188038",[null,"[관계부처 합동] 차단해도 다시 살아나는 불법사이트, 인공지능으로 끝까지 찾아낸다","관계 부처가 불법 사이트에 대응하기 위한 기술 개발 계획을 발표했다."]],["https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188039",[null,"[관계부처 합동] 모두가 인공지능의 혜택을 누리고 있는가? 제2회 ｢인공지능 쟁점 공론화 시민토론회｣ 개최","제2회 시민토론회에서 AI가 주는 기회가 누구에게 돌아가는지를 논의한다는 예고다. 대출 심사는 이 주제를 읽고 AIGO가 붙인 질문이다."]],["https://www.aikorea.go.kr/operation/meeting_sub_view.html?num=1171",["#inbox-article/1171","제23차 교육·인재 분과 회의록","교육부가 공교육에서 AI를 어떻게 활용할지 보고했다. 위원회는 교사가 AI 도구를 개발하고 서로 나누도록 지원할 방안도 찾자고 권고했다."]],["https://www.aikorea.go.kr/operation/meeting_all_view.html?num=327",[null,"국가인공지능전략위원회, 제2차 전체회의","위원회가 제2차 전체회의에서 2026년부터 2028년까지의 인공지능 기본계획을 다뤘다."]],["https://www.aikorea.go.kr/operation/meeting_all_view.html?num=1",[null,"국가인공지능전략위원회 출범식 및 제1차 전체회의 개최","첫 전체회의에서 국가 AI컴퓨팅센터 추진 방안을 의결하고 AI기본법 하위법령의 제정 방향을 보고받았다."]],["https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188079",[null,"“7대 미래 전략기술 사업의 돌파구가 될 극한 소재” 『극한 소재 실증연구 시설』 본격 착공","창원 진해에서 극한 환경에 쓰일 소재를 시험할 연구시설의 착공 소식을 알렸다. 완공 목표는 2029년이다."]],["https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188082",["#inbox-article/3188082","과천과학관에서 만나는 대관령 양","12월 15일 문을 여는 겨울 생태 전시다."]],["https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188065",[null,"첨단기술의 공통 병목과 미지 영역 개척, 융합연구로 돌파구 찾는다","미래융합포럼에서 서로 다른 기술 분야가 공통으로 맞닥뜨리는 문제를 논의했다."]],["https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188067",[null,"과기정통부, ‘양자내성암호 전환’ 민간 확산 발판 마련","양자내성암호로 바꾼 시범 사례를 소개하고 민간 기업을 위한 안내서 초안을 공유했다."]],["https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188064",[null,"[관계부처 합동] 한국이 제시하는 글로벌 과학기술의 미래, ｢2026 K-S&T 글로벌 포럼｣ 개최","과기정통부와 외교부가 국제 공동연구와 과학기술 외교를 주제로 연 행사다."]],["https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188060",[null,"과기정통부, 엔비디아와 함께 차세대 지능형 기지국 혁신 선도","과기정통부와 엔비디아가 지능형 기지국의 공동 연구와 실증을 지원하는 협약을 맺었다."]],["https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188057",[null,"정상외교 후속 과제를 다룬 과학기술 해외주재관 간담회","해외주재관 간담회에서 정상외교 합의 사항의 진행 상황과 후속 과제를 논의했다."]],["https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188053",[null,"미래 산업 경쟁력의 핵심 기반,소재 연구개발 연구단 성과공유회 개최","소재 연구단들이 반도체와 이차전지 등의 성과를 소개하고 공동연구 가능성을 논의했다."]],["https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188062",[null,"국립과천과학관, 12월 11일 올해 마지막 야간 개관 - 별빛과 과학이 어우러지는 ｢STARRY NIGHT, 특별한 겨울밤｣ -","국립과천과학관이 12월 11일 야간에 개방하는 전시실과 관측 프로그램을 안내했다."]],["https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188059",[null,"유망 연구소기업을 세계적 기업으로 키운다… 우수·명예 연구소기업 16개 사 선정","연구소기업의 성장 단계에 따라 우수기업과 명예기업을 선정했다."]],["https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188056",[null,"이동통신 무선국 통신환경 정비로 안전하고 쾌적한 통신서비스 기반 강화","중앙전파관리소가 이동통신 무선국의 주변 환경을 정비하고 안전을 점검한 결과를 공개했다."]],["https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188051",[null,"한계도전 연구개발, 내년도 신규 혁신·도전적 연구 추진을 위한 연구주제 공개","다음 해 연구개발 사업을 기획하기에 앞서 후보 주제를 공개하고 연구자들의 의견을 받는다는 안내다."]],["https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188046",[null,"과학기술로 뿌리내리는 대한민국 대도약의 씨앗, 2027년도 정부 연구개발 예산 39.4조 원으로 확정","2027년도 정부 연구개발 예산은 39조 4천억 원이다. 여러 부처의 연구개발 예산을 포함한 수치다."]],["https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188041",[null,"주민이 체감하는 지역의 문제, 과학기술로 해결하는 지역주민 밀착형 연구개발 도입","주민이 제안한 지역 문제를 연구개발 과제로 구체화하는 경진대회 소식이다."]]]);
@@ -393,8 +565,9 @@ function rememberLive(url){
 function restoreLive(d){
  if(location.hash!=='#items'||d?.day!==current)return;
  let saved;
- try{saved=JSON.parse(sessionStorage.getItem(liveReturnKey));sessionStorage.removeItem(liveReturnKey);}catch{}
+ try{saved=JSON.parse(sessionStorage.getItem(liveReturnKey))}catch{}
  if(saved?.day!==current||typeof saved.q!=='string'||saved.q.length>300)return;
+ try{sessionStorage.removeItem(liveReturnKey)}catch{}
  const options=[...$('scope').options];
  $('scope').value=options.some(o=>o.value===saved.scope&&!o.disabled)?saved.scope:'all';
  $('q').value=saved.q;
@@ -509,7 +682,7 @@ function measure(label,count,hint){
 }
 function show(d){
  const day=requestedDay(d);
- if(current!==day){current=day;$('scope').value='all';$('q').value=''}
+ if(current!==day){current=day;syncVideoIndex();$('scope').value='all';$('q').value=''}
  const key=editionKey(d),keepLead=!!key&&key===leadKey;
  reset(keepLead);
  const title=$('headline'),blurb=$('brief');
@@ -593,22 +766,182 @@ function warn(){
   $('brief').textContent='잠시 뒤 다시 열어 주세요.';
  }else{$('info').textContent='갱신을 확인하지 못해 마지막 수신 기록을 표시합니다.';$('info').hidden=false}
 }
+const monthLabel=month=>month.slice(0,4)+'년 '+Number(month.slice(5))+'월';
+const dateLabel=day=>day.slice(0,4)+'년 '+md(day);
+function monthCounts(d,confirmed){
+ const later=confirmed.map(dateLabel).join(', ');
+ $('month-status').textContent='';
+ $('month-counts').replaceChildren();
+ for(const [name,n] of [['당시 일일 기록',d.counts.daily_archive],[later?later+' 추가 확인':'추가 확인',d.counts.later_capture_only]]){
+  const pair=el('div'),value=el('dd');
+  value.append(el('span',String(n),'digits'),'건');
+  pair.append(el('dt',name),value);$('month-counts').append(pair);
+ }
+}
+function renderReview(d){
+ const {daily_received:daily,without_daily_archive:missing,supplement}=d.coverage;
+ $('month-title').textContent=monthLabel(d.month)+' 원문';
+ monthCounts(d,supplement.days);
+ const pending=supplement.pending;
+ $('month-coverage').textContent='일일 기록이 있는 날은 '+Object.keys(daily).length+'일입니다. '+
+  (missing.length?'기록이 없는 '+missing.length+'일의 수신량은 알 수 없습니다. ':'')+
+  (pending===null?'위원회 수집 대기 건수는 확인하지 못했습니다.':pending?'위원회 게시물 '+pending+'건은 상세 확인 전입니다.':'');
+ const states={ok:'수신',partial:'일부 수신',failed:'실패',unrun:'미실행',rollover:'이월'};
+ const status=s=>states[s.state]+((s.count??s.received)==null?'':' '+(s.count??s.received)+'건');
+ const details=$('month-days');details.replaceChildren();
+ for(const day of Object.keys(daily).sort()){
+  details.append(el('p',md(day)+' · '+keys.map(k=>names[k]+' '+status(daily[day][k])).join(' · ')));
+ }
+ showGaps(missing);
+ const breakdown=supplement.personal.state==='ok'&&supplement.council.state==='ok'?
+  ' (위원회 회의록 '+supplement.council.count+'건과 AI 제목 조건에 맞는 보도자료 '+(supplement.personal.count-supplement.council.count)+'건)':
+  ' · 위원회 회의록 '+status(supplement.council);
+ details.append(el('p','추가 수집 전체 · 과기정통부 RSS '+status(supplement.official)+' · 개인 RSS '+status(supplement.personal)+breakdown));
+ monthList(d,a=>[...new Set(a.observations.map(o=>observedDay(o.observed_at)))].sort());
+}
+function showGaps(missing){
+ if(missing.length){
+  const ranges=[];
+  for(let i=0;i<missing.length;i++){
+   const start=missing[i];
+   while(Number(missing[i+1]?.slice(8))===Number(missing[i].slice(8))+1)i++;
+   ranges.push(md(start)+(start===missing[i]?'':'~'+md(missing[i])));
+  }
+  $('month-days').append(el('p','기록 없음 · '+ranges.join(', ')));
+ }
+}
+function monthList(d,checkedDates){
+ $('month-scope').value='all';$('month-q').value='';
+ function draw(){
+  const scope=$('month-scope').value,q=$('month-q').value.trim().toLocaleLowerCase('ko');
+  const rows=document.createDocumentFragment();
+  for(const a of d.items){
+   if(scope!=='all'&&a.category!==scope||!a.title.toLocaleLowerCase('ko').includes(q))continue;
+   const row=el('li',null,'row'),meta=el('p',null,'meta'),title=el('h3'),link=outgoing(a.url);
+   const dates=checkedDates(a);
+   const when=el('time','원문 '+md(a.source_date));when.dateTime=a.source_date;
+   meta.append(when,' · ',el('span',a.url.includes('aikorea.go.kr')?'국가인공지능전략위원회':'과학기술정보통신부'));
+   link.textContent=a.title;title.append(link);
+   const observed=el('p',null,'meta');
+   const inArchive=a.category==='daily_archive';
+   const confirmations=dates.map(day=>day.startsWith(d.month)?md(day):(inArchive?'재확인 ':'')+dateLabel(day));
+   observed.append(el('b',inArchive?'당시 확인':'추가 확인','tag'),' '+confirmations.join(', '));
+   row.append(meta,title,observed);rows.append(row);
+  }
+  $('month-total').textContent=(scope==='all'&&!q?'고유 원문 ':'검색 결과 ')+rows.childElementCount+'건';
+  $('month-rows').replaceChildren(rows);
+ }
+ $('month-q').oninput=$('month-scope').onchange=draw;
+ draw();$('month-content').hidden=$('jump').hidden=false;
+}
+function prepareMonth(){
+ document.querySelector('.lead').hidden=true;
+ $('month-template').replaceWith($('month-template').content.cloneNode(true));$('jump').hidden=true;
+ $('jump').href=document.querySelector('.skip').href='#month-list';
+}
+function openReview(){
+ prepareMonth();
+ document.title='AIGO 월간 원문 검토';
+ $('month-status').textContent='이 기기에서 만든 월간 JSON 파일을 선택하세요.';
+ const input=$('month-file');
+ input.onchange=async()=>{
+  const file=input.files[0];if(!file)return;
+  input.disabled=true;$('month-content').hidden=$('jump').hidden=true;
+  try{renderReview(checkMonthly(JSON.parse(await file.text())))}
+  catch{
+   $('month-title').textContent='월간 원문 검토';
+   $('month-status').textContent='월간 검토본을 열 수 없습니다. 파일과 수집 기록을 확인하세요.';
+  }finally{input.disabled=false;input.value=''}
+ };
+}
+function renderIssue(d){
+ const title=monthLabel(d.month)+'호';
+ document.title=title+' · '+d.headline+' | AIGO';
+ const published=el('time',dateLabel(d.published_on)+' 발행');published.dateTime=d.published_on;
+ const stamp=$('monthly').querySelector('.edition-stamp');
+ stamp.querySelector('.tag').textContent=title;
+ stamp.querySelector('a').before(published);
+ $('month-title').textContent=d.headline;
+ const feature=$('month-feature');
+ feature.append(el('p',d.intro,'edition-deck'),el('p','각 글의 요약과 일정은 일일 지면을 발행한 날 기준입니다. 제목을 누르면 그날의 글과 영상이 열립니다.','small'));
+ for(const section of d.sections){
+  const chapter=el('section',null,'month-chapter'),head=el('header'),articles=el('div');
+  head.append(el('h2',section.heading));
+  for(const paragraph of section.body.split(/\n\n+/))head.append(el('p',paragraph));
+  for(const a of section.articles){
+   const entry=el('article'),heading=el('h3'),story=el('a',a.headline);
+   story.href=datedURL(a.day);heading.append(story);
+   const meta=el('p',null,'meta'),date=el('time',md(a.day)+' 지면'),source=outgoing(a.url);
+   date.dateTime=a.day;source.textContent=md(a.source_date)+' 원문 (새 탭)';
+   meta.append(date,source);entry.append(heading,el('p',a.deck),meta);articles.append(entry);
+  }
+  chapter.append(head,articles);feature.append(chapter);
+ }
+ feature.hidden=false;
+ const {archive_days:archive,without_daily_archive:missing,official_failed_days:failed,personal_partial_days:partial}=d.coverage;
+ const added=d.items.filter(a=>a.category==='later_capture_only').map(a=>a.checked_on[0]);
+ monthCounts(d,[...new Set(added)].sort());
+ $('month-coverage').textContent='일일 기록이 있는 날은 '+archive.length+'일입니다. '+
+  (missing.length?'기록이 없는 '+missing.length+'일의 수신량은 알 수 없습니다. ':'')+
+  '추가로 확인한 원문은 당시 수신 건수에 포함하지 않았습니다. '+
+  '과기정통부 RSS는 최신 50건을 보여 줍니다. 다음 수집 전까지 새 글이 50건을 넘으면 일부가 빠질 수 있습니다.';
+ for(const [label,days] of [['일일 기록',archive],['과기정통부 RSS 수신 실패',failed],['개인 RSS 일부 수신',partial]]){
+  if(days.length)$('month-days').append(el('p',label+' · '+days.map(md).join(', ')));
+ }
+ showGaps(missing);
+ monthList(d,a=>a.checked_on);
+}
+async function openIssue(){
+ prepareMonth();
+ $('month-file').parentElement.remove();
+ $('monthly').querySelector('.edition-stamp .tag').textContent='AIGO 월간';
+ $('monthly').querySelector('.edition-stamp a').textContent='최근 일일 지면';
+ $('month-title').textContent='월간 지면';
+ $('month-status').textContent='월간 지면을 불러오는 중입니다.';
+ document.title='AIGO 월간 지면';
+ try{
+  if(monthDays(issueMonth).at(-1)>=kst())throw Error();
+  const d=checkPublicMonth(await fetchJSON('./monthly/'+issueMonth+'.json'),issueMonth);
+  renderIssue(d);
+  if(location.hash==='#month-list')$('month-list').scrollIntoView();
+ }catch{
+  $('month-status').textContent='해당 월의 지면을 열 수 없습니다. 보관 지면에서 날짜별 글과 영상을 확인하세요.';
+ }
+}
+const reviewing=archiveDay===null&&issueMonth===null&&['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&new URLSearchParams(location.search).has('review');
+function showLatest(next){
+ const newDay=next.day!==current;
+ data=next;show(data);restoreLive(data);
+ if(newDay)scrollToEdition();
+}
 async function update(force=false){
- if(archiveDay!==null)return;
+ if(archiveDay!==null||reviewing||issueMonth!==null)return;
  const changed=requestedDay(data)!==current;
  if(changed)show(data);
  if(busy||!/^https?:$/.test(location.protocol)||(!force&&!changed&&Date.now()-lastRead<60000))return;
  busy=true;lastRead=Date.now();
  try{
   const next=check(await fetchJSON('./today.json'));
-  if(next.state!=='unrun'&&next.day<=kst()&&(!data||next.day>=data.day)&&JSON.stringify(next)!==JSON.stringify(data)){data=next;show(data)}
+  if(next.state==='unrun'||next.day>kst()||data&&next.day<data.day)throw Error();
+  if(JSON.stringify(next)!==JSON.stringify(data))showLatest(next);
   else if(!data?.feature)$('info').hidden=true;
- }catch{warn()}finally{busy=false}
+ }catch{
+  const day=await indexReady;
+  if(day&&(!data||day>data.day)){
+   try{
+    const saved=check(await fetchJSON('./editions/'+day+'.json'));
+    if(saved.day===day&&saved.edition?.date===day&&saved.state!=='unrun')showLatest(saved);
+   }catch{} // Keep the last checked edition if the archive is unavailable too.
+  }
+  warn();
+ }finally{busy=false}
 }
 $('q').addEventListener('input',()=>list(data));$('scope').addEventListener('change',()=>list(data));
-if(archiveDay!==null)loadArchive();
+if(reviewing)openReview();
+else if(issueMonth!==null)openIssue();
+else if(archiveDay!==null)loadArchive();
 else try{data=check(JSON.parse($('edition').textContent));show(data);restoreLive(data);scrollToEdition()}catch{current=kst();warn()}
-loadIndex();
+const indexReady=loadIndex();
 addEventListener('hashchange',()=>{
  if(location.hash==='#items'&&featuredSource&&$('featured-back')&&!$('featured-back').hidden){
   $('featured-back').hidden=true;restoreLive(data);
@@ -620,5 +953,8 @@ function midnight(){
  const target=Date.parse(kst()+'T00:00:00+09:00')+86400000;
  setTimeout(()=>{update(true);midnight()},Math.max(100,target-Date.now()+50))
 }
-if(archiveDay===null){midnight();setInterval(()=>{if(!document.hidden)update()},15000)}
+if(archiveDay===null&&!reviewing&&issueMonth===null){
+ $('latest-month').hidden=kst()<'2027-01-01';
+ midnight();setInterval(()=>{if(!document.hidden)update()},15000)
+}
 </script></body></html>

@@ -1,10 +1,11 @@
 # AIGO
 
-하루에 한 편을 영상과 기사로 먼저 읽고, 그날 받은 공개 원문을 이어 봅니다. 영상과 기사는 같은 원문을 다룹니다.
+원문은 주 1회 비공개로 수집하고 매월 1일에 지난달의 글과 원문 목록을 공개하는 것이 운영 기준입니다. 기존 일일 지면에서는 기사와 같은 원문을 다룬 영상을 볼 수 있습니다.
 
 ## 발표 화면
 
-- [AIGO 오늘의 지면](https://imyesung.github.io/codyssey-ai-native/4-A/index.html). 데스크톱과 태블릿은 왼쪽 영상, 오른쪽 본문입니다. 모바일에서는 제목 다음에 영상과 본문이 이어집니다.
+- [2026년 12월호 · 특허 검색창에 기술 이름 대신 동작을 쓴다면](https://imyesung.github.io/codyssey-ai-native/4-A/index.html?month=2026-12). 2027년 1월 1일 발행. 일일 기록에서 확인한 100건과 1월 1일 추가로 확인한 57건을 구분했습니다.
+- [AIGO 첫 화면](https://imyesung.github.io/codyssey-ai-native/4-A/index.html). 상단의 월간 최신호 아래에 최근 일일 지면을 표시합니다. 데스크톱과 태블릿은 왼쪽 영상, 오른쪽 본문입니다. 모바일에서는 제목 다음에 영상과 본문이 이어집니다.
 - [12월 13일 지면](https://imyesung.github.io/codyssey-ai-native/4-A/index.html?day=2026-12-13). 일요일에 받은 원문 77건을 보존하고, 동지 팥티 기사와 영상을 14일에 붙였습니다.
 - [운영 화면 기기별 보기](https://imyesung.github.io/codyssey-ai-native/4-A/figma/%EC%9A%B4%EC%98%81%ED%99%94%EB%A9%B4.html). 같은 배포 화면을 데스크톱 1440px, 태블릿 768px, 모바일 390px에서 확인합니다.
 - [세 기기 클릭 안내](figma/클릭안내.md). DDP 기사 제목을 눌러 본문을 열고, 읽던 검색 결과로 돌아가는 화면입니다. Figma 원본의 클릭 연결은 배포 화면과 구분해 두었습니다.
@@ -17,9 +18,55 @@
 - [작업 로그](작업로그.md): 이미지 생성 프롬프트, 후가공과 화면 전환을 바꾼 이유입니다.
 - [코랩 세션 리포트](코랩세션리포트.md): 조원과 나눈 질문과 작업 비교입니다. 공개본은 이름과 조를 가렸습니다.
 
-`index.html`은 오늘 지면, `안건읽기.html`은 보관 지면과 상세를 여는 파일입니다. `today.json`은 오늘의 기사와 수집 기록입니다. `editions/`에 날짜별 기록, `media/`에 같은 날의 영상, 표지, 자막을 둡니다. 발표할 때는 이 파일들을 각각 열 필요 없이 위의 지면 링크를 사용합니다.
+`index.html`에서 월간 지면과 일일 지면을 엽니다. `안건읽기.html`에서는 보관 지면과 상세를 볼 수 있습니다. `today.json`은 마지막 일일 기사와 수집 기록입니다. `editions/`에 날짜별 기록, `media/`에 같은 날의 영상, 표지, 자막을 둡니다. 발표할 때는 이 파일들을 각각 열 필요 없이 위의 지면 링크를 사용합니다.
 
 이미지 생성에는 OpenAI ImageGen, 화면 편집과 연결에는 Figma, 웹 변환에는 ChatGPT를 사용했습니다.
+
+## 원문 수집과 개인 RSS
+
+이전 4-A `reader-v2`의 소스는 확인하지 못했습니다. [새 수집기](reader/collect.py)는 4-B의 공개 회의 탐색 순서와 [원문 변환 규칙](reader/records.py)을 가져와 Python 3.9 이상 표준 라이브러리로 실행합니다. 기준은 커밋 `65e4603efb1128f6f9f8a64eb5bc370d60501992`입니다. 두 파일의 첫머리에 각각 참조한 4-B 파일의 Git 객체 번호를 적었습니다. 실행 중 4-B를 불러오지 않습니다.
+
+- 과기정통부 [공식 RSS](https://www.msit.go.kr/user/rss/rss.do?bbsSeqNo=94)는 보도자료 전체를 읽습니다. 같은 게시물 번호는 한 번만 셉니다.
+- 위원회는 robots.txt를 확인하고 목록과 상세 JSON에서 회의록을 읽습니다. 분과 게시판에 섞인 특위와 전담반 등은 제외합니다. 한 번에 상세 주소를 최대 38개 확인합니다.
+- Python의 `ElementTree`로 회의록과 공식 RSS 중 제목에 ‘인공지능’ 또는 ‘AI’가 들어간 보도자료를 묶어 개인 RSS를 만듭니다. 두 피드가 공유하는 보도자료는 원문 목록에서 한 주소로 합치고 수신 경로 두 개를 남깁니다.
+
+4-A 폴더에서 `python3 reader/collect.py ~/aigo-private/run-001`을 실행하면 새 비공개 폴더가 생깁니다. 기존 폴더와 Git 작업 트리 안에는 쓰지 않습니다. 다음 실행에서는 새 출력 경로와 함께 `--previous ~/aigo-private/run-001/manifest.json`을 지정하면 최초 확인 시각과 대기 목록을 이어 갑니다.
+
+`manifest.json`에는 원문 날짜, 확인 시각, 응답 상태와 SHA-256을 남깁니다. 원본 응답은 `raw/`, 회의록은 `minutes/`, 개인 RSS는 `rss/personal.xml`에 둡니다. 수집이 불완전하면 종료 코드는 1이고 해당 건수는 `null`입니다. 일부만 받았을 때는 `received`로 확인한 수를 따로 표시합니다. 양쪽 모두 실패하면 빈 RSS를 만들지 않습니다. 일일 지면과 영상은 바뀌지 않습니다.
+
+## GitHub Actions 접속 확인
+
+[진단 워크플로](../.github/workflows/aigo-rss-network-check.yml)는 공개 저장소에서 `test/aigo-rss-network-20270101` 브랜치를 만드는 첫 push에만 동작합니다. 저장소 읽기 권한과 표준 Ubuntu 러너를 쓰며 제한 시간은 3분입니다. 코드를 내려받거나 원문과 상태 파일을 올리는 단계는 없습니다.
+
+첫 진단이 성공한 뒤 [전체 수집 검증](../.github/workflows/aigo-rss-full-check.yml)에서 수집기만 내려받아 위원회 상세와 개인 RSS를 확인했습니다. 두 작업 모두 테스트 브랜치에서 한 번씩 실행했습니다. [세 환경의 응답 비교와 재현 방법](docs/aigo-rss-network.md)에 HTTP 503과 수집 결과 0건을 구분하는 기준을 적었습니다.
+
+공개 저장소의 표준 러너는 [GitHub 무료 사용 범위](https://docs.github.com/en/billing/concepts/product-billing/github-actions)에 들어갑니다. [러너 실행 환경](https://docs.github.com/en/actions/concepts/runners/github-hosted-runners)은 작업마다 새로 만들어집니다. [공개 저장소의 아티팩트](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts)는 읽기 권한이 있으면 내려받을 수 있고 보관 기간이 지나면 만료됩니다.
+
+## 주 1회 수집과 매월 1일 발행
+
+1. 일요일 오전 7시 17분(한국 시간)에 비공개 보관처에서 직전 기록을 읽고 대기 중인 상세 주소를 이어서 확인합니다. 실제로 받은 시각과 응답 해시를 새 경로에 저장합니다. 이 공개 저장소에는 예약 작업을 두지 않습니다.
+2. 과기정통부 RSS는 확인 당시 최신 50건을 제공했습니다. 두 수집 사이에 보도자료가 50건을 넘으면 일부가 목록에서 빠질 수 있습니다. [누락 가능성을 판단하는 방법](docs/aigo-rss-network.md#주간-수집-사이의-공백)을 따라 확인 범위를 표시합니다.
+3. 매월 1일 발행 전에 전월 자료를 마지막으로 확인합니다. 그날 주간 수집을 이미 마쳤다면 같은 결과를 씁니다. 장애를 보완하거나 월초에 추가로 찾은 자료는 실제 확인 날짜로 남기고, 지난 수집 시점에 받았다고 기록하지 않습니다.
+4. 주간 기록과 추가 확인 결과를 원문 주소별로 모아 기사와 출처를 대조합니다. 전월호만 글로 발행하고 일일 지면이나 영상을 새로 만들지 않습니다.
+
+## 공개 월간 지면과 비공개 검토본
+
+공개 주소의 `?month=2026-12`는 [12월호](monthly/2026-12.json)를 읽습니다. 공개본에는 기사와 출처, 원문 제목과 주소, 원문 날짜, 확인 날짜, 수집 범위만 담습니다. 발행일은 해당 월이 끝난 다음 날입니다. 일일 지면을 새로 발행하거나 영상을 추가하지 않습니다.
+
+다음 호를 발행할 때는 `aigo-public-monthly-v1` 형식으로 `monthly/YYYY-MM.json`을 만들고 `index.html`에서 `latest-month`의 주소와 제목, 공개 시작일을 함께 갱신합니다. 원문 날짜는 `source_date`, 확인 날짜는 `checked_on`, 발행일은 `published_on`입니다.
+
+월간 검토본은 원문 날짜가 해당 월인 자료를 주소별로 모읍니다. 일일 지면에 남은 확인 시각과 다음 달 이후에 받은 시각을 한국 시간으로 나눠 보여 줍니다. 예를 들어 1월에 찾아낸 12월 보도자료는 12월 수신 건수에 더하지 않습니다. 일일 기록이 없는 날은 수신량을 알 수 없습니다.
+
+12월호에 사용한 [월간 빌더](monthly/build.cjs)는 기존 일일 지면과 월이 끝난 뒤의 추가 수집 기록 한 개를 읽어 `aigo-monthly-v1` 검토본을 만듭니다. 여러 주의 기록을 자동으로 합치지는 않습니다. 원문 날짜는 `source_date`, 확인 시각은 `observations[].observed_at`, 검토본 생성 시각은 `generated_at`입니다. 발행 전이라 `published_on`은 `null`입니다. 일일 지면과 월간 검토본은 서로 다른 형식으로 검사합니다.
+
+4-A 폴더에서 Node.js 22로 `node monthly/build.cjs 2026-12 ~/aigo-private/run-001/manifest.json ~/aigo-private/2026-12.json`처럼 실행합니다. 출력은 저장소 밖의 새 파일로 제한합니다. `python3 -m http.server 8000 --bind 127.0.0.1`로 4-A만 열고 `http://127.0.0.1:8000/index.html?review`에서 검토 파일을 선택합니다. 브라우저가 파일을 직접 읽으며 서버에 전송하지 않습니다.
+
+## 로컬 검증
+
+- `python3 -B -m unittest discover -s tests -v`로 수집 실패, 중복, 다음 실행의 대기 목록과 진단 워크플로를 검사합니다.
+- `node --test monthly/test.cjs`로 기존 일일 기록과 월간 검토본의 날짜, 출처와 집계를 대조합니다.
+- `node tests/monthly-public.cjs`로 Chrome에서 한국 시간 기준 발행일, 12월호 본문과 원문 링크, 검토본과 공개본의 구분을 확인합니다.
+- Chrome과 Playwright가 있는 환경에서 `node tests/daily.cjs`로 최근 지면, 영상, 글 전용 화면, 목록 복귀와 로고 위치를 확인합니다. `today.json`을 읽을 수 없으면 보관 목록의 가장 최근 날짜와 지면 날짜가 같은지 검사한 뒤 표시합니다.
 
 ## 원문과 화면 설계 참고
 

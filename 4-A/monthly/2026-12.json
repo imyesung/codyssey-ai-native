@@ -1,0 +1,1760 @@
+{
+  "schema": "aigo-public-monthly-v1",
+  "month": "2026-12",
+  "published_on": "2027-01-01",
+  "headline": "특허 검색창에 기술 이름 대신 동작을 쓴다면",
+  "intro": "“영상 대사를 고르면 가까운 음성 공백에서 컷 경계를 잡는 편집 기술.” 기술 이름도 특허 번호도 모를 때, 키프리스 AI 검색창에 넣어 볼 수 있는 문장이다. 12월에는 검색 결과에서 무엇을 다시 읽어야 하는지, 날씨 AI가 줄였다는 연산량은 어디까지인지 살펴봤다.",
+  "sections": [
+    {
+      "heading": "특허는 청구항까지, 날씨 예측은 비교 조건까지",
+      "body": "위 문장과 대조해 볼 만한 미국 특허 공개번호는 US20240135973A1이다. 도면 8B와 8C에는 가까운 구간에서 음성 활동이 가장 낮은 지점으로 컷 경계를 옮기는 예가 나온다. 원하는 동작을 찾았다면 AI 요약과 원문의 청구항을 나란히 읽어 볼 차례다.\n\n날씨 AI 기사에서 눈에 띈 숫자는 9.8%였다. 서울대 연구팀의 아스트라 웨더와 젠캐스트를 비교할 때 하드웨어 차이를 보정해 계산한 학습 연산량의 비율이다. 두 모델의 예보 점수가 비슷했다는 결과도 해상도 0.25도, 상층 대기 변수 5개, 1~10일 확률예보를 평균한 조건에서 나왔다.",
+      "articles": [
+        {
+          "day": "2026-12-19",
+          "headline": "특허 이름을 모를 때, 동작부터 검색",
+          "deck": "키프리스 AI 검색에선 기술 이름 대신 어떤 일을 하는지 문장으로 적을 수 있다.",
+          "source_date": "2026-12-18",
+          "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188119"
+        },
+        {
+          "day": "2026-12-18",
+          "headline": "날씨 AI의 ‘연산 10분의 1’은 무엇을 잰 걸까",
+          "deck": "서울대 연구팀의 아스트라 웨더가 젠캐스트와 비슷한 점수를 낸 조건과, 연산량을 비교한 기준을 살펴봤다.",
+          "source_date": "2026-12-16",
+          "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188109"
+        }
+      ]
+    },
+    {
+      "heading": "전화로 기차표를 부탁하고, 전시물 앞에서 질문하고",
+      "body": "12월 15일 시작한 ‘모두의 AI’는 전화와 문자, 카카오톡, TV에서 이용할 수 있었다. 에이닷올에 기차표 예매나 증명서 발급을 맡기려면 이용자의 승인과 본인 인증이 필요했다.\n\n국립중앙과학관 미래기술관 2층에서는 전시물 앞 QR 코드가 질문 창구였다. 12월 31일까지 시범 운영한 해설 서비스에서 관람객은 답변 아래에 표시된 근거 출처와 관련 전시물을 확인할 수 있었다.",
+      "articles": [
+        {
+          "day": "2026-12-15",
+          "headline": "새 앱 없이 ‘모두의 AI’를 쓰려면",
+          "deck": "12월 15일 오전 10시부터 전화, 카카오톡, TV처럼 익숙한 곳에서 AI를 써 볼 수 있다.",
+          "source_date": "2026-12-14",
+          "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188092"
+        },
+        {
+          "day": "2026-12-16",
+          "headline": "과학관 전시물에 직접 묻는 법",
+          "deck": "국립중앙과학관 미래기술관 2층에서 12월 31일까지 AI 전시 해설을 시범 운영한다.",
+          "source_date": "2026-12-14",
+          "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188097"
+        }
+      ]
+    },
+    {
+      "heading": "1월에도 볼 수 있는 대관령 양",
+      "body": "국립과천과학관이 안내한 대관령 양 전시 기간은 12월 15일부터 1월 17일까지다. 천체투영관 앞 잔디광장에서 오전 10시부터 오후 5시까지 양이 먹이를 다시 씹는 모습과 양털의 미세한 구조를 살펴볼 수 있다.\n\n같은 과학관의 동지 팥티는 12월에 끝났다. 소망을 음악으로 만드는 체험은 행사 사흘 중 20일과 22일에 열렸다. 국립중앙과학관의 1월 겨울 과학캠프는 기수별로 12월 17일과 18일에 접수를 시작했다.",
+      "articles": [
+        {
+          "day": "2026-12-14",
+          "headline": "과천과학관에서 만나는 대관령 양",
+          "deck": "12월 15일부터 과천과학관 잔디광장에서 대관령 양을 가까이서 만날 수 있다.",
+          "source_date": "2026-12-10",
+          "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188082"
+        },
+        {
+          "day": "2026-12-13",
+          "headline": "동지 팥티에서 소망을 노래로",
+          "deck": "동지 팥티는 사흘 열리지만, 소망을 음악으로 만드는 체험은 20일과 22일에만 열린다.",
+          "source_date": "2026-12-11",
+          "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188088"
+        },
+        {
+          "day": "2026-12-17",
+          "headline": "겨울 과학캠프, 기수마다 접수 시각이 다르다",
+          "deck": "국립중앙과학관의 인공지능·우주환경 캠프는 초등 4~6학년 또는 같은 연령의 청소년이 대상이다.",
+          "source_date": "2026-12-16",
+          "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188110"
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "archive_days": [
+      "2026-12-13",
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19"
+    ],
+    "without_daily_archive": [
+      "2026-12-01",
+      "2026-12-02",
+      "2026-12-03",
+      "2026-12-04",
+      "2026-12-05",
+      "2026-12-06",
+      "2026-12-07",
+      "2026-12-08",
+      "2026-12-09",
+      "2026-12-10",
+      "2026-12-11",
+      "2026-12-12",
+      "2026-12-20",
+      "2026-12-21",
+      "2026-12-22",
+      "2026-12-23",
+      "2026-12-24",
+      "2026-12-25",
+      "2026-12-26",
+      "2026-12-27",
+      "2026-12-28",
+      "2026-12-29",
+      "2026-12-30",
+      "2026-12-31"
+    ],
+    "official_failed_days": [
+      "2026-12-16",
+      "2026-12-18"
+    ],
+    "personal_partial_days": [
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-18"
+    ]
+  },
+  "counts": {
+    "unique": 157,
+    "daily_archive": 100,
+    "later_capture_only": 57
+  },
+  "items": [
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188180",
+      "title": "첨단 GPU 약 3천장, 산·학·연 과제 공모 개시",
+      "source_date": "2026-12-31",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188179",
+      "title": "[동정] 과기정통부, 어르신 대상 ‘모두의 AI’ 교육 현장 참관",
+      "source_date": "2026-12-30",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188178",
+      "title": "2025년도 기술무역 규모 436억 달러로 5년 연속 증가",
+      "source_date": "2026-12-30",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188177",
+      "title": "외국 투자가를 위한 「한국 데이터센터 투자 가이드북」 발간",
+      "source_date": "2026-12-30",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188176",
+      "title": "딥테크 사업화를 선도하는 우수 기업부설연구소 30개 지정",
+      "source_date": "2026-12-30",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188175",
+      "title": "(보도참고) 대한민국 프론티어AI 기술 선도 도전 본격화",
+      "source_date": "2026-12-30",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188174",
+      "title": "(보도참고) 27년 정부가 확보한 GPU 3.3만장, 산학연, 정부AI사업에 지원개시",
+      "source_date": "2026-12-30",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188171",
+      "title": "글로벌 최상위 AI 개발부터 R&D 성과 창출까지, ‘대체불가 대한민국’ 실현에 속도",
+      "source_date": "2026-12-30",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188170",
+      "title": "과기정통부, 국가 안보ㆍ국민 안전ㆍ혁신 서비스 촉진 등을 위한 ‘27년도 공공용 주파수 34건 공급",
+      "source_date": "2026-12-30",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188169",
+      "title": "과기정통부, ’26년 하반기 생활제품‧환경 전자파 측정결과 공개",
+      "source_date": "2026-12-30",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188168",
+      "title": "공공분야 AI에이전트 전화상담 「긴급 가이드라인」 마련",
+      "source_date": "2026-12-30",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188167",
+      "title": "과기정통부, 기업의 자율적인 인공지능 신뢰성 확보를 위한 「고영향 인공지능 신뢰성 검·인증 활용안내서」 발간",
+      "source_date": "2026-12-30",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188166",
+      "title": "연구실에서 온 양자칩, ‘양자세대’ 기획전에서 만난다",
+      "source_date": "2026-12-30",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188165",
+      "title": "중소‧중견 알뜰폰 전파사용료 감면율 90%로 대폭 확대 이용자 보호‧정보보호 법령 위반 사업자는 감면율 축소",
+      "source_date": "2026-12-29",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188164",
+      "title": "성공적인 인공지능 전환을 위한 「인공지능 데이터 구축·활용 안내서」 발간",
+      "source_date": "2026-12-29",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188163",
+      "title": "공공 안전·산업 발전을 위한 기술사제도 대전환",
+      "source_date": "2026-12-29",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188162",
+      "title": "과기정통부, 교육부, 학교에서 안전한 생성형 인공지능 활용을 위한 안내서 배포",
+      "source_date": "2026-12-29",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188161",
+      "title": "과기정통부, 국내 주요 클라우드 기업(CSP) 보안 간담회 개최",
+      "source_date": "2026-12-29",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188160",
+      "title": "일상으로 스며든 인공지능 교육 '2026년 인공지능 디지털 배움터 성과 공유회' 개최",
+      "source_date": "2026-12-29",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188159",
+      "title": "한국과학기술원-제주대 공동대학원 출범, 4대 과기원과 제주도가 과학기술 핵심인재 양성 위해 손잡는다",
+      "source_date": "2026-12-29",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188158",
+      "title": "2026년, 국민성장펀드는 총 34.7조원의 자금을 첨단전략산업에 공급하였습니다.",
+      "source_date": "2026-12-28",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188157",
+      "title": "과학기술원 부설 과학영재학교 지정·전환 대상 4개 학교 최종 선정",
+      "source_date": "2026-12-28",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188156",
+      "title": "모두아이 성장 기록 ①",
+      "source_date": "2026-12-28",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188155",
+      "title": "국립전파연구원 오정택 정보운영과장 제12회 대한민국 공무원상(근정포장) 수상",
+      "source_date": "2026-12-28",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188154",
+      "title": "｢제16회 원자력 안전 및 진흥의 날｣ 기념행사 개최",
+      "source_date": "2026-12-28",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188153",
+      "title": "국립과천과학관 첨단기술관 ‘전시관 속 전시관’으로 새롭게 개관",
+      "source_date": "2026-12-24",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188152",
+      "title": "2026년 상반기 통신이용자정보 및통신사실확인자료 제공 등 현황 발표",
+      "source_date": "2026-12-24",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188151",
+      "title": "대한민국 과학기술의 자부심, 「리더급 국가과학기술자」 첫 선정",
+      "source_date": "2026-12-24",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.aikorea.go.kr/operation/meeting_sub_view.html?num=1255",
+      "title": "제59차 산업AX생태계 분과 회의록",
+      "source_date": "2026-12-24",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188150",
+      "title": "국립과천과학관, 국가 연구성과 담은 ‘NST-출연(연) 로봇연구실’ 개관",
+      "source_date": "2026-12-23",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188149",
+      "title": "과기정통부, 생각만으로 컴퓨터와 소통하는 뇌-컴퓨터 인터페이스(BCI) 임상진입 가속화",
+      "source_date": "2026-12-23",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188148",
+      "title": "민간 첨단기술을 미래국방의 핵심전력으로! 과기정통부, 국방부, 방사청이 힘을 모은다.",
+      "source_date": "2026-12-23",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188147",
+      "title": "AI 기반으로 연구 전주기를 지원하는 과학 AI-Lab 첫 선 보인다",
+      "source_date": "2026-12-23",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188146",
+      "title": "과기정통부, 2025 정보보호산업 실태조사 결과 발표",
+      "source_date": "2026-12-23",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188145",
+      "title": "AI 신약부터 뇌-컴퓨터 인터페이스까지, 미래 바이오 기술 선점에 8,736억 원 투자",
+      "source_date": "2026-12-23",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188144",
+      "title": "국산 AI 반도체와 피지컬 AI로 국민의 생명을 구한다",
+      "source_date": "2026-12-23",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188143",
+      "title": "제13차 원자력진흥위원회, ‘제3차 고준위 방사성폐기물 관리 기본계획’ 심의‧의결",
+      "source_date": "2026-12-23",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188142",
+      "title": "일상에서 즐기는 과학, 체험으로 만나는 미래! 국립중앙과학관, 2027년 주요프로그램 공개",
+      "source_date": "2026-12-23",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.aikorea.go.kr/operation/meeting_sub_view.html?num=1250",
+      "title": "제29차 과학 분과 회의록",
+      "source_date": "2026-12-23",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.aikorea.go.kr/operation/meeting_sub_view.html?num=1249",
+      "title": "제50차 공공AX 분과 회의록",
+      "source_date": "2026-12-23",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.aikorea.go.kr/operation/meeting_sub_view.html?num=1244",
+      "title": "제51차 사회 분과 회의록",
+      "source_date": "2026-12-23",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.aikorea.go.kr/operation/meeting_sub_view.html?num=1243",
+      "title": "제52차 기술혁신·인프라 분과 회의록",
+      "source_date": "2026-12-23",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188141",
+      "title": "인공지능을 배우던 국민, 이제는 인공지능 서비스를 직접 만든다",
+      "source_date": "2026-12-22",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188140",
+      "title": "과기정통부, 금융권과 국산 인공지능 반도체 활용확산 논의...분야별 연속 간담회 첫발",
+      "source_date": "2026-12-22",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188139",
+      "title": "“K-AI Partnership 1년의 협력 성과, 풀스택 AI 해외 진출로 잇는다”",
+      "source_date": "2026-12-22",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188138",
+      "title": "과기정통부, 인공지능 기반 시설 전문기업 출범 위한 SK브로드밴드 분할 조건부 인가",
+      "source_date": "2026-12-22",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188137",
+      "title": "인공지능 대전환기, 생존의 길 정부와 학계가 함께 모색",
+      "source_date": "2026-12-22",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188136",
+      "title": "『2026 과학 영재 교육 축제』 개최",
+      "source_date": "2026-12-22",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188135",
+      "title": "‘지역주도 과학기술혁신’ 본격화… 「지역과학기술혁신법 시행령」 제정",
+      "source_date": "2026-12-22",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188133",
+      "title": "과기정통부, 연구개발특구진흥재단자회사 기능 전문관리기관으로 통폐합 추진",
+      "source_date": "2026-12-22",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188132",
+      "title": "지역 주도 연구 산업 성장 기반 확대, 초광역 산학협력 지구 신규 지정 추진",
+      "source_date": "2026-12-22",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188131",
+      "title": "인공지능 시대, 디지털포용의 길을 함께 묻다",
+      "source_date": "2026-12-22",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188130",
+      "title": "제26회 미래인재특별위원회 개최",
+      "source_date": "2026-12-22",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188129",
+      "title": "구혁채 1차관, 「7대 시드(SEED) 민관합작 기반 상용화 정책 포럼」 개최",
+      "source_date": "2026-12-22",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188128",
+      "title": "제1회 ｢인공지능 안전 주간｣ 개최",
+      "source_date": "2026-12-21",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188122",
+      "title": "「모두의 AI」, 국민적 관심과 참여 속에 첫걸음",
+      "source_date": "2026-12-18",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188121",
+      "title": "인공지능 학습을 통해 지자체의 재난‧안전 역량을 높이고, 도시정비사업 등 주민총회에 온라인으로 참여한다.",
+      "source_date": "2026-12-18",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188120",
+      "title": "인공지능으로 국민의 일상을 편리하게, 「공공 인공지능 전환·인공지능 민생 10대 사업 성과공유회」 개최",
+      "source_date": "2026-12-18",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188119",
+      "title": "[관계부처 합동] 특허검색의 새로운 시대, 이제 인공지능에게 물어보세요",
+      "source_date": "2026-12-18",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188118",
+      "title": "[관계부처 합동] 인공지능 시대에 맞춰 국가 사이버보안·개인정보 보호체계를 상시 예방, 능동 방어 중심으로 전환",
+      "source_date": "2026-12-18",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188117",
+      "title": "과기정통부, 「에이전틱 AI 커넥트 2026」 개최",
+      "source_date": "2026-12-18",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188116",
+      "title": "인공지능 기본법 제도개선 방안 공청회 개최",
+      "source_date": "2026-12-18",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188115",
+      "title": "세상을 바꾸는 연구 미래를 여는 기술 2026년 국가연구개발 우수성과 100선 선정",
+      "source_date": "2026-12-17",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188114",
+      "title": "‘26년 디지털플랫폼 정책 포럼 및 자율기구 최종보고회 개최",
+      "source_date": "2026-12-17",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188113",
+      "title": "국민의 안전, 국산 인공지능 반도체가 24시간 지킨다 「국산 신경망 처리 장치 기반 인공지능 폐쇄회로 텔레비전 전환 성과보고회」 개최",
+      "source_date": "2026-12-17",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.aikorea.go.kr/operation/meeting_sub_view.html?num=1236",
+      "title": "제 46차 국방안보분과 회의록",
+      "source_date": "2026-12-17",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-18",
+        "2026-12-19",
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188112",
+      "title": "2026 「Brain to Korea」 성과공유회 개최, 유치부터 정착까지, 과학기술의 미래를 함께 연다",
+      "source_date": "2026-12-16",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188111",
+      "title": "7대 SEED 양자 분야 추진 가속화…국산 양자컴퓨터 개발 본격 착수",
+      "source_date": "2026-12-16",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188110",
+      "title": "겨울방학, 국립중앙과학관에서 과학으로 미래를 꿈꾸다!",
+      "source_date": "2026-12-16",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-17",
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188109",
+      "title": "국내 연구진, 인공지능 기상예측 연산 효율을 획기적으로 개선 제한된 연산자원으로 고해상도 전 지구 기상예측 구현",
+      "source_date": "2026-12-16",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-17",
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188108",
+      "title": "소아 건강상담부터 치료 후 회복까지, 의료 인공지능 활용 범위 넓어진다",
+      "source_date": "2026-12-16",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-17",
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188107",
+      "title": "대한민국 과학기술의 새로운 20년을 설계하다",
+      "source_date": "2026-12-16",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-17",
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188106",
+      "title": "인공지능 시대 핵심 자산 ‘데이터’, 가치 입증과 품질 신뢰로 기업 성장 견인",
+      "source_date": "2026-12-16",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-17",
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.aikorea.go.kr/operation/meeting_sub_view.html?num=1258",
+      "title": "제47차 글로벌협력 분과 회의록",
+      "source_date": "2026-12-16",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.aikorea.go.kr/operation/meeting_sub_view.html?num=1248",
+      "title": "제49차 공공AX 분과 회의록",
+      "source_date": "2026-12-16",
+      "category": "later_capture_only",
+      "checked_on": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.aikorea.go.kr/operation/meeting_sub_view.html?num=1238",
+      "title": "제28차 과학 분과 회의록",
+      "source_date": "2026-12-16",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-18",
+        "2026-12-19",
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.aikorea.go.kr/operation/meeting_sub_view.html?num=1233",
+      "title": "제50차 사회 분과 회의록",
+      "source_date": "2026-12-16",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-17",
+        "2026-12-18",
+        "2026-12-19",
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.aikorea.go.kr/operation/meeting_sub_view.html?num=1232",
+      "title": "제49차 사회 분과 회의록",
+      "source_date": "2026-12-16",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-17",
+        "2026-12-18",
+        "2026-12-19",
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.aikorea.go.kr/operation/meeting_sub_view.html?num=1231",
+      "title": "제48차 사회 분과 회의록",
+      "source_date": "2026-12-16",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-17",
+        "2026-12-18",
+        "2026-12-19",
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.aikorea.go.kr/operation/meeting_sub_view.html?num=1230",
+      "title": "제47차 사회 분과 회의록",
+      "source_date": "2026-12-16",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-17",
+        "2026-12-18",
+        "2026-12-19",
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.aikorea.go.kr/operation/meeting_sub_view.html?num=1229",
+      "title": "제46차 사회 분과 회의록",
+      "source_date": "2026-12-16",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-17",
+        "2026-12-18",
+        "2026-12-19",
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188105",
+      "title": "대한민국 첨단바이오 대도약, ‘바이오 데이터와 인공지능’으로 연다",
+      "source_date": "2026-12-15",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-17",
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188104",
+      "title": "대한민국의 기술 주권을 이끌 국가전략기술, 민관이 함께 미래를 그리다",
+      "source_date": "2026-12-15",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-17",
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188103",
+      "title": "2026 과학기술 문화 학술회의 개최",
+      "source_date": "2026-12-15",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-17",
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188102",
+      "title": "‘연결’을 넘어 ‘혁신’으로, 전파 기술의 미래를 만나다",
+      "source_date": "2026-12-15",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-17",
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188101",
+      "title": "과기정통부, 유럽연합과 과학기술 협력 강화",
+      "source_date": "2026-12-15",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-17",
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188100",
+      "title": "[관계부처 합동] ‘제각각 바이오’ 바꾼다 데이터 한 곳에 모으고, 거점 클러스터 지정 - 한 총리, “바이오산업, 글로벌 경쟁력 갖추도록 국가 역량 총결집 -",
+      "source_date": "2026-12-15",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-17",
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188099",
+      "title": "대한민국 과학기술 유공자 6인 신규 지정 - 기초과학, 의학, 원자력, 정보통신, 과학기술사 등 각 분야 발전에 기여 - - 2017년 제도 시행 이후 총 101인 지정, 과학기술인 예우 및 존중 문화 확산 -",
+      "source_date": "2026-12-15",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-17",
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188098",
+      "title": "‘열린 연구, 안전한 협력: 연구 안보를 연구의 일상으로’, 과기정통부, 「2026년 연구 안보 포럼」 개최",
+      "source_date": "2026-12-15",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-17",
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188097",
+      "title": "국민 아이디어, 과학관 인공지능이 되다",
+      "source_date": "2026-12-14",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-15",
+        "2026-12-17",
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188096",
+      "title": "국민 아이디어, 과학관 인공지능이 되다",
+      "source_date": "2026-12-14",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-15",
+        "2026-12-17",
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188095",
+      "title": "2026년 11월 정보통신산업(ICT) 수출입 동향",
+      "source_date": "2026-12-14",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-15",
+        "2026-12-17",
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188094",
+      "title": "대한민국, 아시아‧태평양 전기통신협의체(APT) 총회 부의장 진출, 아태지역 정보통신 주도력 강화",
+      "source_date": "2026-12-14",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-15",
+        "2026-12-17",
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188093",
+      "title": "'26년 12월 ‘대한민국 엔지니어 상’ 수상자 선정",
+      "source_date": "2026-12-14",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-15",
+        "2026-12-17",
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188092",
+      "title": "국민과 함께 만들어 가는 ‘모두의 AI’(약칭 “모두 아이”)가 여러분의 일상에 찾아옵니다",
+      "source_date": "2026-12-14",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-15",
+        "2026-12-17",
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188091",
+      "title": "데이터와 클라우드로 여는 인공지능 혁신의 미래「2026 클라우드·데이터 진흥주간」 개막",
+      "source_date": "2026-12-14",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-15",
+        "2026-12-17",
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188090",
+      "title": "오늘 밤, 한겨울 밤하늘 수놓을 별똥별 향연 쌍둥이 유성우",
+      "source_date": "2026-12-14",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-15",
+        "2026-12-17",
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188089",
+      "title": "과기정통부, 알뜰폰 업계 정보보호 민관 합동 긴급 점검 회의 개최",
+      "source_date": "2026-12-11",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-17",
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188088",
+      "title": "팥 터지는 달콤한 한국형 과학, 국립과천과학관에서 즐기는 ‘동지 팥티’",
+      "source_date": "2026-12-11",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-17",
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188087",
+      "title": "감염병 위험 관리, 인공지능으로 더 똑똑하게 가상 모형으로 더 안전하게!",
+      "source_date": "2026-12-11",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-17",
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188086",
+      "title": "과기정통부, LG 계열사* 대상 침해사고 조사 착수 * LG CNS, LG에너지솔루션, LG전자",
+      "source_date": "2026-12-10",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-17",
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188085",
+      "title": "2026년, 500만이 참여한 ｢전 국민 인공지능 경진대회｣ ｢전 국민 인공지능 축제｣로 대미를 장식하다",
+      "source_date": "2026-12-10",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-17",
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188084",
+      "title": "2026년 제23회 국제중등과학올림피아드 한국대표단 6명 전원 금메달 획득",
+      "source_date": "2026-12-10",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-17",
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188083",
+      "title": "인공지능으로 과학문제 풀고 연구동료 만든다… 「AI Co-Scientist Challenge Korea 2027」 경진대회 개최",
+      "source_date": "2026-12-10",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-17",
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188082",
+      "title": "[과학과 자연의 만남] 국립과천과학관-삼양라운드힐㈜ 업무협약 체결",
+      "source_date": "2026-12-10",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-17",
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188081",
+      "title": "국립과천과학관, ‘2026년 수도권과학관 교류회’ 성료",
+      "source_date": "2026-12-10",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-17",
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188080",
+      "title": "과기정통부, 제조 인공지능 혁신의 거점이 될 ‘경남 이노베이션아카데미’ 신설",
+      "source_date": "2026-12-10",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-17",
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188079",
+      "title": "“7대 미래 전략기술 사업의 돌파구가 될 극한 소재” 『극한 소재 실증연구 시설』 본격 착공",
+      "source_date": "2026-12-10",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-17",
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188077",
+      "title": "지역이 그리는 인공지능 전환, 5극3특 균형성장 이끈다",
+      "source_date": "2026-12-10",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-17",
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188076",
+      "title": "내년 1분기, 첨단연구장비 기술개발 단계별 이행안 마련 추진",
+      "source_date": "2026-12-10",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-17",
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188075",
+      "title": "지역에서 시작한 인공지능·디지털 혁신, 전국으로 확산한다",
+      "source_date": "2026-12-10",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-17",
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188074",
+      "title": "배경훈 부총리, 출연연구기관장들과 소통의 시간 가져",
+      "source_date": "2026-12-10",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-17",
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.aikorea.go.kr/operation/meeting_operation_view.html?num=1218",
+      "title": "제31차 운영위원회",
+      "source_date": "2026-12-10",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-16",
+        "2026-12-17",
+        "2026-12-18",
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188073",
+      "title": "부처 역량 하나로 모아 ‘창업의 벽’ 허문다 국무총리 주재 「국가창업시대 전략위원회」 가동",
+      "source_date": "2026-12-09",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-17",
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188072",
+      "title": "(보도참고) 딥테크 창업을 통해 7대 SEED를 대한민국의 미래 성장동력으로 키운다",
+      "source_date": "2026-12-09",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-17"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188071",
+      "title": "인공지능과 함께 일하는 시대, 노동의 권리와 책임을 묻다 제3회 ｢인공지능 쟁점 공론화 시민토론회｣ 개최",
+      "source_date": "2026-12-09",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-17",
+        "2026-12-19"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188070",
+      "title": "한국, 경제협력개발기구와 함께 국제 인공지능 컴퓨트 정책 협력 이끈다",
+      "source_date": "2026-12-09",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188069",
+      "title": "연구조합, 기술교류와 협력을 통해 산업기술 미래를 열다",
+      "source_date": "2026-12-09",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-17"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188068",
+      "title": "과학기술인이 존중받는 나라, 출입국 심사부터 국가가 예우한다",
+      "source_date": "2026-12-09",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-17"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188067",
+      "title": "과기정통부, ‘양자내성암호 전환’ 민간 확산 발판 마련",
+      "source_date": "2026-12-09",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-17"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188066",
+      "title": "‘정보보호산업이 만드는 모두가 안전한 인공지능 대전환 시대’ ‘2026 정보보호 산업인의 밤’ 기념행사 개최",
+      "source_date": "2026-12-09",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-17"
+      ]
+    },
+    {
+      "url": "https://www.aikorea.go.kr/operation/meeting_sub_view.html?num=1225",
+      "title": "제46차 글로벌협력 분과 회의록",
+      "source_date": "2026-12-09",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-16",
+        "2026-12-17",
+        "2026-12-18",
+        "2026-12-19",
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188065",
+      "title": "첨단기술의 공통 병목과 미지 영역 개척, 융합연구로 돌파구 찾는다",
+      "source_date": "2026-12-08",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-17"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188064",
+      "title": "[관계부처 합동] 한국이 제시하는 글로벌 과학기술의 미래, ｢2026 K-S&T 글로벌 포럼｣ 개최",
+      "source_date": "2026-12-08",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-17"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188063",
+      "title": "배경훈 부총리, 「6G Vision Fest 2026」에서 한국 통신산업 재도약 미래상 제시 - 인공지능 기지국에서 저궤도 위성까지... 민관 생태계 협력 통해 6세대 이동통신 승부 건다 -",
+      "source_date": "2026-12-08",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-17"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188062",
+      "title": "국립과천과학관, 12월 11일 올해 마지막 야간 개관 - 별빛과 과학이 어우러지는 ｢STARRY NIGHT, 특별한 겨울밤｣ -",
+      "source_date": "2026-12-08",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188061",
+      "title": "K-문샷 인공지능 신약 임무, 핵심기술·연구역량 결집 본격화",
+      "source_date": "2026-12-08",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-17"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188060",
+      "title": "과기정통부, 엔비디아와 함께 차세대 지능형 기지국 혁신 선도",
+      "source_date": "2026-12-08",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-17"
+      ]
+    },
+    {
+      "url": "https://www.aikorea.go.kr/operation/meeting_sub_view.html?num=1226",
+      "title": "제24차 교육·인재 분과 회의록",
+      "source_date": "2026-12-08",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-16",
+        "2026-12-17",
+        "2026-12-18",
+        "2026-12-19",
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.aikorea.go.kr/operation/meeting_sub_view.html?num=1211",
+      "title": "제51차 기술혁신·인프라 분과 회의록",
+      "source_date": "2026-12-08",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-16",
+        "2026-12-17",
+        "2026-12-18",
+        "2026-12-19",
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.aikorea.go.kr/operation/meeting_sub_view.html?num=1210",
+      "title": "제48차 공공AX 분과 회의록",
+      "source_date": "2026-12-08",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-16",
+        "2026-12-17",
+        "2026-12-18",
+        "2026-12-19",
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188059",
+      "title": "유망 연구소기업을 세계적 기업으로 키운다… 우수·명예 연구소기업 16개 사 선정",
+      "source_date": "2026-12-07",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188058",
+      "title": "중고 단말 매입 세액 공제 길 열려...구입비 부담 완화 기대",
+      "source_date": "2026-12-07",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188057",
+      "title": "구혁채 제1차관, 정상외교 성과 점검을 위한 과학기술·정보통신 해외주재관 간담회 개최",
+      "source_date": "2026-12-07",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-17"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188056",
+      "title": "이동통신 무선국 통신환경 정비로 안전하고 쾌적한 통신서비스 기반 강화",
+      "source_date": "2026-12-07",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188055",
+      "title": "인공지능을 현실로 만드는 6세대 이동통신, 한국 통신산업 다시 뛴다! 과기정통부, 「6G Vision Fest 2026」 개최",
+      "source_date": "2026-12-07",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188054",
+      "title": "정부 기술 창업기업, 인공지능으로 공공 현장 바꾼다",
+      "source_date": "2026-12-07",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188053",
+      "title": "미래 산업 경쟁력의 핵심 기반,소재 연구개발 연구단 성과공유회 개최",
+      "source_date": "2026-12-07",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188052",
+      "title": "과기정통부, ‘2026 디지털 이노페스타’ 개최… 정보통신기술 유공자 포상 및 인공지능·디지털 새싹 기업 성과 공유",
+      "source_date": "2026-12-07",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-17"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188051",
+      "title": "한계도전 연구개발, 내년도 신규 혁신·도전적 연구 추진을 위한 연구주제 공개",
+      "source_date": "2026-12-04",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188050",
+      "title": "초·중등학교에서 대학까지, 과기정통부·교육부가 인공지능 인재양성을 뒷받침합니다",
+      "source_date": "2026-12-04",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188049",
+      "title": "과기정통부, 인공지능 대리인 사업자 및 이음터·통신사와 간담회 개최",
+      "source_date": "2026-12-04",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188048",
+      "title": "류제명 제2차관, 폴란드 하원 인공지능 및 알고리즘 투명성 상설소위원회 의원단 면담",
+      "source_date": "2026-12-04",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188047",
+      "title": "인공지능･첨단과학기술 본격 투자로 ‘대체불가 대한민국’ 시동",
+      "source_date": "2026-12-03",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188046",
+      "title": "과학기술로 뿌리내리는 대한민국 대도약의 씨앗, 2027년도 정부 연구개발 예산 39.4조 원으로 확정",
+      "source_date": "2026-12-03",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188045",
+      "title": "2026 전자문서×전자서명 학술회의 개최",
+      "source_date": "2026-12-03",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188044",
+      "title": "[보도참고] 2027년 과학기술정보통신부 예산 29.7조 원 확정",
+      "source_date": "2026-12-03",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188043",
+      "title": "자율형 인공지능 생태계 조성, 국민이 체감하는 서비스로",
+      "source_date": "2026-12-03",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188042",
+      "title": "인공지능 시대, 과학기술정책도 과학적으로 수립한다! ‘메타사이언스 기획위원회’ 착수",
+      "source_date": "2026-12-03",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188041",
+      "title": "주민이 체감하는 지역의 문제, 과학기술로 해결하는 지역주민 밀착형 연구개발 도입",
+      "source_date": "2026-12-02",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188039",
+      "title": "[관계부처 합동] 모두가 인공지능의 혜택을 누리고 있는가? 제2회 ｢인공지능 쟁점 공론화 시민토론회｣ 개최",
+      "source_date": "2026-12-02",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188038",
+      "title": "[관계부처 합동] 차단해도 다시 살아나는 불법사이트, 인공지능으로 끝까지 찾아낸다",
+      "source_date": "2026-12-02",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188037",
+      "title": "국민의 안정적 디지털 일상을 위한 통신재난 관리 강화",
+      "source_date": "2026-12-02",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188033",
+      "title": "“공개 소프트웨어로 여는, 행동하는 인공지능” 「2026 공개 소프트웨어 축제」 개최",
+      "source_date": "2026-12-02",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13"
+      ]
+    },
+    {
+      "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188031",
+      "title": "고속열차 예매, 한국철도와 「모두의 인공지능」이 손잡는다",
+      "source_date": "2026-12-02",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13"
+      ]
+    },
+    {
+      "url": "https://www.aikorea.go.kr/operation/meeting_sub_view.html?num=1237",
+      "title": "제27차 과학 분과 회의록",
+      "source_date": "2026-12-02",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-18",
+        "2026-12-19",
+        "2027-01-01"
+      ]
+    },
+    {
+      "url": "https://www.aikorea.go.kr/operation/meeting_sub_view.html?num=1209",
+      "title": "제47차 공공AX 분과 회의록",
+      "source_date": "2026-12-02",
+      "category": "daily_archive",
+      "checked_on": [
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-16",
+        "2026-12-17",
+        "2026-12-18",
+        "2026-12-19",
+        "2027-01-01"
+      ]
+    }
+  ]
+}
