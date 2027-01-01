@@ -5,7 +5,7 @@
 ## 발표 화면
 
 - [2026년 12월호 · 특허 검색창에 기술 이름 대신 동작을 쓴다면](https://imyesung.github.io/codyssey-ai-native/4-A/index.html?month=2026-12). 2027년 1월 1일 발행. 일일 기록에서 확인한 100건과 1월 1일 추가로 확인한 57건을 구분했습니다.
-- [AIGO 첫 화면](https://imyesung.github.io/codyssey-ai-native/4-A/index.html). 상단의 월간 최신호 아래에 최근 일일 지면을 표시합니다. 데스크톱과 태블릿은 왼쪽 영상, 오른쪽 본문입니다. 모바일에서는 제목 다음에 영상과 본문이 이어집니다.
+- [AIGO 첫 화면](https://imyesung.github.io/codyssey-ai-native/4-A/index.html). 가장 최근에 발행한 월간호가 열립니다. 상단의 [최근 일일 지면](https://imyesung.github.io/codyssey-ai-native/4-A/index.html?daily)에서 마지막 일간 기사와 영상을, **보관 지면**에서 월별 지면과 날짜별 기사를 볼 수 있습니다.
 - [12월 13일 지면](https://imyesung.github.io/codyssey-ai-native/4-A/index.html?day=2026-12-13). 일요일에 받은 원문 77건을 보존하고, 동지 팥티 기사와 영상을 14일에 붙였습니다.
 - [운영 화면 기기별 보기](https://imyesung.github.io/codyssey-ai-native/4-A/figma/%EC%9A%B4%EC%98%81%ED%99%94%EB%A9%B4.html). 같은 배포 화면을 데스크톱 1440px, 태블릿 768px, 모바일 390px에서 확인합니다.
 - [세 기기 클릭 안내](figma/클릭안내.md). DDP 기사 제목을 눌러 본문을 열고, 읽던 검색 결과로 돌아가는 화면입니다. Figma 원본의 클릭 연결은 배포 화면과 구분해 두었습니다.
@@ -53,7 +53,11 @@
 
 공개 주소의 `?month=2026-12`는 [12월호](monthly/2026-12.json)를 읽습니다. 공개본에는 기사와 출처, 원문 제목과 주소, 원문 날짜, 확인 날짜, 수집 범위만 담습니다. 발행일은 해당 월이 끝난 다음 날입니다. 일일 지면을 새로 발행하거나 영상을 추가하지 않습니다.
 
-다음 호를 발행할 때는 `aigo-public-monthly-v1` 형식으로 `monthly/YYYY-MM.json`을 만들고 `index.html`에서 `latest-month`의 주소와 제목, 공개 시작일을 함께 갱신합니다. 원문 날짜는 `source_date`, 확인 날짜는 `checked_on`, 발행일은 `published_on`입니다.
+발행할 때는 검수를 마친 공개본을 `monthly/YYYY-MM.json`으로 추가합니다. GitHub Pages가 배포할 때 [월간 목록](monthly/issues.txt)을 자동으로 만듭니다. 첫 화면은 한국 시간으로 발행일이 지난 지면을 최신순으로 확인합니다. 최신호를 읽을 수 없으면 직전 정상 호를, 월간호가 없으면 최근 일간 기록을 보여 줍니다. `?month=YYYY-MM`은 요청한 호만 엽니다.
+
+- 12월호(`aigo-public-monthly-v1`)는 기사 제목에서 당일 지면과 영상으로 연결됩니다.
+- 주간 수집으로 만든 공개본(`aigo-public-monthly-v2`)은 제목에서 발행처 원문으로 연결됩니다. `sections[].articles[]`에 `day`를 넣지 않습니다. `coverage.checked_days`는 실제 확인일을 중복 없이 오름차순으로, `coverage.note`는 수집 범위와 누락 가능성을 독자에게 설명하는 글로 작성합니다.
+- 주간 검토본에서 집계한 `counts`와 원문별 `url`, `title`, `source_date`, `checked_on`, `category`만 기사와 함께 옮깁니다. 해당 월에 확인한 원문은 `in_month`, 다음 달 1일에 처음 확인한 원문은 `later_only`입니다. `published_on`은 실제 발행일입니다. 비공개 검토본과 수집 이력은 배포하지 않습니다. [모의 지면과 검증 예시](tests/monthly-public.cjs)를 참고하세요.
 
 월간 검토본은 원문 날짜가 해당 월인 자료를 주소별로 모읍니다. 일일 지면에 남은 확인 시각과 다음 달 이후에 받은 시각을 한국 시간으로 나눠 보여 줍니다. 예를 들어 1월에 찾아낸 12월 보도자료는 12월 수신 건수에 더하지 않습니다. 일일 기록이 없는 날은 수신량을 알 수 없습니다.
 
@@ -78,7 +82,7 @@ node monthly/build.cjs --weekly 2027-01 "$ARCHIVE"/snapshots/*/manifest.json "$R
 
 - `python3 -B -m unittest discover -s tests -v`로 수집 실패, 중복, 다음 실행의 대기 목록과 진단 워크플로를 검사합니다.
 - `node --test monthly/test.cjs monthly/weekly.test.cjs`로 기존 일일 기록과 월간 검토본의 날짜, 출처와 집계를 대조합니다.
-- `node tests/monthly-public.cjs`로 Chrome에서 한국 시간 기준 발행일, 12월호 본문과 원문 링크, 검토본과 공개본의 구분을 확인합니다.
+- `node tests/monthly-public.cjs`로 Chrome에서 첫 화면과 월별 고정 주소, 한국 시간 기준 월 전환, 읽을 수 없는 최신호의 대체 지면, 12월호 원문 링크와 비공개 검토본의 분리를 확인합니다.
 - Chrome과 Playwright가 있는 환경에서 `node tests/daily.cjs`로 최근 지면, 영상, 글 전용 화면, 목록 복귀와 로고 위치를 확인합니다. `today.json`을 읽을 수 없으면 보관 목록의 가장 최근 날짜와 지면 날짜가 같은지 검사한 뒤 표시합니다.
 
 ## 원문과 화면 설계 참고

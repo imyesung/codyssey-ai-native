@@ -44,11 +44,12 @@ async function run() {
       }
       return route.fulfill({path:file});
     });
-    async function open(suffix = '') {
+    async function open(suffix = '?daily') {
       await page.goto(base + '/index.html' + suffix);
       await page.waitForFunction(expected => document.querySelector('#featured-story')?.dataset.edition === expected, day);
       await page.locator('#editions a[href^="./index.html?day="]').first().waitFor();
       assert.equal(await page.locator('#featured-story').innerText(), latest.edition.headline);
+      assert.equal(await page.locator('#monthly').count(), 0);
       if (mode === 'normal') {
         await page.waitForFunction(() => document.querySelector('#featured-video')?.videoWidth > 0);
         assert.equal(await page.locator('#featured-video').getAttribute('src'), latest.edition.videoUrl);
@@ -64,7 +65,7 @@ async function run() {
       console.log('PASS', todayStatus, 'today unavailable, latest valid archive, seven distinct videos');
     }
     mode = 'wrong-day';
-    await page.goto(base + '/index.html');
+    await page.goto(base + '/index.html?daily');
     await page.locator('#info').waitFor();
     assert.equal(await page.locator('#featured-story').getAttribute('data-edition'), '2026-12-14');
     console.log('PASS mismatched archive rejected, embedded edition retained');
@@ -76,12 +77,25 @@ async function run() {
     assert.equal(await page.locator('#videos a[href$="#featured-video"]').count(), 6);
     console.log('PASS text-only edition has no player or video link');
     mode = 'normal';
+    for (const hash of ['#items','#featured-story','#featured-video']) {
+      // A fresh visit must resolve the legacy URL before the monthly home renders.
+      await page.goto('about:blank');
+      await open(hash);
+      assert.ok(await page.locator(hash).isVisible());
+      console.log('PASS legacy daily permalink', hash);
+    }
     for (const [width,height] of [[1440,960],[768,1024],[390,844],[320,780]]) {
       await page.setViewportSize({width,height});
-      for (const suffix of ['', '?day=' + day]) {
+      for (const suffix of ['?daily', '?day=' + day]) {
         await open(suffix);
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
         const brand = await logo(page);
+        await page.locator('#q').fill('특허검색의');
+        await page.locator('#rows a[href="#featured-story"]').click();
+        await page.locator('#featured-back').click();
+        await page.waitForFunction(url => document.activeElement?.dataset.liveSource === url, latest.edition.sourceUrl);
+        assert.ok(await page.locator('#featured-back').isHidden());
+        assert.equal(await page.locator('#q').inputValue(), '특허검색의');
         await page.locator('#q').fill('DDP');
         const link = page.locator('#rows a[data-live-source$="3188085"]');
         await link.evaluate(a => a.scrollIntoView({block:'center'}));
@@ -98,7 +112,7 @@ async function run() {
         assert.equal(await page.locator('#q').inputValue(), 'DDP');
         assert.equal(await page.evaluate(() => scrollY), y);
         assert.deepEqual(await logo(page), brand);
-        console.log('PASS', width, suffix || 'latest', 'list → article → back, scrollY', y, 'logo', brand);
+        console.log('PASS', width, suffix, 'featured + archived article return, scrollY', y, 'logo', brand);
       }
     }
     assert.deepEqual(errors, []);
