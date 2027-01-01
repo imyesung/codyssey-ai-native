@@ -21,6 +21,18 @@
 
 이미지 생성에는 OpenAI ImageGen, 화면 편집과 연결에는 Figma, 웹 변환에는 ChatGPT를 사용했습니다.
 
+## 원문 수집과 개인 RSS
+
+이전 4-A `reader-v2`의 소스는 확인하지 못했습니다. [새 수집기](reader/collect.py)는 4-B의 공개 회의 탐색 순서와 [원문 변환 규칙](reader/records.py)을 가져와 Python 3.9 이상 표준 라이브러리로 실행합니다. 기준은 커밋 `65e4603efb1128f6f9f8a64eb5bc370d60501992`입니다. 두 파일의 첫머리에 각각 참조한 4-B 파일의 Git 객체 번호를 적었습니다. 실행 중 4-B를 불러오지 않습니다.
+
+- 과기정통부 [공식 RSS](https://www.msit.go.kr/user/rss/rss.do?bbsSeqNo=94)는 보도자료 전체를 읽습니다. 같은 게시물 번호는 한 번만 셉니다.
+- 위원회는 robots.txt를 확인하고 목록과 상세 JSON에서 회의록을 읽습니다. 분과 게시판에 섞인 특위와 전담반 등은 제외합니다. 한 번에 상세 주소를 최대 38개 확인합니다.
+- Python의 `ElementTree`로 회의록과 공식 RSS 중 제목에 ‘인공지능’ 또는 ‘AI’가 들어간 보도자료를 묶어 개인 RSS를 만듭니다. 두 피드가 공유하는 보도자료는 원문 목록에서 한 주소로 합치고 수신 경로 두 개를 남깁니다.
+
+4-A 폴더에서 `python3 reader/collect.py ~/aigo-private/run-001`을 실행하면 새 비공개 폴더가 생깁니다. 기존 폴더와 Git 작업 트리 안에는 쓰지 않습니다. 다음 실행에서는 새 출력 경로와 함께 `--previous ~/aigo-private/run-001/manifest.json`을 지정하면 최초 확인 시각과 대기 목록을 이어 갑니다.
+
+`manifest.json`에는 원문 날짜, 확인 시각, 응답 상태와 SHA-256을 남깁니다. 원본 응답은 `raw/`, 회의록은 `minutes/`, 개인 RSS는 `rss/personal.xml`에 둡니다. 수집이 불완전하면 종료 코드는 1이고 해당 건수는 `null`입니다. 일부만 받았을 때는 `received`로 확인한 수를 따로 표시합니다. 양쪽 모두 실패하면 빈 RSS를 만들지 않습니다. 일일 지면과 영상은 바뀌지 않습니다.
+
 ## 원문과 화면 설계 참고
 
 - 원문: [동지 팥티 보도자료](https://www.msit.go.kr/bbs/view.do?sCode=user&bbsSeqNo=94&nttSeqNo=3188088), [국가인공지능전략위원회 회의록](https://www.aikorea.go.kr/operation/meeting_sub_view.html?num=1171).

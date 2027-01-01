@@ -1,2 +1,11 @@
 # Generated daily media stays local unless explicitly published.
 /media/
+
+# Local collector output and unpublished monthly reviews.
+/captures/
+/monthlies/
+**/manifest.json
+**/raw/
+**/minutes/
+**/rss/personal.xml
+**/.state.json
