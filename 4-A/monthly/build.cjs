@@ -93,14 +93,17 @@ function build(month, capture, snapshots = archives(month)) {
 }
 
 if (require.main === module) {
-  const [month, manifest, output] = process.argv.slice(2);
-  if (!month || !manifest || !output) throw Error('node monthly/build.cjs YYYY-MM manifest.json output.json');
+  const args = process.argv.slice(2);
+  const weekly = args[0] === '--weekly' || args.length > 3;
+  if (args[0] === '--weekly') args.shift();
+  const month = args.shift(), output = args.pop();
+  if (!month || !args.length || !output) throw Error('node monthly/build.cjs [--weekly] YYYY-MM manifest.json [...] output.json');
   let dir = fs.realpathSync(path.dirname(output));
   while (dir !== path.dirname(dir)) {
     if (fs.existsSync(path.join(dir, '.git'))) throw Error('검토본은 저장소 밖에 보관하세요.');
     dir = path.dirname(dir);
   }
-  const review = build(month, read(manifest));
+  const review = weekly ? require('./weekly.cjs')(month, args, {monthDays, observedDay}) : build(month, read(args[0]));
   fs.writeFileSync(output, JSON.stringify(review, null, 2) + '\n', {flag:'wx', mode:0o600});
   console.log(review.counts);
 }
