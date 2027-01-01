@@ -193,7 +193,14 @@ async function run() {
     for (catalog of [null, fs.readFileSync(path.join(root,'monthly/issues.txt'),'utf8')]) {
       await published(home, january);
     }
-    catalog=index;
+    catalog = null;
+    next = null;
+    await page.goto(home+'?daily');
+    await daily();
+    assert.deepEqual(await archiveMonths(), ['2026-12']);
+    await published(issue, data);
+    assert.deepEqual(await archiveMonths(), ['2026-12']);
+    catalog = index;
     for (next of [null, {...january,published_on:'2027-02-02'},
         {...january,schema:'aigo-weekly-review-v1',published_on:null},
         {...january,coverage:{...january.coverage,checked_days:['2027-02-01']}},

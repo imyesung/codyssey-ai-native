@@ -919,7 +919,7 @@ function renderIssue(d){
 }
 // Pages builds this catalog from the published filenames. A plain static server
 // may return the Liquid source instead, so keep the first issue reachable.
-async function issueCatalog(){
+async function issueCatalog(home){
  const first='2026-12',currentMonth=kst().slice(0,7);
  if(currentMonth<=first)return [];
  try{
@@ -927,6 +927,8 @@ async function issueCatalog(){
   const months=text.split(/\r?\n/).map(m=>m.trim()).filter(m=>validDate(m+'-01')&&m>=first&&m<currentMonth);
   if(months.length)return [...new Set(months)].sort().reverse();
  }catch{}
+ // Probe the previous month only on the home page, where readIssue verifies it.
+ if(!home)return [first];
  const previous=new Date(Date.parse(currentMonth+'-01')-86400000).toISOString().slice(0,7);
  return previous===first?[first]:[previous,first];
 }
@@ -1013,8 +1015,9 @@ const legacyDaily=['#items','#featured-video','#featured-story'].includes(locati
 const dailyRequested=issueMonth===null&&(params.has('daily')||legacyDaily);
 if(reviewing)openReview();
 else{
- const catalog=issueCatalog();
- if(archiveDay!==null||dailyRequested||issueMonth!==null)catalog.then(months=>listIssues(months,issueMonth));
+ const home=archiveDay===null&&!dailyRequested&&issueMonth===null;
+ const catalog=issueCatalog(home);
+ if(!home)catalog.then(months=>listIssues(months,issueMonth));
  if(archiveDay!==null)loadArchive();
  else if(dailyRequested)openDaily();
  else openIssue(catalog);
