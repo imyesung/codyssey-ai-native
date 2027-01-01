@@ -95,6 +95,7 @@ async function run() {
     assert.deepEqual(rows, data.items.map(a => [a.url, a.title, a.source_date,
       a.category === 'daily_archive' ? '당시 확인' : '추가 확인', 'noopener noreferrer', '_blank']));
     assert.match(await page.locator('#month-coverage').textContent(), /7일.*24일/);
+    assert.match(await page.locator('#month-coverage').textContent(), /최신 50건.*빠질 수 있습니다/);
     assert.match(await page.locator('#month-counts').textContent(), /100건.*2027년 1월 1일.*57건/);
     assert.match(await page.locator('#month-days').textContent(), /수신 실패.*12월 16일, 12월 18일/);
     for (const [scope,n] of [['daily_archive',100],['later_capture_only',57]]) {

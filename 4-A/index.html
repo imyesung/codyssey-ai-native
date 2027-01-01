@@ -883,7 +883,8 @@ function renderIssue(d){
  monthCounts(d,[...new Set(added)].sort());
  $('month-coverage').textContent='일일 기록이 있는 날은 '+archive.length+'일입니다. '+
   (missing.length?'기록이 없는 '+missing.length+'일의 수신량은 알 수 없습니다. ':'')+
-  '추가로 확인한 원문은 당시 수신 건수에 포함하지 않았습니다.';
+  '추가로 확인한 원문은 당시 수신 건수에 포함하지 않았습니다. '+
+  '과기정통부 RSS는 최신 50건을 보여 줍니다. 다음 수집 전까지 새 글이 50건을 넘으면 일부가 빠질 수 있습니다.';
  for(const [label,days] of [['일일 기록',archive],['과기정통부 RSS 수신 실패',failed],['개인 RSS 일부 수신',partial]]){
   if(days.length)$('month-days').append(el('p',label+' · '+days.map(md).join(', ')));
  }
